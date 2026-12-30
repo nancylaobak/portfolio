@@ -34,7 +34,7 @@ header p{margin:1em 0 0;font:400 calc(1.6*var(--u))/1.35 "Schibsted Grotesk",sys
 .k i{position:absolute;right:0;bottom:0;width:calc(10.8*var(--u));height:var(--rh)}
 .k img{position:absolute;right:0;bottom:0;width:calc(var(--rh)*.14);height:var(--rh);pointer-events:auto}
 .k img+img{right:auto;left:0;width:calc(2.5*var(--u));height:calc(23*var(--u))}
-mark{color:inherit;background:linear-gradient(100deg,#a3ebfb,#8ae3f8) 0 55%/0 80% no-repeat;transition:background-size .4s ease-out;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark{color:inherit;background:linear-gradient(100deg,#b9dae4,#b9dae4) 0 55%/0 80% no-repeat;transition:background-size .4s ease-out;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 a:hover mark,a:focus-visible mark{background-size:100% 80%}
 a:hover small,a:focus-visible small{opacity:1}
 a:hover i,a:focus-visible i{transform:translateY(-6px) rotate(var(--tilt,4deg))}
@@ -51,7 +51,8 @@ a.bk:hover i,a.bk:focus-visible i{transform:none}
 .book .right{position:absolute;isolation:isolate;left:var(--rx);top:var(--ry);width:var(--rw);height:var(--rh);opacity:0;transition:opacity .1s .6s}
 /* written in the middle of the page, level with the drawing across from it */
 .book .right img{inset:0}
-.book .note{position:absolute;left:var(--nx,10.1%);top:50%;transform:translateY(-50%);width:var(--nw,69%);mix-blend-mode:multiply;font:400 calc(1.2*var(--u))/1.5 "Schibsted Grotesk",system-ui,sans-serif;color:#111}
+.book .note{position:absolute;left:var(--nx,10.1%);top:50%;transform:translateY(-50%);width:var(--nw,69%);mix-blend-mode:multiply;font:400 clamp(11.5px,calc(.95*var(--u)),16px)/1.5 "IBM Plex Mono",ui-monospace,monospace;color:#4b5a52}
+.note em{display:block;margin-top:1.1em;font-style:normal}
 .book .shut{inset:0;transition:opacity .1s .6s}
 .cover{left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch);transform-origin:0 50%}
 .cover img{inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -66,13 +67,13 @@ a.bk:hover i,a.bk:focus-visible i{transform:none}
 /* the fortune teller: it pinches wide, then tall, then opens on its answer.
    The frames are in teller-frames.webp and the script at the bottom plays them */
 a.t:hover i,a.t:focus-visible i{transform:none}
-.t{--grow:1.42;--mx:-1.6;--my:1.6;--drop:9.8;transition:z-index 0s .75s}.t:hover,.t:focus-visible,.t.go{z-index:3;transition:none}
+.t{--grow:1.15;--mx:-1.25;--my:1.2;--drop:4.9;transition:z-index 0s .75s}.t:hover,.t:focus-visible,.t.go{z-index:3;transition:none}
 .fold{position:absolute;inset:0;transform-origin:0 0;pointer-events:none;transition:transform .5s cubic-bezier(.4,0,.2,1)}
 .fold img{position:absolute;inset:0}
 .fold canvas{position:absolute;left:-3.33%;top:-8.29%;width:106.67%;height:116.02%;visibility:hidden}
 .fold.moving canvas{visibility:visible}.fold.moving img,.flaps img{visibility:hidden}.fold.told .flat{visibility:hidden}.fold.told .flaps img{visibility:visible}
 .flaps{position:absolute;left:7.07%;top:-6.61%;width:85.86%;height:113.22%}
-.flaps q{position:absolute;left:0;width:100%;top:34%;white-space:nowrap;transform:translateY(-50%);quotes:none;text-align:center;text-wrap:balance;font:400 calc(1.2*var(--u))/1.45 "Schibsted Grotesk",system-ui,sans-serif;color:rgb(255 255 255/.85);opacity:0;transition:opacity .08s}
+.flaps q{position:absolute;left:0;width:100%;top:34%;white-space:nowrap;transform:translateY(-50%);quotes:none;text-align:center;text-wrap:balance;font:400 calc(.84*var(--u))/1.5 "IBM Plex Mono",ui-monospace,monospace;color:rgb(255 255 255/.85);opacity:0;transition:opacity .08s}
 .fold.told q{opacity:1;transition:opacity .45s .15s}
 /* the three stars behind the answer dim while it is showing */
 .hush{opacity:0}.fold.told .hush{opacity:1;transition:opacity .45s}
@@ -85,7 +86,7 @@ body{background:#fff radial-gradient(circle,#dcdfdd .7px,transparent 1.1px) 0 0/
 :focus-visible{outline:3px solid #27429a;outline-offset:6px;border-radius:3px}
 /* the pink ribbon across the corner. To take it down, delete the <p class="ribbon"> line */
 .ribbon-box{position:absolute;right:0;top:0;width:var(--s);height:var(--s);--s:clamp(150px,16vw,280px);overflow:hidden;pointer-events:none;z-index:4}
-.ribbon{position:absolute;margin:0;left:50%;top:50%;width:160%;padding:.5em 0 .55em;transform:translate(-50%,-50%) translate(calc(.1*var(--s)),calc(-.1*var(--s))) rotate(45deg);text-align:center;background:linear-gradient(#ffa9cf,#ff94c2 45%,#fb86b8);box-shadow:0 1px 2px #2b221440,0 6px 12px #2b221433;color:#141414;font:italic 400 clamp(14px,1.4vw,24px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.005em}
+.ribbon{position:absolute;margin:0;left:50%;top:50%;width:160%;padding:.5em 0 .55em;transform:translate(-50%,-50%) translate(calc(.1*var(--s)),calc(-.1*var(--s))) rotate(45deg);text-align:center;background:#d3a1b1;box-shadow:0 1px 2px #2b221440,0 6px 12px #2b221433;color:#141414;font:italic 400 clamp(14px,1.4vw,24px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.005em}
 .ribbon span{display:block}
 body:not([data-view=home]) .ribbon-box{display:none}
 /* upright or squarish windows: name on top, two packed columns, ruler down the side */
@@ -96,7 +97,7 @@ body:not([data-view=home]) .ribbon-box{display:none}
  header{width:auto}h1{font-size:calc(9*var(--u));line-height:.81;white-space:nowrap}header p{margin-top:.95em;font-size:calc(1.9*var(--u))}
  .g{left:0;top:var(--hd);--slide:86.45%}.y{left:0;top:calc(var(--vh) + 4*var(--u));--slide:86.45%}.c{left:0}
  .t.wide .tx{opacity:0;transition:opacity .15s}
- .t{--grow:1.75;--mx:-3;--my:1.5;--drop:0;left:calc(23*var(--u) + var(--gp));top:var(--hd);width:calc(22*var(--u))}
+ .t{--grow:1.35;--mx:-1.5;--my:1.4;--drop:0;left:calc(23*var(--u) + var(--gp));top:var(--hd);width:calc(22*var(--u))}
  .m{left:calc(23*var(--u) + var(--gp));--slide:-10%}
  .m .tx,.c .tx,.y .tx{order:0}
  .k{left:auto;top:var(--hd);bottom:auto;height:auto;--rh:calc(46.8*var(--u))}
@@ -105,7 +106,7 @@ body:not([data-view=home]) .ribbon-box{display:none}
 /* phones: the ruler lies across the bottom */
 @media(max-aspect-ratio:5/4) and (max-width:600px){
  .tray{--u:min(100cqw/48.5,var(--vh)/100);--hd:calc(14.5*var(--u));--gp:calc(100cqw - 45*var(--u));--ts:3.5}
- h1{font-size:calc(7.4*var(--u))}.book .note{font-size:calc(1.5*var(--u));line-height:1.4}.t{--grow:2;--mx:-8.5;--my:1.5}
+ h1{font-size:calc(7.4*var(--u))}.book .note{font-size:calc(1.5*var(--u));line-height:1.4}.flaps q{font-size:calc(.98*var(--u))}.t{--grow:1.45;--mx:-1.8;--my:1.5}
  .c,.m{bottom:calc(16*var(--u) + var(--more))}
  .k{left:0;right:0;top:auto;bottom:var(--more);height:calc(12*var(--u))}
  .k i{position:absolute;left:0;top:0;width:calc(46.8*var(--u));height:calc(12*var(--u))}
@@ -113,6 +114,9 @@ body:not([data-view=home]) .ribbon-box{display:none}
  .k img+img{transform:translate(calc(44*var(--u)),calc(8.6*var(--u))) rotate(90deg)}}
 @media(hover:none),(max-height:480px){:where(.tray) nav small{display:none}}
 /* ---- inside pages ---- */
+/* the conversational AI page is coming soon, so nothing links to it. To open it up again: delete this line and
+   give the green notebook its href="#conversational-ai" back */
+.mini a[href="#conversational-ai"]{display:none}
 section{display:none}
 body:not([data-view=home]){height:auto;overflow:visible;padding-top:0}
 body:not([data-view=home]) main{display:none}
@@ -130,7 +134,7 @@ section h3{font:italic 400 clamp(32px,4.2vw,60px)/1 "Instrument Serif",Georgia,s
 section h4{font:700 17px/1.4 "Schibsted Grotesk",system-ui,sans-serif;margin:0 0 .35em;color:#141414}
 section p{margin:0 0 1em;max-width:62ch}section p:last-child{margin-bottom:0}
 section p a,section li a,.links a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
-section p a:hover,section li a:hover,.links a:hover{background:#a3ebfb}
+section p a:hover,section li a:hover,.links a:hover{background:#b9dae4}
 section img{max-width:100%}
 .mono,figcaption{font:400 13px/1.45 "IBM Plex Mono",ui-monospace,monospace;color:#4b5a52}
 figure{margin:0}figure img{display:block;width:100%;height:auto}figcaption{padding-top:8px}
@@ -174,7 +178,7 @@ body{--e:clamp(18px,4vw,80px);overflow-x:clip}
 <main><div class="tray">
 <header><h1>Nancy Ke Laobak</h1><p>I design and lead the way to new, useful things.</p></header>
 <nav aria-label="Main">
-<a class="g bk" href="#conversational-ai"><i><span class="book"><span class="right"><img src="book-right.webp" alt=""><span class="note">A new way for Manulife retirement customers in the US and Canada to talk through retirement with AI.</span></span><img class="shut" src="green.webp" alt=""><span class="cover"><img src="book-cover.webp" alt=""><img class="left" src="book-left-drawn.webp" alt=""></span></span></i><span class="tx"><b><mark>Conversational AI guide</mark></b></span></a>
+<a class="g bk" tabindex="0"><i><span class="book"><span class="right"><img src="book-right.webp" alt=""><span class="note">A new way for Manulife retirement customers in the US and Canada to talk through retirement with AI.<em>Coming soon.</em></span></span><img class="shut" src="green.webp" alt=""><span class="cover"><img src="book-cover.webp" alt=""><img class="left" src="book-left-drawn.webp" alt=""></span></span></i><span class="tx"><b><mark>Conversational AI guide</mark></b></span></a>
 <a class="m up bk" href="#curation-platform"><i><span class="book"><span class="right"><img src="pink-right.webp" alt=""><span class="note">Turning doctors’ notes into data for cancer researchers at Dana-Farber.</span></span><img class="shut" src="mauve.webp" alt=""><span class="cover"><img src="pink-cover.webp" alt=""><img class="left" src="pink-left-drawn.webp" alt=""></span><img class="band" src="pink-band.webp" alt=""></span></i><span class="tx"><b><mark>Cancer curation platform</mark></b></span></a>
 <a class="y bk" tabindex="0"><i><span class="book"><span class="right"><img src="ochre-right.webp" alt=""><span class="note">Words to come.</span></span><img class="shut" src="ochre.webp" alt=""><span class="cover"><img src="ochre-cover.webp" alt=""><img class="left" src="ochre-left.webp" alt=""></span></span></i><span class="tx"><b><mark>New notebook</mark></b></span></a>
 <a class="t" tabindex="0"><i><span class="fold"><img class="flat" src="teller.webp" alt=""><canvas width="480" height="525"></canvas><span class="flaps"><img src="teller-open.webp" alt=""><img class="hush" src="teller-hush.webp" alt=""><q>It isn’t lost.<br>Look somewhere<br>low, near water.</q></span></span></i><span class="tx"><b><mark>Fortune teller</mark></b><small>Try my fortune-telling agent. It might spook you how accurate it is.</small></span></a>
@@ -266,10 +270,10 @@ body{--e:clamp(18px,4vw,80px);overflow-x:clip}
 // a different tilt every time
 for(const a of document.querySelectorAll('.tray nav a'))for(const e of['pointerenter','focus'])a.addEventListener(e,()=>a.style.setProperty('--tilt',(Math.random()<.5?-1:1)*(3+Math.random()*6)+'deg'));
 // on a touch screen, a tap opens a notebook first and then goes to its page
-for(const n of document.querySelectorAll('.bk'))n.addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();n.classList.add('go');setTimeout(()=>{if(n.hash)location.hash=n.hash;n.classList.remove('go')},1500)});
-// the fortune teller has no page: a tap opens it, and another tap anywhere closes it
+for(const n of document.querySelectorAll('.bk'))n.addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();if(!n.hash)return;n.classList.add('go');setTimeout(()=>{location.hash=n.hash;n.classList.remove('go')},1500)});
+// things with no page (yet): a tap opens them, and another tap anywhere closes them
 const t=document.querySelector('.tray .t');
-document.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches)t.classList.toggle('go',!!e.target.closest('.t')&&!t.classList.contains('go'))});
+document.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches)for(const n of document.querySelectorAll('.tray nav a:not([href])'))n.classList.toggle('go',n.contains(e.target)&&!n.classList.contains('go'))});
 // its frames: 0 resting, 14 pinched wide, 28 pinched tall, 48 open. It goes through each once, with a beat after
 // each fold (HOLD, in frames of MS each). Closing starts from wherever it is, at double speed, and doesn't pause.
 {const fold=t.querySelector('.fold'),cx=fold.querySelector('canvas').getContext('2d'),sheet=new Image,MS=22,HOLD=8,WIDE=14,TALL=28,OPEN=48;
