@@ -80,7 +80,7 @@ const one=async t=>{const r=await fetch(HELPER+'/ask',{method:'POST',headers:{'c
 // if it gets stuck, it quietly tries once more before saying so
 const turn=t=>one(t).catch(e=>{if(e?.code==='rate_limited'||e?.code==='no')throw e;return one(t)});
 // what it says while it thinks, and after how many seconds
-const HANG=[[4,'Hang on.'],[9,'I’m actually figuring this out, so it takes a while.'],[17,'Trust me.'],[30,'Still figuring it out.'],[45,'Almost. Trust me.']];
+const HANG=[[3,'Hang on.'],[6,'I’m actually figuring this out, so it takes a while.'],[11,'There’s a method to this madness, actually.'],[16,'But it’s a secret method. I can’t tell you what it is.'],[21.5,'If you know me, you know what it is.'],[28,'Trust me.'],[42,'Still figuring it out.']];
 async function send(text){
  text=text.trim();if(!text||busy)return;busy=true;go.disabled=true;document.body.classList.add('busy');box.value='';grow();
  const cont=st.asks>0;if(!cont)[...stream.children].forEach(e=>e.classList.add('past'));
