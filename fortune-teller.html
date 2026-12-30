@@ -134,4 +134,5 @@ async function send(){if(busy||!st.go)return;busy=true;const q=st.q;$('.hang').t
 $('form').addEventListener('submit',e=>{e.preventDefault();shape(box.value)});$('.off').addEventListener('click',send);
 $('.again').addEventListener('click',()=>{st={log:[],asks:0};$('.off').hidden=true;say('');box.placeholder='What’s on your mind?';at('front');box.focus({preventScroll:true})});
 box.addEventListener('input',grow);box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();shape(box.value)}});
-</script></body></html>
+</script><script>if(new URLSearchParams(location.search).get('from')==='drawings')for(const a of document.querySelectorAll('a[href="./"]'))a.href='drawings/'</script>
+</body></html>
