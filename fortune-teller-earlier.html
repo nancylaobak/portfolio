@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fortune teller</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{background:#1d3159;color-scheme:dark}
+body{margin:0;min-height:100svh;color:#f3ead7;font:400 clamp(15px,1.15vw,17px)/1.6 "IBM Plex Mono",ui-monospace,monospace;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+/* the paper: the same blue, with its folds showing */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:conic-gradient(from 45deg at 50% 46%,#223a68 0 45deg,#1c3059 0 90deg,#1f3560 0 135deg,#192b51 0 180deg,#1d325c 0 225deg,#213863 0 270deg,#1a2d54 0 315deg,#20365f 0)}
+.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 70% at 50% 46%,#1d3159f2 35%,#1d315900 100%)}
+.sky img{position:absolute;width:calc(var(--w)*clamp(.62px,.075vw,1.15px));transform:translate(-50%,-50%) rotate(var(--r,0deg));filter:drop-shadow(0 1px 2px #0a132866);opacity:var(--o,.95);z-index:1;animation:tw var(--d,7s) ease-in-out var(--s,0s) infinite}
+@keyframes tw{50%{opacity:calc(var(--o,.95)*.55)}}
+.busy .sky img{animation-duration:1.5s}
+.name{color:inherit;text-decoration:none;position:absolute;left:clamp(18px,4vw,80px);top:clamp(16px,4vh,40px);font:italic 400 clamp(24px,2.3vw,32px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+main{width:min(100% - 44px,780px);margin:0 auto;padding:clamp(92px,13vh,150px) 0 250px}
+h1{font:italic 400 clamp(60px,9.6vw,124px)/.88 "Instrument Serif",Georgia,serif;letter-spacing:-.035em;margin:0 0 .38em -.03em;text-wrap:balance}
+.how{list-style:none;margin:0;padding:0;font:400 clamp(24px,3vw,36px)/1.22 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.how li{display:grid;grid-template-columns:1.35em 1fr;align-items:start;margin-bottom:.5em}.how img{width:.8em;height:.8em;object-fit:contain;margin-top:.2em}
+.fine{color:#b9c4dc;margin:1.7em 0 0;max-width:52ch}
+.tries{margin:clamp(28px,4.5vh,48px) 0 0;color:#b9c4dc}.tries button{display:block;text-align:left;color:#f3ead7;padding:.42em 0;text-decoration:underline;text-decoration-color:#d9aa5c;text-decoration-thickness:1px;text-underline-offset:.32em}
+.tries button:hover{color:#e9c27c}
+/* one stream: their words small, its words large */
+#stream>*{margin:0}
+.q{margin-top:clamp(72px,13vh,130px)!important;color:#b9c4dc;max-width:56ch;overflow-wrap:anywhere}
+.q{position:relative;padding-left:2.1em;color:#fff!important}
+.q::before{content:"\2726\FE0E";position:absolute;left:0;top:-.12em;color:#f0c67d;font:400 1.45em/1.25 "Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",sans-serif}
+.ask{font:italic 400 clamp(30px,4.6vw,54px)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.018em;margin-top:.7em!important;text-wrap:balance}
+.ask+.q{margin-top:1.7em!important}
+.a{font:italic 400 clamp(46px,7.6vw,92px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.032em;margin-top:.38em!important;color:#f0c67d}
+.a span,.ask span{display:inline-block;animation:in .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.075s)}
+@keyframes in{from{opacity:0;transform:translateY(.22em);filter:blur(6px)}}
+.more{margin-top:1.8em!important;max-width:54ch;animation:fade 1s .9s both}@keyframes fade{from{opacity:0}}
+.past{opacity:.5;transition:opacity 1s}
+.wait{display:flex;gap:16px;align-items:center;height:64px;margin-top:22px!important}.wait img{width:28px;height:28px;object-fit:contain;animation:turn 1.5s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
+.wait{height:auto;min-height:64px}.wait img{flex:none}.wait span{color:#f3ead7;margin-left:6px;font:italic 400 clamp(24px,3vw,36px)/1.1 "Instrument Serif",Georgia,serif;letter-spacing:-.012em;animation:fade .9s both;text-wrap:balance}
+@keyframes turn{0%,100%{opacity:.15;transform:scale(.55) rotate(-20deg)}50%{opacity:1;transform:none}}
+form{position:fixed;left:0;right:0;bottom:0;padding:64px 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(#1d315900,#1d3159 46%);pointer-events:none}
+.box{pointer-events:auto;width:min(100% - 44px,780px);margin:0 auto;display:flex;align-items:flex-end;gap:14px;border-bottom:1.5px solid #d9aa5c;padding-bottom:10px}
+.note{width:min(100% - 44px,780px);margin:12px auto 0;color:#b9c4dc;font-size:12.5px;line-height:1.4}
+textarea{flex:1;overflow:hidden;scrollbar-width:none;min-width:0;resize:none;background:none;border:0;outline:0;color:#fff;height:1.2em;max-height:4.8em;padding:0;font:italic 400 clamp(28px,3.7vw,44px)/1.15 "Instrument Serif",Georgia,serif;letter-spacing:-.015em}
+textarea::placeholder{color:#93a3c4;opacity:1}.box:focus-within{border-color:#f0c67d;box-shadow:0 1.5px 0 #f0c67d}
+.go{flex:none;width:50px;height:46px;display:grid;place-items:center}.go img{width:44px;height:44px;object-fit:contain;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}.go:hover img{transform:rotate(45deg) scale(1.12)}.go:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid #f0c67d;outline-offset:5px;border-radius:2px}textarea:focus-visible{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sky.top{position:absolute;inset:0 0 auto;height:130px;background:none}.sky.top::after{display:none}.sky .near{display:none}
+@media(max-width:1240px){.sky img:not(.near){display:none}.sky .near{display:block}main{padding-top:122px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="sky" aria-hidden="true"></div>
+<div class="sky top" aria-hidden="true"></div>
+<a class="name" href="./">Nancy Ke Laobak</a>
+<main>
+<h1>Fortune teller</h1>
+<ul class="how">
+<li><img src="stars/s1.webp" alt=""><span>Ask something you actually want to know.</span></li>
+<li><img src="stars/s3.webp" alt=""><span>Make it a yes or no, or ask what something is like.</span></li>
+<li><img src="stars/s9.webp" alt=""><span>It might ask you something back. Then it tells you.</span></li>
+</ul>
+<div class="tries">Try one:<button type="button">Will they say yes?</button><button type="button">What’s the new job really like?</button><button type="button">Where are my keys?</button></div>
+<div id="stream" role="log" aria-live="polite"></div>
+</main>
+<form><div class="box"><label class="sr" for="t">Your question</label><textarea id="t" rows="1" maxlength="200" placeholder="What’s on your mind?" enterkeyhint="send"></textarea><button class="go" aria-label="Ask"><img src="stars/s0.webp" alt=""></button></div><p class="note">Just for fun AI agent. Not financial, health, or life advice. Don’t share sensitive information.</p></form>
+<script>
+
+
+
+
+// ---- the page ----
+// stars: which one, how far across and down (%), size, turn, and whether small screens skip it
+[[0,8,30,190,-8],[8,91,20,150,6],[3,83,43,96,0,1],[1,15,70,112,14],[9,6,52,56,0,1],[5,94,58,60,0],[4,27,7,58,0,1],[7,77,9,40,0],[6,12,88,50,10],[0,90,82,168,20],[13,20,42,40,0,1],[7,96,38,34,0,1],[13,86,94,42,0,1],[4,3,12,44,20,1],[7,27,90,36,0,1]].forEach(([n,x,y,w,r,far],i)=>{const m=new Image;m.src=`stars/s${n}.webp`;m.alt='';m.style.cssText=`left:${x}%;top:${y}%;--w:${w};--r:${r}deg;--d:${5+i*1.7%5}s;--s:-${i*1.3%7}s`;document.querySelector('.sky').append(m)});
+[[8,87,6,84,6],[7,58,3.5,24,0],[4,101,37,46,0],[6,-1,52,44,10],[10,101,66,42,-6],[1,-1,80,46,14],[13,101,86,30,0]].forEach(([n,x,y,w,r],i)=>{const m=new Image;m.src=`stars/s${n}.webp`;m.alt='';m.className='near';m.style.cssText=`left:${x}%;top:${y}%;width:${w}px;--r:${r}deg;--d:${5+i}s;--s:-${i*1.3}s`;const top=y<7;if(top)m.style.top=y*8.4+'px';document.querySelector(top?'.top':'.sky').append(m)});
+const $=q=>document.querySelector(q),stream=$('#stream'),box=$('#t'),go=$('.go');
+let st={log:[],asks:0,began:0},busy=false;
+const HELPER='https://fortune-teller.sillynancy.workers.dev';const id=crypto.randomUUID();
+const el=(cls,text)=>{const e=document.createElement('p');e.className=cls;if(cls==='a'||cls==='ask'){let i=0;text.split('\n').forEach((l,n)=>{if(n)e.append(document.createElement('br'));l.split(' ').forEach((w,k)=>{if(k)e.append(' ');const s=document.createElement('span');s.style.setProperty('--i',i++);s.textContent=w;e.append(s)})})}else e.textContent=text;stream.append(e);return e};
+const see=e=>e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+const grow=()=>{box.style.height='auto';box.style.height=box.scrollHeight+'px'};
+const clock=t=>{const d=new Date(t),n=new Date,h=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).toLowerCase();return d.toDateString()===n.toDateString()?h:`${h} on ${d.toLocaleDateString([],{weekday:'long'})}`};
+const post=async o=>{const r=await fetch(HELPER+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,...o})}),a=await r.json().catch(()=>({}));if(!r.ok||a.code||!(a.next||a.st))throw{code:a.code||'stuck',why:a.why||'cut off, '+r.status};return a};
+// if a step gets stuck, it quietly tries that step again before saying so
+const TEST=location.search.includes('test'),note=m=>{if(TEST)el('more',m)};const step=async(o,k=0)=>{const t0=Date.now();try{const a=await post(o);note(`step ok, ${((Date.now()-t0)/1000).toFixed(1)}s`);return a}catch(e){note(`step FAILED after ${((Date.now()-t0)/1000).toFixed(1)}s: ${e?.code||e?.name} ${e?.why||e?.message||''}`);if(k>2||['rate_limited','setup','no'].includes(e?.code))throw e;if(document.hidden){k--;await new Promise(f=>document.addEventListener('visibilitychange',f,{once:true}))}await new Promise(f=>setTimeout(f,900*(k+2)));return step(o,k+1)}};
+const turn=async t=>{let a=await step({text:t,st});while(a.next)a=await step({next:a.next});st=a.st;return a};
+// what it says while it thinks, and after how many seconds
+const HANG=[[3,'Hang on.'],[6,'I’m actually figuring this out, so it takes a while.'],[11,'There’s a method to this madness, actually.'],[16,'But it’s a secret method. I can’t tell you what it is.'],[21.5,'If you know me, you know what it is.'],[28,'Trust me.'],[42,'Still figuring it out.']];
+async function send(text){
+ text=text.trim();if(!text||busy)return;busy=true;go.disabled=true;document.body.classList.add('busy');box.value='';grow();
+ const cont=st.asks>0;if(!cont)[...stream.children].forEach(e=>e.classList.add('past'));
+ el('q',text);const w=document.createElement('div');w.className='wait';const before=st.log.slice();w.setAttribute('aria-label','Thinking');w.innerHTML=[1,8,3].map((n,i)=>`<img src="stars/s${n}.webp" alt="" style="--i:${i}">`).join('')+'<span role="status"></span>';stream.append(w);see(w);
+ const say=w.querySelector('span'),later=HANG.map(([s,t])=>setTimeout(()=>{say.textContent=t;say.style.animation='none';say.offsetWidth;say.style.animation=''},s*1000));
+ let e;try{const a=await turn(text);later.forEach(clearTimeout);w.remove();if(a.again){a.short=`Not yet.\nAsk me again after\n${clock(a.again)}.`;a.more='I can’t see this one clearly right now. That isn’t a no. Ask the same thing again then, and I’ll answer.'}
+  if(a.care){e=el('ask','I’m going to stop the game here.');el('more','I’m an AI, and this matters more than a fortune. If you might hurt yourself, or you’re in danger, please talk to a person now. In the US you can call or text 988 any time, or call 911 if it’s happening right now. Somewhere else, your local emergency number can help. Is there someone who could be with you?')}
+  else if(a.ask)e=el('ask',a.ask);else{e=el('a',a.short);if(a.more)el('more',a.more);}
+ }catch(x){later.forEach(clearTimeout);w.remove();st.log=before;e=el('ask',x?.code==='rate_limited'?'I’m resting. Try me again in a little while.':x?.code==='not_granted'?'I need your okay to answer. Ask again and say yes.':x?.code==='none'?'I can’t answer from here.':'It got stuck. Ask me again.');console.error(x);if(location.search.includes('test'))el('more',`(${x?.code||x?.name||'?'}: ${x?.why||x?.message||''})`);}
+ busy=false;go.disabled=false;document.body.classList.remove('busy');see(e);if(matchMedia('(hover:hover)').matches)box.focus({preventScroll:true});box.placeholder=st.asks?'Tell me':'What’s on your mind?'}
+$('form').addEventListener('submit',e=>{e.preventDefault();send(box.value)});
+box.addEventListener('input',grow);box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(box.value)}});
+document.querySelectorAll('.tries button').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
+</script></body></html>
