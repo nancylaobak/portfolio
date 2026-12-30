@@ -83,9 +83,13 @@ textarea::placeholder{color:#93a3c4;opacity:1}.box:focus-within{border-color:#f0
 const $=q=>document.querySelector(q),box=$('#t'),go=$('.go'),B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(f=>setTimeout(f,t));
 let st={log:[],asks:0},busy=false;
 const HELPER='https://fortune-teller.sillynancy.workers.dev',id=crypto.randomUUID(),TEST=location.search.includes('test');
-const post=async o=>{const r=await fetch(HELPER+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,v:2,...o})}),a=await r.json().catch(()=>({}));if(!r.ok||a.code||!(a.next||a.st))throw{code:a.code||'stuck',why:a.why||'cut off, '+r.status};return a};
+// the helper sends a small sign of life every two seconds. If that stops, or a step runs past a minute, drop it and try again
+const post=async o=>{const c=new AbortController;let quiet=setTimeout(()=>c.abort(),15000),late=setTimeout(()=>c.abort(),60000),r,a={};
+ try{r=await fetch(HELPER+'/ask',{method:'POST',signal:c.signal,headers:{'content-type':'application/json'},body:JSON.stringify({id,v:2,...o})});let t='';const d=new TextDecoder,g=r.body.getReader();for(;;){const{value,done}=await g.read();if(done)break;t+=d.decode(value,{stream:true});clearTimeout(quiet);quiet=setTimeout(()=>c.abort(),9000)}try{a=JSON.parse(t)}catch{}}
+ catch(e){throw{code:'stuck',why:c.signal.aborted?'took too long':'lost the connection'}}finally{clearTimeout(quiet);clearTimeout(late)}
+ if(!r.ok||a.code||!(a.next||a.st))throw{code:a.code||'stuck',why:a.why||'cut off, '+r.status};return a};
 // if a step gets stuck, it quietly tries that step again before saying so
-const step=async(o,k=0)=>{const t0=Date.now(),took=()=>((Date.now()-t0)/1000).toFixed(1)+'s';try{const a=await post(o);if(TEST)console.log('step ok',took());return a}catch(e){if(TEST)console.log('step failed',took(),e);if(k>2||['rate_limited','setup','no'].includes(e?.code))throw e;if(document.hidden){k--;await new Promise(f=>document.addEventListener('visibilitychange',f,{once:true}))}await wait(900*(k+2));return step(o,k+1)}};
+const step=async(o,k=0)=>{const t0=Date.now(),took=()=>((Date.now()-t0)/1000).toFixed(1)+'s';try{const a=await post(o);if(TEST)console.log('step ok',took());return a}catch(e){if(TEST)console.log('step failed',took(),e);if(k>1||['rate_limited','setup','no'].includes(e?.code))throw e;if(document.hidden){k--;await new Promise(f=>document.addEventListener('visibilitychange',f,{once:true}))}await wait(900*(k+2));return step(o,k+1)}};
 const REFINE=async t=>{const a=await step({text:t,st});st=a.st;return a},ANSWER=async()=>{let a=await step({send:1,st});while(a.next)a=await step({next:a.next});st=a.st;return a};
 // until the helper is the new one, use the earlier page
 fetch(HELPER+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:'{"hi":1}'}).then(r=>r.json()).then(a=>{if(!a.v)location.replace('fortune-teller-earlier.html')}).catch(()=>{});
