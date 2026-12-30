@@ -37,13 +37,13 @@ h1{font:italic 400 clamp(60px,9.6vw,124px)/.88 "Instrument Serif",Georgia,serif;
 form{position:fixed;left:0;right:0;bottom:0;padding:64px 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(#1d315900,#1d3159 46%);pointer-events:none}
 .box{pointer-events:auto;width:min(100% - 44px,780px);margin:0 auto;display:flex;align-items:flex-end;gap:14px;border-bottom:1.5px solid #d9aa5c;padding-bottom:10px}
 .note{width:min(100% - 44px,780px);margin:12px auto 0;color:#b9c4dc;font-size:12.5px;line-height:1.4}
-textarea{flex:1;min-width:0;resize:none;background:none;border:0;outline:0;color:#fff;height:1.2em;max-height:4.8em;padding:0;font:italic 400 clamp(28px,3.7vw,44px)/1.15 "Instrument Serif",Georgia,serif;letter-spacing:-.015em}
+textarea{flex:1;overflow:hidden;scrollbar-width:none;min-width:0;resize:none;background:none;border:0;outline:0;color:#fff;height:1.2em;max-height:4.8em;padding:0;font:italic 400 clamp(28px,3.7vw,44px)/1.15 "Instrument Serif",Georgia,serif;letter-spacing:-.015em}
 textarea::placeholder{color:#93a3c4;opacity:1}.box:focus-within{border-color:#f0c67d;box-shadow:0 1.5px 0 #f0c67d}
 .go{flex:none;width:50px;height:46px;display:grid;place-items:center}.go img{width:44px;height:44px;object-fit:contain;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}.go:hover img{transform:rotate(45deg) scale(1.12)}.go:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:2px solid #f0c67d;outline-offset:5px;border-radius:2px}textarea:focus-visible{outline:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sky.top{position:absolute;inset:0 0 auto;height:130px;background:none}.sky.top::after{display:none}.sky .near{display:none}
-@media(max-width:960px){.sky img:not(.near){display:none}.sky .near{display:block}main{padding-top:122px}}
+@media(max-width:1240px){.sky img:not(.near){display:none}.sky .near{display:block}main{padding-top:122px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="sky" aria-hidden="true"></div>
