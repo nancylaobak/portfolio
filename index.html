@@ -11,7 +11,7 @@ main{container-type:inline-size}
 /* Everything is measured in --u, one shared unit, so objects keep their real sizes next to each other.
    --gp is the gap between columns. Things are pinned to the top or bottom of the first screen (--vh), like a packed tray, and the drawer
    keeps going below it (--more) */
-.tray{--vh:calc(100svh - 2*var(--p));--more:max(0px,83*var(--u) - var(--vh));--u:min(100cqw/107,var(--vh)/43.5);--gp:calc((100cqw - 92.4*var(--u))/4);--ts:3.2;position:relative;width:100cqw;height:calc(var(--vh) + var(--more))}
+.tray{--vh:calc(100svh - 2*var(--p));--more:max(0px,86*var(--u) - var(--vh));--u:min(100cqw/114,var(--vh)/43.5);--gp:calc((100cqw - 92.4*var(--u))/4);--ts:3.2;position:relative;width:100cqw;height:calc(var(--vh) + var(--more))}
 :where(.tray) header{position:absolute;left:0;top:0;width:calc(21*var(--u))}
 h1{font:italic 400 calc(7.8*var(--u))/.8 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;margin:-.06em 0 0 -.03em;color:#20352b}
 header p{margin:1em 0 0;font:400 calc(1.6*var(--u))/1.35 "Schibsted Grotesk",system-ui,sans-serif;text-wrap:balance}
@@ -28,7 +28,7 @@ header p{margin:1em 0 0;font:400 calc(1.6*var(--u))/1.35 "Schibsted Grotesk",sys
 .m{--w:21.4;--h:31.65;left:calc(44*var(--u) + 2*var(--gp));bottom:var(--more);width:calc(22*var(--u))}
 .t{--w:15.6;--h:15.69;left:calc(65.8*var(--u) + 3*var(--gp));top:0;width:calc(18.5*var(--u))}
 .c{--w:16;--h:10.5;left:0;bottom:var(--more)}
-.y{--w:23;--h:32.7;left:calc(21*var(--u) + var(--gp));top:calc(45*var(--u));width:calc(23*var(--u))}
+.y{--w:23;--h:32.7;left:calc(21*var(--u) + var(--gp));top:calc(48*var(--u));width:calc(23*var(--u))}
 .y b{white-space:nowrap}
 .soon{background:#d3a1b1;color:#141414;font:400 clamp(11px,calc(1.05*var(--u)),17px)/1 "IBM Plex Mono",ui-monospace,monospace;padding:.42em .6em .48em;white-space:nowrap}
 .tx>.soon{position:absolute;left:0;top:calc(100% + .75*var(--u))}.note .soon{display:inline-block;font-size:1em}
@@ -55,7 +55,7 @@ a.bk:hover i,a.bk:focus-visible i{transform:none}
 .book .right{position:absolute;isolation:isolate;left:var(--rx);top:var(--ry);width:var(--rw);height:var(--rh);opacity:0;transition:opacity .1s .6s}
 /* written in the middle of the page, level with the drawing across from it */
 .book .right img{inset:0}
-.book .note{position:absolute;left:var(--nx,10.1%);top:50%;transform:translateY(-50%);width:var(--nw,69%);mix-blend-mode:multiply;font:400 clamp(11.5px,calc(.95*var(--u)),16px)/1.5 "IBM Plex Mono",ui-monospace,monospace;color:#4b5a52}
+.book .note{position:absolute;left:var(--nx,10.1%);top:50%;transform:translateY(-50%);width:var(--nw,69%);font:400 clamp(11.5px,calc(.95*var(--u)),16px)/1.5 "IBM Plex Mono",ui-monospace,monospace;color:#4b5a52}
 .note em{display:block;margin-top:1.1em;font-style:normal}
 .book .shut{inset:0;transition:opacity .1s .6s}
 .cover{left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch);transform-origin:0 50%}
@@ -87,6 +87,16 @@ a.t:hover i,a.t:focus-visible i{transform:none}
 /* dot grid: change 10px for spacing, #dcdfdd for how dark the dots are */
 body{background:#fff radial-gradient(circle,#dcdfdd .7px,transparent 1.1px) 0 0/10px 10px}
 .story:not(#p-search)>div:not(.open) img{mix-blend-mode:multiply}
+:where(.tray) nav :is(.bk,.t) i{filter:none}
+.book .sh,.book .sl{max-width:none}.book .sl{opacity:0;transition:opacity .12s}
+.bk:hover .sl,.bk:focus-visible .sl,.bk.go .sl{opacity:1;transition:opacity .35s .4s}
+:is(.g,.y) .sh{left:-31.56%;top:-22.20%;width:163.11%;height:144.39%}
+:is(.g,.y) .sl{left:-118.01%;top:-22.98%;width:149.56%;height:144.94%}
+.m .sh{left:-33.92%;top:-22.93%;width:167.83%;height:145.86%}
+.m .sl{left:-126.95%;top:-25.14%;width:161.37%;height:150.40%}
+.fold .fs{visibility:visible!important;left:-49.86%;top:-54.55%;width:199.72%;height:208.54%}
+/* tells the browser to keep these ready, so moving them costs nothing */
+@media(hover:hover){.book,.cover,.tray nav i{will-change:transform}.right,.shut,.sl,.band{will-change:opacity}}
 :focus-visible{outline:3px solid #27429a;outline-offset:6px;border-radius:3px}
 /* the pink ribbon across the corner. To take it down, delete the <p class="ribbon"> line */
 .ribbon-box{position:absolute;right:0;top:0;width:var(--s);height:var(--s);--s:clamp(150px,16vw,280px);overflow:hidden;pointer-events:none;z-index:4}
@@ -185,10 +195,10 @@ body{--e:clamp(18px,4vw,80px);overflow-x:clip}
 <main><div class="tray">
 <header><h1>Nancy Ke Laobak</h1><p>I design and lead the way to new, useful things.</p></header>
 <nav aria-label="Main">
-<a class="g bk" tabindex="0"><i><span class="book"><span class="right"><img src="book-right.webp" alt=""><span class="note">A new way for Manulife retirement customers in the US and Canada to talk through retirement with AI.<em><span class="soon">Coming soon</span></em></span></span><img class="shut" src="green.webp" alt=""><span class="cover"><img src="book-cover.webp" alt=""><img class="left" src="book-left-drawn.webp" alt=""></span></span></i><span class="tx"><b><mark>Conversational AI guide</mark></b><span class="soon">Coming soon</span></span></a>
-<a class="m up bk" href="#curation-platform"><i><span class="book"><span class="right"><img src="pink-right.webp" alt=""><span class="note">Turning doctors’ notes into data for cancer researchers at Dana-Farber.</span></span><img class="shut" src="mauve.webp" alt=""><span class="cover"><img src="pink-cover.webp" alt=""><img class="left" src="pink-left-drawn.webp" alt=""></span><img class="band" src="pink-band.webp" alt=""></span></i><span class="tx"><b><mark>Cancer curation platform</mark></b></span></a>
-<a class="y bk" href="#search-experiences"><i><span class="book"><span class="right"><img src="ochre-right.webp" alt=""><span class="note">Helping researchers and medical teams find what they need in huge databases.</span></span><img class="shut" src="ochre.webp" alt=""><span class="cover"><img src="ochre-cover.webp" alt=""><img class="left" src="ochre-left.webp" alt=""></span></span></i><span class="tx"><b><mark>Search experiences</mark></b></span></a>
-<a class="t" href="fortune-teller.html"><i><span class="fold"><img class="flat" src="teller.webp" alt=""><canvas width="480" height="525"></canvas><span class="flaps"><img src="teller-open.webp" alt=""><img class="hush" src="teller-hush.webp" alt=""><q>It isn’t lost.<br>Look somewhere<br>low, near water.</q></span></span></i><span class="tx"><b><mark>Fortune teller</mark></b><small>Try my fortune-telling agent. It might spook you how accurate it is.</small></span></a>
+<a class="g bk" tabindex="0"><i><span class="book"><img class="sh" src="green-shadow.webp" alt=""><img class="sl" src="green-left-shadow.webp" alt=""><span class="right"><img src="book-right.webp" alt=""><span class="note">A new way for Manulife retirement customers in the US and Canada to talk through retirement with AI.<em><span class="soon">Coming soon</span></em></span></span><img class="shut" src="green.webp" alt=""><span class="cover"><img src="book-cover.webp" alt=""><img class="left" src="book-left-drawn.webp" alt=""></span></span></i><span class="tx"><b><mark>Conversational AI guide</mark></b><span class="soon">Coming soon</span></span></a>
+<a class="m up bk" href="#curation-platform"><i><span class="book"><img class="sh" src="mauve-shadow.webp" alt=""><img class="sl" src="mauve-left-shadow.webp" alt=""><span class="right"><img src="pink-right.webp" alt=""><span class="note">Turning doctors’ notes into data for cancer researchers at Dana-Farber.</span></span><img class="shut" src="mauve.webp" alt=""><span class="cover"><img src="pink-cover.webp" alt=""><img class="left" src="pink-left-drawn.webp" alt=""></span><img class="band" src="pink-band.webp" alt=""></span></i><span class="tx"><b><mark>Cancer curation platform</mark></b></span></a>
+<a class="y bk" href="#search-experiences"><i><span class="book"><img class="sh" src="green-shadow.webp" alt=""><img class="sl" src="green-left-shadow.webp" alt=""><span class="right"><img src="ochre-right.webp" alt=""><span class="note">Helping researchers and medical teams find what they need in huge databases.</span></span><img class="shut" src="ochre.webp" alt=""><span class="cover"><img src="ochre-cover.webp" alt=""><img class="left" src="ochre-left.webp" alt=""></span></span></i><span class="tx"><b><mark>Search experiences</mark></b></span></a>
+<a class="t" href="fortune-teller.html"><i><span class="fold"><canvas class="fs" width="290" height="304"></canvas><img class="flat" src="teller.webp" alt=""><canvas class="ff" width="480" height="525"></canvas><span class="flaps"><img src="teller-open.webp" alt=""><img class="hush" src="teller-hush.webp" alt=""><q>It isn’t lost.<br>Look somewhere<br>low, near water.</q></span></span></i><span class="tx"><b><mark>Fortune teller</mark></b><small>Try my fortune-telling agent. It might spook you how accurate it is.</small></span></a>
 <a class="c up" href="#about"><i><img src="card.webp" alt=""><span class="cardname" aria-hidden="true">Nancy Ke Laobak</span></i><span class="tx"><b><mark>About me</mark></b><small>Industrial design, wallpaper, cancer research, and now AI.</small></span></a>
 <a class="k up" href="#crafts"><i><img src="ruler.webp" alt=""><img src="knife.webp" alt=""></i><span class="tx"><b><mark>Crafts</mark></b><small>Things I make.</small></span></a>
 </nav></div></main>
@@ -316,17 +326,23 @@ addEventListener('pageshow',()=>t.classList.remove('go'));
 document.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches)for(const n of document.querySelectorAll('.tray nav a:not([href])'))n.classList.toggle('go',n.contains(e.target)&&!n.classList.contains('go'))});
 // its frames: 0 resting, 14 pinched wide, 28 pinched tall, 48 open. It goes through each once, with a beat after
 // each fold (HOLD, in frames of MS each). Closing starts from wherever it is, at double speed, and doesn't pause.
-{const fold=t.querySelector('.fold'),cx=fold.querySelector('canvas').getContext('2d'),sheet=new Image,MS=22,HOLD=8,WIDE=14,TALL=28,OPEN=48;
-let at=0,want=false,path=[],last=0,raf=0;
+{const fold=t.querySelector('.fold'),MS=22,HOLD=8,WIDE=14,TALL=28,OPEN=48;
+// each pose is cut out ahead of time, so the first unfolding is as smooth as the rest
+const strip=async(src,c,w,h)=>{const m=new Image;m.src=src;await m.decode();const x=c.getContext('2d'),cut=await Promise.all(Array.from({length:49},(_,i)=>self.createImageBitmap?createImageBitmap(m,i%7*w,Math.floor(i/7)*h,w,h).catch(()=>0):0));
+ const put=(i,o)=>{x.globalAlpha=o;cut[i]?x.drawImage(cut[i],0,0):x.drawImage(m,i%7*w,Math.floor(i/7)*h,w,h,0,0,w,h)};
+ return(i,j,f)=>{x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);put(i,1);if(f>0&&i!==j){put(j,f)}}};
+let ready=false,paint=()=>{},at=0,want=false,path=[],start=0,from=0,raf=0;
 const to=(a,b)=>Array.from({length:Math.abs(b-a)},(_,i)=>a+(i+1)*Math.sign(b-a)),beat=(f,n=HOLD)=>Array(n).fill(f);
-const draw=()=>{cx.clearRect(0,0,480,525);cx.drawImage(sheet,at%7*480,Math.floor(at/7)*525,480,525,0,0,480,525);fold.classList.toggle('moving',at>0&&at<OPEN);fold.classList.toggle('told',at===OPEN);t.classList.toggle('wide',want&&at>TALL)};
-const step=now=>{const n=Math.min(Math.floor((now-last)/MS),path.length);if(n>0){at=path[n-1];path.splice(0,n);last+=n*MS;draw()}raf=path.length?requestAnimationFrame(step):0};
+const draw=(j=at,f=0)=>{paint(at,j,f);fold.classList.toggle('moving',at>0&&at<OPEN||f>0);fold.classList.toggle('told',at===OPEN&&!f);t.classList.toggle('wide',want&&at>TALL)};
+const step=now=>{const x=Math.max(0,(now-start)/MS),n=Math.min(Math.floor(x),path.length);at=n?path[n-1]:from;const done=n>=path.length;draw(done?at:path[n],done?0:x-n);raf=done?0:requestAnimationFrame(step)};
 const check=()=>{const on=t.matches(':hover,:focus-visible,.go');if(on===want)return;want=on;
- if(matchMedia('(prefers-reduced-motion:reduce)').matches||!sheet.naturalWidth){path=[];at=on?OPEN:0;draw();return}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!ready){path=[];at=on?OPEN:0;draw();return}
  path=on?to(at,OPEN).flatMap(f=>f===WIDE?beat(f):f===TALL?beat(f,HOLD+3):[f]):to(at,0).filter(f=>f%2===0);
  if(!on)t.classList.remove('wide');
- last=performance.now();if(!raf)raf=requestAnimationFrame(step)};
-sheet.src='teller-frames.webp';sheet.decode?.().catch(()=>{});
+ from=at;start=performance.now();if(!raf)raf=requestAnimationFrame(step)};
+Promise.all([strip('teller-frames.webp',fold.querySelector('.ff'),480,525),strip('teller-shadows.webp',fold.querySelector('.fs'),290,304)]).then(p=>{paint=(i,j,f)=>{for(const q of p)q(i,j,f)};ready=true;draw()}).catch(()=>{});
+// unpack the insides of the notebooks early, so the first opening doesn't stall
+addEventListener('load',()=>{for(const m of document.querySelectorAll('.book img,.flaps img'))m.decode?.().catch(()=>{})});
 for(const e of['pointerenter','pointerleave','focus','blur'])t.addEventListener(e,()=>requestAnimationFrame(check));
 new MutationObserver(check).observe(t,{attributeFilter:['class']})}
 // which page is showing: the address ends in #about, #curation-platform or #crafts
