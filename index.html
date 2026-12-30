@@ -29,6 +29,7 @@ header p{margin:1em 0 0;font:400 calc(1.6*var(--u))/1.35 "Schibsted Grotesk",sys
 .t{--w:15.6;--h:15.69;left:calc(65.8*var(--u) + 3*var(--gp));top:0;width:calc(18.5*var(--u))}
 .c{--w:16;--h:10.5;left:0;bottom:var(--more)}
 .y{--w:23;--h:32.7;left:calc(21*var(--u) + var(--gp));top:calc(45*var(--u));width:calc(23*var(--u))}
+.y b{white-space:nowrap}
 .cardname{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:.15em;font:italic 400 calc(1.75*var(--u))/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;color:#2b3a33;white-space:nowrap}
 .m .tx,.c .tx,.y .tx{order:-1}
 .k{--rh:min(46.8*var(--u),var(--vh));left:calc(65.8*var(--u) + 3*var(--gp));right:0;bottom:var(--more);height:var(--rh);justify-content:flex-end}
@@ -97,8 +98,7 @@ body:not([data-view=home]) .ribbon-box{display:none}
  .tray{--vh:calc(.94*(100svh - 2*var(--p) - var(--rb)));--more:calc(43*var(--u));--u:min(100cqw/62.5,var(--vh)/82.5);--gp:calc((100cqw - 55.6*var(--u))/2);--ts:3.3;--hd:calc(15*var(--u))}
  header{width:auto}h1{font-size:calc(9*var(--u));line-height:.81;white-space:nowrap}header p{margin-top:.95em;font-size:calc(1.9*var(--u))}
  .g{left:0;top:var(--hd);--slide:86.45%}.y{left:0;top:calc(var(--vh) + 4*var(--u));--slide:86.45%}.c{left:0}
- .t.wide .tx{opacity:0;transition:opacity .15s}
- .t{--grow:1.35;--mx:-1.5;--my:1.4;--drop:0;left:calc(23*var(--u) + var(--gp));top:var(--hd);width:calc(22*var(--u))}
+ .t{--grow:1.25;--mx:-1.35;--my:1.3;--drop:6.2;left:calc(23*var(--u) + var(--gp));top:var(--hd);width:calc(22*var(--u))}
  .m{left:calc(23*var(--u) + var(--gp));--slide:-10%}
  .m .tx,.c .tx,.y .tx{order:0}
  .k{left:auto;top:var(--hd);bottom:auto;height:auto;--rh:calc(46.8*var(--u))}
@@ -107,7 +107,7 @@ body:not([data-view=home]) .ribbon-box{display:none}
 /* phones: the ruler lies across the bottom */
 @media(max-aspect-ratio:5/4) and (max-width:600px){
  .tray{--u:min(100cqw/48.5,var(--vh)/100);--hd:calc(14.5*var(--u));--gp:calc(100cqw - 45*var(--u));--ts:3.5}
- h1{font-size:calc(7.4*var(--u))}.book .note{font-size:calc(1.5*var(--u));line-height:1.4}.flaps q{font-size:calc(.98*var(--u))}.t{--grow:1.45;--mx:-1.8;--my:1.5}
+ h1{font-size:calc(7.4*var(--u))}.book .note{font-size:calc(1.5*var(--u));line-height:1.4}.flaps q{font-size:calc(.98*var(--u))}.t{--grow:1.3;--mx:-1.4;--my:1.35;--drop:6.9}
  .c,.m{bottom:calc(16*var(--u) + var(--more))}
  .k{left:0;right:0;top:auto;bottom:var(--more);height:calc(12*var(--u))}
  .k i{position:absolute;left:0;top:0;width:calc(46.8*var(--u));height:calc(12*var(--u))}
@@ -181,7 +181,7 @@ body{--e:clamp(18px,4vw,80px);overflow-x:clip}
 <nav aria-label="Main">
 <a class="g bk" tabindex="0"><i><span class="book"><span class="right"><img src="book-right.webp" alt=""><span class="note">A new way for Manulife retirement customers in the US and Canada to talk through retirement with AI.<em>Coming soon.</em></span></span><img class="shut" src="green.webp" alt=""><span class="cover"><img src="book-cover.webp" alt=""><img class="left" src="book-left-drawn.webp" alt=""></span></span></i><span class="tx"><b><mark>Conversational AI guide</mark></b></span></a>
 <a class="m up bk" href="#curation-platform"><i><span class="book"><span class="right"><img src="pink-right.webp" alt=""><span class="note">Turning doctors’ notes into data for cancer researchers at Dana-Farber.</span></span><img class="shut" src="mauve.webp" alt=""><span class="cover"><img src="pink-cover.webp" alt=""><img class="left" src="pink-left-drawn.webp" alt=""></span><img class="band" src="pink-band.webp" alt=""></span></i><span class="tx"><b><mark>Cancer curation platform</mark></b></span></a>
-<a class="y bk" tabindex="0"><i><span class="book"><span class="right"><img src="ochre-right.webp" alt=""><span class="note">Words to come.</span></span><img class="shut" src="ochre.webp" alt=""><span class="cover"><img src="ochre-cover.webp" alt=""><img class="left" src="ochre-left.webp" alt=""></span></span></i><span class="tx"><b><mark>New notebook</mark></b></span></a>
+<a class="y bk" tabindex="0"><i><span class="book"><span class="right"><img src="ochre-right.webp" alt=""><span class="note">Coming soon.</span></span><img class="shut" src="ochre.webp" alt=""><span class="cover"><img src="ochre-cover.webp" alt=""><img class="left" src="ochre-left.webp" alt=""></span></span></i><span class="tx"><b><mark>Search experiences</mark></b></span></a>
 <a class="t" tabindex="0"><i><span class="fold"><img class="flat" src="teller.webp" alt=""><canvas width="480" height="525"></canvas><span class="flaps"><img src="teller-open.webp" alt=""><img class="hush" src="teller-hush.webp" alt=""><q>It isn’t lost.<br>Look somewhere<br>low, near water.</q></span></span></i><span class="tx"><b><mark>Fortune teller</mark></b><small>Try my fortune-telling agent. It might spook you how accurate it is.</small></span></a>
 <a class="c up" href="#about"><i><img src="card.webp" alt=""><span class="cardname" aria-hidden="true">Nancy Ke Laobak</span></i><span class="tx"><b><mark>About me</mark></b><small>Industrial design, wallpaper, cancer research, and now AI.</small></span></a>
 <a class="k up" href="#crafts"><i><img src="ruler.webp" alt=""><img src="knife.webp" alt=""></i><span class="tx"><b><mark>Crafts</mark></b><small>Things I make.</small></span></a>
