@@ -86,7 +86,7 @@ a.t:hover i,a.t:focus-visible i{transform:none}
 .t.wide .tx{transform:translateY(calc(var(--drop)*var(--u)));transition:transform .5s cubic-bezier(.4,0,.2,1)}
 /* dot grid: change 10px for spacing, #dcdfdd for how dark the dots are */
 body{background:#fff radial-gradient(circle,#dcdfdd .7px,transparent 1.1px) 0 0/10px 10px}
-.story>div:not(.open) img{mix-blend-mode:multiply}
+.story:not(#p-search)>div:not(.open) img{mix-blend-mode:multiply}
 :focus-visible{outline:3px solid #27429a;outline-offset:6px;border-radius:3px}
 /* the pink ribbon across the corner. To take it down, delete the <p class="ribbon"> line */
 .ribbon-box{position:absolute;right:0;top:0;width:var(--s);height:var(--s);--s:clamp(150px,16vw,280px);overflow:hidden;pointer-events:none;z-index:4}
