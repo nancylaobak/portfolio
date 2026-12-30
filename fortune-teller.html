@@ -32,7 +32,7 @@ h1{font:italic 400 clamp(60px,9.6vw,124px)/.88 "Instrument Serif",Georgia,serif;
 .more{margin-top:1.8em!important;max-width:54ch;animation:fade 1s .9s both}@keyframes fade{from{opacity:0}}
 .past{opacity:.5;transition:opacity 1s}
 .wait{display:flex;gap:16px;align-items:center;height:64px;margin-top:22px!important}.wait img{width:28px;height:28px;object-fit:contain;animation:turn 1.5s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
-.wait span{color:#b9c4dc}
+.wait{height:auto;min-height:64px}.wait img{flex:none}.wait span{color:#f3ead7;margin-left:6px;font:italic 400 clamp(24px,3vw,36px)/1.1 "Instrument Serif",Georgia,serif;letter-spacing:-.012em;animation:fade .9s both;text-wrap:balance}
 @keyframes turn{0%,100%{opacity:.15;transform:scale(.55) rotate(-20deg)}50%{opacity:1;transform:none}}
 form{position:fixed;left:0;right:0;bottom:0;padding:64px 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(#1d315900,#1d3159 46%);pointer-events:none}
 .box{pointer-events:auto;width:min(100% - 44px,780px);margin:0 auto;display:flex;align-items:flex-end;gap:14px;border-bottom:1.5px solid #d9aa5c;padding-bottom:10px}
@@ -76,15 +76,20 @@ const el=(cls,text)=>{const e=document.createElement('p');e.className=cls;if(cls
 const see=e=>e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
 const grow=()=>{box.style.height='auto';box.style.height=box.scrollHeight+'px'};
 const clock=t=>{const d=new Date(t),n=new Date,h=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).toLowerCase();return d.toDateString()===n.toDateString()?h:`${h} on ${d.toLocaleDateString([],{weekday:'long'})}`};
-const turn=async t=>{const r=await fetch(HELPER+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,text:t,st})}),a=await r.json().catch(()=>({}));if(!r.ok)throw{code:a.code||'stuck'};st=a.st;return a};
+const one=async t=>{const r=await fetch(HELPER+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,text:t,st})}),a=await r.json().catch(()=>({}));if(!r.ok)throw{code:a.code||'stuck'};st=a.st;return a};
+// if it gets stuck, it quietly tries once more before saying so
+const turn=t=>one(t).catch(e=>{if(e?.code==='rate_limited'||e?.code==='no')throw e;return one(t)});
+// what it says while it thinks, and after how many seconds
+const HANG=[[4,'Hang on.'],[9,'I’m actually figuring this out, so it takes a while.'],[17,'Trust me.'],[30,'Still figuring it out.'],[45,'Almost. Trust me.']];
 async function send(text){
  text=text.trim();if(!text||busy)return;busy=true;go.disabled=true;document.body.classList.add('busy');box.value='';grow();
  const cont=st.asks>0;if(!cont)[...stream.children].forEach(e=>e.classList.add('past'));
- el('q',text);const w=document.createElement('div');w.className='wait';const before=st.log.slice();w.setAttribute('aria-label','Thinking');w.innerHTML=[1,8,3].map((n,i)=>`<img src="stars/s${n}.webp" alt="" style="--i:${i}">`).join('')+'<span></span>';stream.append(w);see(w);
- let e;try{const a=await turn(text);w.remove();if(a.again){a.short=`Not yet.\nAsk me again after\n${clock(a.again)}.`;a.more='I can’t see this one clearly right now. That isn’t a no. Ask the same thing again then, and I’ll answer.'}
+ el('q',text);const w=document.createElement('div');w.className='wait';const before=st.log.slice();w.setAttribute('aria-label','Thinking');w.innerHTML=[1,8,3].map((n,i)=>`<img src="stars/s${n}.webp" alt="" style="--i:${i}">`).join('')+'<span role="status"></span>';stream.append(w);see(w);
+ const say=w.querySelector('span'),later=HANG.map(([s,t])=>setTimeout(()=>{say.textContent=t;say.style.animation='none';say.offsetWidth;say.style.animation=''},s*1000));
+ let e;try{const a=await turn(text);later.forEach(clearTimeout);w.remove();if(a.again){a.short=`Not yet.\nAsk me again after\n${clock(a.again)}.`;a.more='I can’t see this one clearly right now. That isn’t a no. Ask the same thing again then, and I’ll answer.'}
   if(a.care){e=el('ask','I’m going to stop the game here.');el('more','I’m an AI, and this matters more than a fortune. If you might hurt yourself, or you’re in danger, please talk to a person now. In the US you can call or text 988 any time, or call 911 if it’s happening right now. Somewhere else, your local emergency number can help. Is there someone who could be with you?')}
   else if(a.ask)e=el('ask',a.ask);else{e=el('a',a.short);if(a.more)el('more',a.more);}
- }catch(x){w.remove();st.log=before;e=el('ask',x?.code==='rate_limited'?'I’m resting. Try me again in a little while.':x?.code==='not_granted'?'I need your okay to answer. Ask again and say yes.':x?.code==='none'?'I can’t answer from here.':'It got stuck. Ask me again.');console.error(x);}
+ }catch(x){later.forEach(clearTimeout);w.remove();st.log=before;e=el('ask',x?.code==='rate_limited'?'I’m resting. Try me again in a little while.':x?.code==='not_granted'?'I need your okay to answer. Ask again and say yes.':x?.code==='none'?'I can’t answer from here.':'It got stuck. Ask me again.');console.error(x);}
  busy=false;go.disabled=false;document.body.classList.remove('busy');see(e);if(matchMedia('(hover:hover)').matches)box.focus({preventScroll:true});box.placeholder=st.asks?'Tell me':'What’s on your mind?'}
 $('form').addEventListener('submit',e=>{e.preventDefault();send(box.value)});
 box.addEventListener('input',grow);box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(box.value)}});
