@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative}img{position:absolute;filter:drop-shadow(1px 2px 2px #2b221480) drop-shadow(8px 14px 14px #2b22144d)}
+.home{background:#fff radial-gradient(#d5d9d7 1.1px,transparent 1.3px) 0 0/16px 16px}h1{position:absolute;margin:0;font:italic 400 132px/.86 "Instrument Serif",serif;letter-spacing:-.035em}
+.home h1{left:62px;top:96px;color:#1b3a2f}.home p{position:absolute;left:68px;top:478px;margin:0;font:400 29px/1.32 "Schibsted Grotesk",sans-serif;color:#1c1c1c}
+.t{background:conic-gradient(from 45deg at 66% 50%,#223a68 0 45deg,#1c3059 0 90deg,#1f3560 0 135deg,#192b51 0 180deg,#1d325c 0 225deg,#213863 0 270deg,#1a2d54 0 315deg,#20365f 0)}.t h1{left:66px;top:178px;color:#f3ead7;font-size:158px}.t p{display:none}.t::before{content:"";position:absolute;left:600px;top:10px;width:610px;height:610px;background:radial-gradient(closest-side,#6f8fc9b0,#6f8fc900)}</style>
+<body><script>
+const t=location.search.includes('t'),b=document.body;b.className=t?'t':'home';b.innerHTML=t?'<h1>Fortune<br>teller</h1>':'<h1>Nancy<br>Ke<br>Laobak</h1><p>I design and lead the way<br>to new, useful things.</p>';
+const add=(s,x,y,w,r=0)=>{const i=new Image;i.src=s;i.style.cssText=`left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)`;b.append(i)};
+if(t){add('teller.webp',710,118,390);[[0,30,40,96,-8],[8,1096,20,84,6],[5,560,60,52,0],[4,500,520,60,10],[1,1110,520,70,14],[9,300,60,44,0],[3,90,510,64,0],[7,640,480,40,0]].forEach(([n,...a])=>add(`stars/s${n}.webp`,...a))}
+else{add('green.webp',486,40,212);add('blue.webp',742,40,212);add('mauve.webp',486,366,200);add('ochre.webp',742,366,212);add('teller.webp',985,52,166);add('ruler.webp',1092,276,46);add('knife.webp',1030,398,22)}
+</script></body>
