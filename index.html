@@ -221,6 +221,9 @@ body{--e:clamp(18px,4vw,80px);overflow-x:clip}
 .panel{container-type:inline-size;background:#20483a;color:#fff;margin:28px 0 32px;padding:clamp(20px,2.2vw,30px)}
 .panel .flow{grid-template-columns:1.15fr auto 1fr auto 1.2fr auto 1.05fr;gap:12px;font-size:15px;line-height:1.4}.panel .flow>i{font-size:20px}.panel .flow .slips{gap:6px}.panel .flow .slips li{font-size:13px;padding:4px 8px}.panel .flow .src{padding:14px}.panel .flow .mono{font-size:12px;margin-bottom:9px}
 @container(max-width:600px){.panel .flow{grid-template-columns:minmax(0,1fr);gap:14px}.panel .flow>i{transform:rotate(90deg);justify-self:start}}
+.ask{margin:.5em 0 .5em;max-width:26ch}.ask.big{font-size:clamp(28px,3vw,44px);line-height:1.12}.story .term{color:#8a4a55;font-size:clamp(15px,1.25vw,18px);margin:0 0 1.8em}
+#p-curation .ex+.g3{margin-top:clamp(36px,6vh,64px)}#p-curation .part h2{font-size:clamp(32px,3.4vw,50px)}#p-curation>.hat{margin-bottom:clamp(36px,6vh,64px)}
+.shot{display:block;width:100%;height:auto;margin-top:26px}.scroller img{display:block;width:100%;height:auto}
 </style></head><body data-view="home">
 <div class="ribbon-box"><p class="ribbon"><span>Trying something new.</span> <span>Pardon the mess.</span></p></div>
 <main><div class="tray">
@@ -270,18 +273,31 @@ body{--e:clamp(18px,4vw,80px);overflow-x:clip}
 </section>
 <section id="p-curation" class="story"><div class="bar"><a href="#home">Nancy Ke Laobak</a><nav class="mini" aria-label="Pages"><a href="#conversational-ai" aria-label="Conversational AI guide" title="Conversational AI guide"><img src="green.webp" alt="" style="--mh:58px"></a><a href="#about" aria-label="About me" title="About me"><img src="card.webp" alt="" style="--mh:30px"></a><a href="#personal-investing" aria-label="Personal investing" title="Personal investing"><img src="blue.webp" alt="" style="--mh:58px"></a><a href="#curation-platform" aria-label="Cancer curation platform" title="Cancer curation platform" aria-current=page><img src="mauve.webp" alt="" style="--mh:56px"></a><a href="#search-experiences" aria-label="Search experiences" title="Search experiences"><img src="ochre.webp" alt="" style="--mh:58px"></a><a href="#crafts" aria-label="Crafts" title="Crafts"><img src="ruler.webp" alt="" style="--mh:62px"></a></nav></div>
 
-<div class="open"><div><h2>Cancer curation platform</h2><p class="big">Was the patient stable? Doctors needed to know, and the answer wasn’t written down in any one place.</p></div><img src="mauve.webp" alt=""></div>
-<dl class="facts"><div><dt>Where</dt><dd>Dana-Farber Cancer Institute</dd></div><div><dt>When</dt><dd>2017-2020</dd></div><div><dt>My role</dt><dd>Product Designer, plus Product Owner during transition phases</dd></div></dl>
-<div><span class="mono">Ill-defined</span><h3>The answer was in pieces</h3><p>“How many months did the patient remain stable after diagnosis?” sounds simple. But it had to be inferred from records in very different states.</p><div class="g3 under">
+<div class="open"><div><h2>Cancer curation platform</h2><p class="big">How I helped turn scattered patient records into data researchers could use.</p></div><img src="mauve.webp" alt=""></div>
+<dl class="facts"><div><dt>Where</dt><dd>Dana-Farber Cancer Institute</dd></div><div><dt>When</dt><dd>2017-2020</dd></div><div><dt>My role</dt><dd>Product designer, product owner, data analyst</dd></div></dl>
+
+<div><div class="ex"><h3>The answers were in pieces</h3><div><p>Cancer researchers ask questions like:</p>
+<p class="big ask">“How long did patients live without their cancer getting worse?”</p>
+<p class="mono term">Progression-free survival, or PFS</p>
+<p>Questions like these are hard to answer when the information is scattered across very different sources.</p></div></div>
+<div class="g3 under">
 <div><img src="img/icon-a.webp" alt="" loading="lazy"><h4>Structured data</h4><p>Easy to analyze, like billing codes.</p></div>
 <div><img src="img/icon-b.webp" alt="" loading="lazy"><h4>Structured, poor quality</h4><p>Medications and treatment plans, with pieces missing.</p></div>
 <div><img src="img/icon-c.webp" alt="" loading="lazy"><h4>Free-text notes</h4><p>Not machine-readable, but this is where you find out <strong>how patients respond to treatment</strong>.</p></div></div></div>
-<div class="g2"><div><h3>First, what are we looking for?</h3><p>I worked out what data was needed with clinicians, curators, leadership, and engineers, and wrote it down in one central <strong>Data Dictionary</strong>. I learned Python along the way to support the data logic.</p></div><img src="img/sketch.webp" alt="Hand sketch: structured and unstructured data flow into one platform and database, then out to clinicians, researchers and other apps" loading="lazy"></div>
-<div><h3>Then, a tool to get there</h3><div class="g2 left"><div><p>Clinical Research Coordinators were digging through Epic and retyping what they found into Excel or REDCap. It was slow, repetitive, and often inconsistent.</p><p>So the platform puts <strong>the notes on the left and the data on the right</strong>. It fills in what it can, and every field explains what belongs in it.</p><p>I designed it, then built the design system and front end.</p></div><img src="img/interface.webp" alt="The Curation Platform on a laptop: pathology reports on the left, structured cancer fields on the right" loading="lazy"></div></div>
-<div><span class="mono">More defined</span><h3>Now you could see the answer</h3>
-<div class="scroller"><img src="img/chart.webp" alt="A patient timeline across four calendar years: diagnosis, two treatments, imaging, symptoms and tumor markers" loading="lazy"></div>
+
+<div class="ex"><h3>What we built</h3><div><p>A tool for turning those records into one clean data set. A framework called PRISSMM defines what to look for. Our platform gave people a way to find it, record it, and get it right.</p>
+<p>To design that, I had to understand both the framework and the medicine behind it.</p></div></div>
+
+<div class="part"><h2>The hats I wore</h2></div>
+<div class="ex hat"><h3>Product owner: understand every piece of data</h3><div><p>I kept the data dictionary, and went to clinicians and other experts until I knew what every element meant and why it mattered.</p></div></div>
+<div class="ex hat"><h3>Designer: make it easy to get right</h3><div><p>People were copying notes into Excel by hand. I put the notes on the left and the data on the right, with each field explaining what belongs in it. I also built the design system and front end.</p><img class="shot" src="img/interface.webp" alt="The Curation Platform on a laptop: pathology reports on the left, structured cancer fields on the right" loading="lazy"></div></div>
+<div class="ex"><h3>Data analyst: show what it’s for</h3><div><p>I learned Python, and turned the clean data into a timeline of one patient’s whole treatment.</p></div></div>
+
+<div class="part"><h2>Now you could see the answer</h2></div>
+<div><div class="scroller"><img src="img/chart.webp" alt="A patient timeline across four calendar years: diagnosis, two treatments, imaging, symptoms and tumor markers" loading="lazy"></div>
 <div class="g2 left under"><img src="img/key.webp" alt="Key for the chart: pathology, imaging, signs, symptoms and medical assessment" loading="lazy">
-<div><p>I used the curated data to make this timeline, in Python and Plotly, then styled it in Sketch. A doctor can understand a patient’s treatment <strong>in minutes</strong> instead of searching through raw records.</p>
+<div><p>Follow the <strong>Medical Assessment</strong> row. On the first treatment, the arrows point down or stay flat for more than a year. Then one points up: the cancer is progressing, and the treatment changes. The time before that arrow is <strong>progression-free survival</strong>.</p>
+<p>That used to mean searching through raw records. Now a doctor could see it in minutes.</p>
 <p class="mono">The chart uses the <a href="https://www.mskcc.org/research-advantage/support/digital-health-projects/prissmm-cancer-data-modeling-system">PRISSMM™</a> system, developed by Dr. Deborah Schrag at Dana-Farber and now offered by Memorial Sloan Kettering.</p></div></div></div>
 <div class="field" style="margin-bottom:0"><h3>Impact</h3><div class="g3 nums">
 <div><b>6</b><p>patient cohorts curated on the platform for AACR Project GENIE BPC, a pan-cancer data effort across several institutions</p></div>
