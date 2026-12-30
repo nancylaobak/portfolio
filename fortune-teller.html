@@ -78,7 +78,7 @@ const grow=()=>{box.style.height='auto';box.style.height=box.scrollHeight+'px'};
 const clock=t=>{const d=new Date(t),n=new Date,h=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).toLowerCase();return d.toDateString()===n.toDateString()?h:`${h} on ${d.toLocaleDateString([],{weekday:'long'})}`};
 const post=async o=>{const r=await fetch(HELPER+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,...o})}),a=await r.json().catch(()=>({}));if(!r.ok)throw{code:a.code||'stuck',why:a.why||'no reply, '+r.status};return a};
 // if a step gets stuck, it quietly tries that step again before saying so
-const step=async(o,k=0)=>{try{return await post(o)}catch(e){if(k>0||['rate_limited','setup','no'].includes(e?.code))throw e;await new Promise(f=>setTimeout(f,900));return step(o,k+1)}};
+const TEST=location.search.includes('test'),note=m=>{if(TEST)el('more',m)};const step=async(o,k=0)=>{const t0=Date.now();try{const a=await post(o);note(`step ok, ${((Date.now()-t0)/1000).toFixed(1)}s`);return a}catch(e){note(`step FAILED after ${((Date.now()-t0)/1000).toFixed(1)}s: ${e?.code||e?.name} ${e?.why||e?.message||''}`);if(k>0||['rate_limited','setup','no'].includes(e?.code))throw e;await new Promise(f=>setTimeout(f,900));return step(o,k+1)}};
 const turn=async t=>{let a=await step({text:t,st});while(a.next)a=await step({next:a.next});st=a.st;return a};
 // what it says while it thinks, and after how many seconds
 const HANG=[[3,'Hang on.'],[6,'I’m actually figuring this out, so it takes a while.'],[11,'There’s a method to this madness, actually.'],[16,'But it’s a secret method. I can’t tell you what it is.'],[21.5,'If you know me, you know what it is.'],[28,'Trust me.'],[42,'Still figuring it out.']];
