@@ -114,7 +114,7 @@ async function play(){const me=++fold;pos=0;await sheet.decode().catch(()=>{});f
 async function shape(text){text=text.trim();if(!text||busy)return;busy=true;go.disabled=true;box.value='';grow();const was=JSON.stringify(st);
  if(B.dataset.s==='front'){big($('#shape .big'),text);at('shape')}S.classList.add('dim');box.placeholder='';
  try{const a=await REFINE(text);if(a.care)care();else if(a.again)notyet(a.again);else{big($('#shape .big'),a.question||a.say);say(a.question?a.say:'');$('.off').hidden=!a.good;box.placeholder=a.good?'Change anything?':a.question?'Tell me':'What’s on your mind?'}}
- catch(x){console.error(x);st=JSON.parse(was);say(trouble(x)+(TEST?` (${x?.code||x?.name||'?'}: ${x?.why||x?.message||''})`:''));box.value=text;grow();box.placeholder='Tell me'}
+ catch(x){console.error(x);st=JSON.parse(was);say(trouble(x)+` (${x?.why||x?.message||x?.code||'?'})`);box.value=text;grow();box.placeholder='Tell me'}
  S.classList.remove('dim');busy=false;go.disabled=false;if(matchMedia('(hover:hover)').matches)box.focus({preventScroll:true})}
 // ---- two: sending it off ----
 const HANG=[[4,'Hang on.'],[8,'I’m actually figuring this out, so it takes a while.'],[13,'There’s a method to this madness, actually.'],[18,'But it’s a secret method. I can’t tell you what it is.'],[23.5,'If you know me, you know what it is.'],[30,'Trust me.'],[44,'Still figuring it out.']];
@@ -123,7 +123,7 @@ async function send(){if(busy||!st.go)return;busy=true;const q=st.q;$('.hang').t
  const later=HANG.map(([s,t])=>setTimeout(()=>{const e=document.createElement('span');e.textContent=t;$('.hang').replaceChildren(e)},s*1000));
  try{const[a]=await Promise.all([ANSWER(),wait(6500)]);later.forEach(clearTimeout);$('.hang').textContent='';fold++;await move(48,900);await wait(650);if(!calm){$('.glow').classList.add('bloom');await wait(850)}
   if(a.again)notyet(a.again);else show({...a,was:q})}
- catch(x){console.error(x);later.forEach(clearTimeout);fold++;at('shape');say(trouble(x)+(TEST?` (${x?.code||x?.name||'?'}: ${x?.why||x?.message||''})`:''))}
+ catch(x){console.error(x);later.forEach(clearTimeout);fold++;at('shape');say(trouble(x)+` (${x?.why||x?.message||x?.code||'?'})`)}
  B.classList.remove('away');busy=false}
 $('form').addEventListener('submit',e=>{e.preventDefault();shape(box.value)});$('.off').addEventListener('click',send);
 $('.again').addEventListener('click',()=>{st={log:[],asks:0};$('.off').hidden=true;say('');box.placeholder='What’s on your mind?';at('front');box.focus({preventScroll:true})});
