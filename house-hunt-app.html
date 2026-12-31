@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>House hunt: try it. Nancy Ke Laobak</title><meta name="description" content="Score made-up houses the way my husband and I scored real ones.">
+<title>House hunt. Nancy Ke Laobak</title><meta name="description" content="Score made-up houses the way my husband and I scored real ones.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--d:"Space Grotesk",system-ui,sans-serif;--w:#fbcfe8;--o:#bbf7d0;--y:#fef08a}
@@ -28,14 +28,14 @@ dialog{border:3px solid #000;box-shadow:8px 8px 0 #000;padding:0;width:min(640px
 @media(max-width:560px){.five{grid-template-columns:1fr 1fr}.five div:last-child{grid-column:1/-1}.f{grid-template-columns:1fr}.card{grid-template-columns:96px 1fr}.card .b{grid-column:1/-1}}
 </style></head><body>
 <div class="top"><a href="./#house-hunt">Back</a><h1>House hunt</h1><button class="b sh y" id="addb">Add a house</button></div>
-<div class="note">Everything here is made up: the town, the houses, and the couple. What you change stays on your screen.</div>
-<div class="tools"><div class="grp"><span class="lab">You are</span><div class="seg" id="who"><button class="b w" data-u="w">Wren</button><button class="b o" data-u="o">Otis</button></div></div>
+<div class="note">Nancy and Andrew are real. The town, the houses, and what they say about them are made up. What you change stays on your screen.</div>
+<div class="tools"><div class="grp"><span class="lab">You are</span><div class="seg" id="who"><button class="b w" data-u="w">Nancy</button><span style="align-self:center;padding:0 9px">vs</span><button class="b o" data-u="o">Andrew</button></div></div>
 <div class="grp"><span class="lab">Visited</span><div class="seg" id="vis"><button class="b" data-v="">All</button><button class="b" data-v="1">Yes</button><button class="b" data-v="0">No</button></div></div>
 <div class="grp push"><div class="seg" id="view"><button class="b" data-m="table">Table</button><button class="b" data-m="map">Map</button></div></div></div>
-<main><details class="how"><summary>How scoring works</summary><div><p><b>Five things, 0 to 5 points each:</b> how close it is to family, the schools, the land, the size, and the price.</p><p><b>Add them up and multiply by 4.</b> The most a house can get is 100.</p><p><b>Any zero takes off 20 points.</b> A house that fails completely at one thing can’t hide it behind the others.</p><p><b>Then feelings count.</b> Wren and Otis can each add or take away up to 10 points, for whatever the numbers miss.</p></div></details><div id="out"></div></main>
+<main><details class="how"><summary>How scoring works</summary><div><p><b>Five things, 0 to 5 points each:</b> how close it is to family, the schools, the land, the size, and the price.</p><p><b>Add them up and multiply by 4.</b> The most a house can get is 100.</p><p><b>Any zero takes off 20 points.</b> A house that fails completely at one thing can’t hide it behind the others.</p><p><b>Then feelings count.</b> Nancy and Andrew can each add or take away up to 10 points, for whatever the numbers miss.</p></div></details><div id="out"></div></main>
 <dialog id="dlg" aria-labelledby="dh"><form method="dialog"><h2 id="dh">Add a house</h2><div class="f"><label class="all">Nickname<input name="n" maxlength="40" value="The new one" required></label><label>Price<input name="p" type="number" min="50000" max="9000000" step="5000" value="850000" required></label><label>Schools<select name="g"><option>A+</option><option selected>A</option><option>A-</option><option>B+</option><option>B</option><option>B-</option></select></label><label>Land, in acres<input name="a" type="number" min="0" max="500" step="0.1" value="1.5" required></label><label>Size, in square feet<input name="s" type="number" min="200" max="30000" step="50" value="2400" required></label><label class="all">Miles from family<input name="m" type="number" min="0" max="90" step="1" value="8" required></label></div><div class="live m" id="live" aria-live="polite"></div><div class="grp"><button class="b sh y" value="ok">Add it</button><button class="b" value="no" formnovalidate>Cancel</button></div></form></dialog>
 <script>
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),N={w:'Wren',o:'Otis'},GR={'A+':5,'A':4,'A-':3,'B+':2,'B':1,'B-':0};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),N={w:'Nancy',o:'Andrew'},GR={'A+':5,'A':4,'A-':3,'B+':2,'B':1,'B-':0};
 // x and y are miles from the middle of the three family homes
 let H=[
 {n:'The one with the staircase',at:'12 Quill Lane, Fernhill',p:1045000,g:'A+',sc:'Fernhill',a:2.3,s:4100,x:-5,y:-5,bd:'4',ba:3,pic:1,v:1,w:-6,o:2,notes:[['w','Beautiful, and I would be scared to touch anything.'],['o','Good light in the kitchen.']]},
@@ -46,7 +46,7 @@ let H=[
 {n:'The pink giant',at:'200 Overlook Drive, Two Rivers',p:1190000,g:'A',sc:'Two Rivers',a:3.4,s:5300,x:-11.5,y:3.6,bd:'5+',ba:4,pic:6,v:1,w:-10,o:9,notes:[['w','Who is cleaning this?'],['o','We could have a room just for board games.']]},
 {n:'Tall and skinny',at:'56 Bell Street, Old Mill',p:560000,g:'A',sc:'Old Mill',a:.3,s:2250,x:2.6,y:-1.5,bd:'3',ba:2,pic:7,v:0,w:2,o:-3,notes:[]},
 {n:'Two floors and a porch',at:'19 Larkspur Hill, Larkspur',p:990000,g:'B+',sc:'Larkspur',a:4.5,s:3050,x:10,y:-10,bd:'4',ba:2.5,pic:8,v:0,w:5,o:4,notes:[['w','The land is worth the drive. I think.']]}];
-const FAM=[['Wren’s parents',-3.4,-2.2],['Otis’s dad',4.2,-.6],['Aunt Josie',-.8,2.8]];
+const FAM=[['Nancy’s side',-3.4,-2.2],['Andrew’s side',4.2,-.6],['More family',-.8,2.8]];
 let who='w',vis='',mode='table',open=-1,pick=-1;
 const near=h=>Math.max(0,Math.round(h.mi??Math.hypot(h.x,h.y))),tier=(v,t)=>{const i=t.findIndex(f=>f(v));return i<0?0:5-i};
 function score(h){const d=near(h),five=[tier(d,[v=>v<=5,v=>v<=10,v=>v<=15,v=>v<=20,v=>v<=30]),GR[h.g],h.a>=4?5:h.a>=2?4:h.a>=1?3:0,h.s>=5000?5:h.s>=4000?4:h.s>=3000?3:h.s>=2000?2:h.s>=1000?1:0,tier(h.p,[v=>v<8e5,v=>v<9e5,v=>v<1e6,v=>v<11e5,v=>v<12e5])],raw=five.reduce((a,b)=>a+b),z=five.filter(v=>!v).length;return{five,raw,z,d,f:Math.max(0,raw*4+(h.w||0)+(h.o||0)-20*z)}}
