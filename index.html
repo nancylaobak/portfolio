@@ -145,9 +145,13 @@ section h2{font-size:clamp(42px,7vw,100px);line-height:.98;font-family:var(--ink
 .mini img{max-width:62px;object-fit:contain}.open img{width:clamp(170px,27vw,390px)}.field{color:#141414}.part{border-top-width:1.5px}
 @media(max-width:720px){.open{grid-template-columns:minmax(0,1fr)}.mini a{height:52px}.mini img{max-width:34px}}@media(max-width:460px){.bar>a{font-size:clamp(14px,4.5vw,19px)}.mini a{padding:0 2px}.mini img{max-width:min(7.2vw,32px)}}
 
-.go{display:inline-block;background:#1a2180;color:#fff!important;font-weight:700;padding:13px 26px;border-radius:3px;text-decoration:none!important;border:0!important}.go:hover{background:#2c35a8}#p-house .go{background:#141414}#p-house .go:hover{background:#3a3a3a}
+.go{display:inline-block;background:#1a2180;color:#fff!important;font-weight:700;padding:13px 26px;border-radius:3px;text-decoration:none!important;border:0!important}.go:hover{background:#2c35a8}
 .tryit{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:2em 0 0;max-width:none}.tryit .mono{max-width:34ch}
-.extra>.ex{margin-bottom:clamp(44px,7vh,76px)}#p-house .ex li::before{color:#4aa4e1}#p-workshop .ex li::before,#p-year .ex li::before{color:#ec7391}
+/* same three columns, lines and heading type as the case studies */
+.extra{--g:clamp(24px,4vw,56px)}.extra .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px var(--g);margin:clamp(24px,4vh,40px) 0 clamp(56px,9vh,96px);border-top-width:1.5px}.facts dt{letter-spacing:-.045em}
+.extra>.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vh,36px) var(--g);border-top:1.5px solid #141414;padding:18px 0 clamp(48px,8vh,80px);margin:0;align-items:start}.extra>.ex h3{font:400 clamp(28px,2.7vw,40px)/1.06 var(--ink);letter-spacing:-.04em;margin:0;max-width:none;text-wrap:pretty}.extra>.ex>div{max-width:62ch}.extra>.ex>div>:last-child{margin-bottom:0}
+@media(max-width:720px){.extra .facts,.extra>.ex{grid-template-columns:minmax(0,1fr)}}
+#p-house .ex li::before{color:#4aa4e1}#p-workshop .ex li::before,#p-year .ex li::before{color:#ec7391}
 body[data-view=house-hunt] #p-house,body[data-view=team-workshop] #p-workshop,body[data-view="2027"] #p-year{display:block}
 /* about me: she leans on the page's own line, and the flower is built, not grown */
 #p-about .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-areas:"head me" "toy say";gap:0 clamp(16px,5vw,80px);align-items:end}
