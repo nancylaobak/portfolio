@@ -1,88 +1,59 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fortune teller</title>
-<meta name="description" content="Ask something you actually want to know."><meta property="og:type" content="website"><meta property="og:site_name" content="Nancy Ke Laobak"><meta property="og:title" content="Fortune teller"><meta property="og:description" content="Ask something you actually want to know."><meta property="og:url" content="https://www.nancykelaobak.com/fortune-teller.html"><meta property="og:image" content="https://www.nancykelaobak.com/share-fortune-teller.jpg"><meta property="og:image:secure_url" content="https://www.nancykelaobak.com/share-fortune-teller.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A dark blue paper fortune teller with gold stars"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.nancykelaobak.com/share-fortune-teller.jpg"><link rel="icon" type="image/png" href="icon-64.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="description" content="Ask something you actually want to know."><meta property="og:type" content="website"><meta property="og:site_name" content="Nancy Ke Laobak"><meta property="og:title" content="Fortune teller"><meta property="og:description" content="Ask something you actually want to know."><meta property="og:url" content="https://www.nancykelaobak.com/fortune-teller.html"><meta property="og:image" content="https://www.nancykelaobak.com/share-fortune-teller.jpg"><meta property="og:image:secure_url" content="https://www.nancykelaobak.com/share-fortune-teller.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A line drawing of a red and pale blue paper fortune teller, open"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.nancykelaobak.com/share-fortune-teller.jpg"><link rel="icon" type="image/png" href="icon-64.png"><link rel="apple-touch-icon" href="icon-180.png">
 
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&family=Schibsted+Grotesk:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{background:#1d3159;color-scheme:dark}
-body{margin:0;min-height:100svh;color:#f3ead7;font:400 clamp(15px,1.15vw,17px)/1.6 "IBM Plex Mono",ui-monospace,monospace;overflow-x:clip}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-/* the paper: the same blue, with its folds showing */
-.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:conic-gradient(from 45deg at 50% 46%,#223a68 0 45deg,#1c3059 0 90deg,#1f3560 0 135deg,#192b51 0 180deg,#1d325c 0 225deg,#213863 0 270deg,#1a2d54 0 315deg,#20365f 0)}
-.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 70% at 50% 46%,#1d3159f2 35%,#1d315900 100%)}
-.sky img{position:absolute;width:calc(var(--w)*clamp(.62px,.075vw,1.15px));transform:translate(-50%,-50%) rotate(var(--r,0deg));filter:drop-shadow(0 1px 2px #0a132866);opacity:var(--o,.95);z-index:1;animation:tw var(--d,7s) ease-in-out var(--s,0s) infinite}
-@keyframes tw{50%{opacity:calc(var(--o,.95)*.55)}}
-.busy .sky img{animation-duration:1.5s}
-.name{color:inherit;text-decoration:none;z-index:2;position:absolute;left:clamp(18px,4vw,80px);top:clamp(16px,4vh,40px);font:italic 400 clamp(24px,2.3vw,32px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
-main{width:min(100% - 44px,780px);margin:0 auto}
-h1{font:italic 400 clamp(60px,9.6vw,124px)/.88 "Instrument Serif",Georgia,serif;letter-spacing:-.035em;margin:0 0 .38em -.03em;text-wrap:balance}
-.how{list-style:none;margin:0;padding:0;font:400 clamp(24px,3vw,36px)/1.22 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
-.how li{display:grid;grid-template-columns:1.35em 1fr;align-items:start;margin-bottom:.5em}.how img{width:.8em;height:.8em;object-fit:contain;margin-top:.2em}
-section{display:none}[data-s=front] #front,[data-s=shape] #shape,[data-s=away] #away,[data-s=told] #told{display:block}
-#front{padding:clamp(92px,13vh,150px) 0 220px}
+@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}@font-face{font-family:"Laobak Inky 2";src:url(inky-2.woff);font-display:swap}
+:root{--ink:"Laobak Inky 0","Young Serif",Georgia,serif;--red:#e11f25;--pale:#c0dedf}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#fff;color:#141414;color-scheme:light;font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;padding:clamp(20px,3.4vw,44px) clamp(18px,4vw,80px);overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #1a2180;outline-offset:5px;border-radius:2px}
+.mono{font:400 13px/1.6 "Martian Mono",ui-monospace,monospace;letter-spacing:-.045em;color:#4a4a4a}
+.bar a{font:400 22px/1 var(--ink);letter-spacing:-.035em;color:inherit;text-decoration:none}.bar a:hover{font-family:"Laobak Inky 2",var(--ink)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:1180px;margin:0 auto;padding:clamp(28px,6vh,72px) 0}
+section{display:none}[data-s=front] #front,[data-s=told] #told{display:grid}[data-s=ask] #ask,[data-s=shape] #shape,[data-s=away] #away{display:block}
+h1,.huge,.big{font:400 clamp(46px,8vw,112px)/.98 var(--ink);letter-spacing:-.045em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+p{margin:0 0 1em;max-width:58ch;text-wrap:pretty}.lead{font:400 clamp(20px,2vw,27px)/1.35 "Young Serif",Georgia,serif;letter-spacing:-.015em;max-width:36ch;margin:1.1em 0 .8em;text-wrap:balance}
+#front,#told{grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,90px);align-items:center}#front>img{width:min(34vw,430px);height:auto}
+.how{list-style:none;counter-reset:h;margin:1.6em 0 2em;padding:0;display:grid;gap:1em;max-width:36em}.how li{counter-increment:h;position:relative;padding-left:2.1em}.how li::before{content:counter(h);position:absolute;left:0;top:0;font:400 1.3em/1.2 var(--ink)}.how b{display:block}
+.go{display:inline-block;flex:none;background:var(--red);color:#fff;font-weight:700;padding:14px 26px;border-radius:3px}.go:hover{background:#b9151b}.go:disabled{background:#e4e4e4;color:#6a6a6a;cursor:default}
+.note{margin:1.8em 0 0;max-width:66ch}
 /* the question itself is what you work on, so it is the biggest thing here */
-#shape{padding:0 0 210px}#shape>div{min-height:calc(100svh - 210px);display:flex;flex-direction:column;justify-content:center;padding-top:84px}
-.big{font:italic 400 clamp(44px,7.4vw,88px)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.03em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-.big span{display:inline-block;animation:in .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.06s)}
-@keyframes in{from{opacity:0;transform:translateY(.22em);filter:blur(6px)}}@keyframes fade{from{opacity:0}}
-.say{margin:1.7em 0 0;max-width:52ch;min-height:3.2em;color:#dfe5f1;animation:fade .8s .25s both}
-.dim .big{opacity:.45;transition:opacity .5s}
-.dots{display:none;gap:14px;height:3.2em;margin-top:1.7em;align-items:center}.dim .dots{display:flex}.dim .say,.dim .off{display:none}.dots img{width:26px;height:26px;object-fit:contain;animation:turn 1.5s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
-@keyframes turn{0%,100%{opacity:.15;transform:scale(.55) rotate(-20deg)}50%{opacity:1;transform:none}}
-.off{align-self:flex-start;margin-top:1.5em;background:#f0c67d;color:#1a2b50;font:italic 400 clamp(26px,3vw,34px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.015em;padding:.42em .85em .5em;border-radius:2px;animation:fade .8s .5s both}.off:hover{background:#ffd994}.off[hidden]{display:none}
+.huge{font-size:clamp(36px,5.6vw,76px);line-height:1}#shape .big{font-size:clamp(38px,6vw,84px);line-height:1.02;max-width:17em}
+.big span{display:inline-block;animation:in .45s ease-out both;animation-delay:calc(var(--i)*.04s)}@keyframes in{from{opacity:0;transform:translateY(8px)}}@keyframes fade{from{opacity:0}}
+.say{margin:1.4em 0 0;font-size:19px;animation:fade .5s .15s both}.say:empty{display:none}
+.off{margin-top:1.5em}
+.dim .big{opacity:.35;transition:opacity .3s}.dim .say,.dim .off{display:none}.dots{display:none;gap:12px;height:30px;margin:1.6em 0 0;align-items:center}.dim .dots{display:flex}
+.dots i{width:16px;height:16px;border:2px solid #141414;border-radius:50%;background:var(--red);animation:hop 1s ease-in-out calc(var(--i)*.15s) infinite}.dots i:nth-child(2){background:var(--pale)}.dots i:nth-child(3){background:#1a2180}@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-9px)}}
+form{max-width:860px;margin:clamp(32px,6vh,60px) 0 0}.box{display:flex;align-items:flex-end;gap:18px;border-bottom:2.5px solid #141414;padding-bottom:12px}
+textarea{flex:1;min-width:0;resize:none;overflow:hidden;scrollbar-width:none;background:none;border:0;outline:0;border-radius:0;color:inherit;height:1.2em;padding:0;font:400 clamp(26px,3.6vw,42px)/1.2 var(--ink);letter-spacing:-.03em}textarea::placeholder{color:#6a6a6a;opacity:1}
+.box:focus-within{border-color:#1a2180;box-shadow:0 1.5px 0 #1a2180}textarea:focus-visible{outline:0}#shape form textarea{font-size:clamp(23px,2.4vw,31px)}#shape form .go{background:none;color:inherit;border:2px solid #141414;padding:9px 20px}#shape form .go:hover{background:var(--pale)}
 /* sent away */
-#away{text-align:center}#away .in{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 0}
-#away .big{position:absolute;left:50%;top:50%;width:min(100% - 44px,780px);transform:translate(-50%,-50%);animation:into 1.5s cubic-bezier(.6,0,.8,.3) both}
-@keyframes into{0%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(.05) rotate(-7deg)}}
-.tl{width:min(66vw,46svh,430px);aspect-ratio:480/525;display:block;animation:up 1.2s .7s cubic-bezier(.2,.8,.2,1) both}
-.glow{position:relative}.glow::before{content:"";position:absolute;inset:-32%;background:radial-gradient(closest-side,#6f8fc9aa,#6f8fc900);animation:fade 2s 1s both}.glow canvas{position:relative}
-@keyframes up{from{opacity:0;transform:scale(.7)}}
-.hang{font:italic 400 clamp(26px,3.4vw,40px)/1.1 "Instrument Serif",Georgia,serif;letter-spacing:-.015em;margin:1em 0 0;min-height:2.3em;max-width:20em;text-wrap:balance}.hang span{display:inline-block;animation:fade 1s both}
-.bloom{animation:bloom 1.1s cubic-bezier(.6,0,.9,.4) both}@keyframes bloom{to{opacity:0;transform:scale(3.4)}}
+#away{position:relative}#away .in{display:flex;flex-direction:column;align-items:center;text-align:center}.tl{width:min(74vw,50svh,440px);height:auto;display:block;animation:fade .6s .9s both}
+#away>.big{position:absolute;left:0;right:0;top:40%;font-size:clamp(38px,6vw,84px);text-align:center;animation:into 1.3s cubic-bezier(.6,0,.8,.3) both}@keyframes into{0%,45%{opacity:1;transform:translateY(-50%)}100%{opacity:0;transform:translateY(-50%) scale(.06)}}
+.hang{font:400 clamp(20px,2vw,27px)/1.35 "Young Serif",Georgia,serif;letter-spacing:-.015em;margin:1em auto 0;min-height:2.8em;max-width:30ch;text-wrap:balance}.hang span{display:inline-block;animation:fade .5s both}
 /* and then just the answer */
-.sky{transition:none}.sky img{transition:scale 1.4s}[data-s=told] .sky:not(.top) img:not(.near){animation:none;opacity:.2}
-[data-s=told] main{width:min(100% - 44px,1180px)}
-#told .in{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 0 40px}
-#told .was{color:#dfe5f1;margin:0 0 2.2em;max-width:52ch;animation:fade 1.2s 1.9s both}
-#told .big{color:#f0c67d;font-size:var(--fs,clamp(60px,11vw,150px));line-height:.92;letter-spacing:-.035em}#told .big span{animation-duration:1s;animation-delay:calc(.15s + var(--i)*.13s)}
-#told .more{margin:2.6em auto 0;max-width:62ch;text-align:left;animation:fade 1.4s 2.2s both}
-.again{margin-top:2.4em;color:#f3ead7;text-decoration:underline;text-decoration-color:#d9aa5c;text-underline-offset:.32em;animation:fade 1s 3.2s both}
-.away .sky img{animation-duration:1.5s}[data-s=away] form,[data-s=told] form{display:none}
-form{position:fixed;left:0;right:0;bottom:0;padding:64px 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(#1d315900,#1d3159 46%);pointer-events:none}
-.box{pointer-events:auto;width:min(100% - 44px,780px);margin:0 auto;display:flex;align-items:flex-end;gap:14px;border-bottom:1.5px solid #d9aa5c;padding-bottom:10px}
-.note{width:min(100% - 44px,780px);margin:12px auto 0;color:#b9c4dc;font-size:12.5px;line-height:1.4}
-textarea{flex:1;overflow:hidden;scrollbar-width:none;min-width:0;resize:none;background:none;border:0;outline:0;color:#fff;height:1.2em;max-height:4.8em;padding:0;font:italic 400 clamp(28px,3.7vw,44px)/1.15 "Instrument Serif",Georgia,serif;letter-spacing:-.015em}
-textarea::placeholder{color:#93a3c4;opacity:1}.box:focus-within{border-color:#f0c67d;box-shadow:0 1.5px 0 #f0c67d}
-.go{flex:none;width:50px;height:46px;display:grid;place-items:center}.go img{width:44px;height:44px;object-fit:contain;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}.go:hover img{transform:rotate(45deg) scale(1.12)}.go:disabled{opacity:.35;cursor:default}
-:focus-visible{outline:2px solid #f0c67d;outline-offset:5px;border-radius:2px}textarea:focus-visible{outline:0}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.sky.top{position:absolute;inset:0 0 auto;height:130px;background:none}.sky.top::after{display:none}.sky .near{display:none}
-@media(max-width:1240px){.sky img:not(.near){display:none}.sky .near{display:block}#front{padding-top:122px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#told>img{width:min(26vw,320px);height:auto}#told .was{margin:0 0 1.6em}#told .was:empty{display:none}#told .big{line-height:1}#told .big span{animation-delay:calc(var(--i)*.08s)}#told .more{margin:1.6em 0 0;font-size:19px;animation:fade .8s 1s both}
+.again{margin-top:1.8em;text-decoration:underline;text-underline-offset:4px}.again:hover{color:var(--red)}
+@media(max-width:720px){main{justify-content:flex-start}#front,#told{grid-template-columns:minmax(0,1fr)}#front>img{order:-1;width:auto;height:200px}#told>img{order:-1;width:150px}[data-s=away] main{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#away>.big{display:none}}
 </style></head><body data-s="front">
-<div class="sky" aria-hidden="true"></div>
-<div class="sky top" aria-hidden="true"></div>
-<a class="name" href="./">Nancy Ke Laobak</a>
+<div class="bar"><a href="./">Nancy Ke Laobak</a></div>
 <main>
-<section id="front">
-<h1>Fortune teller</h1>
-<ul class="how">
-<li><img src="stars/s1.webp" alt=""><span>Ask something you actually want to know.</span></li>
-<li><img src="stars/s3.webp" alt=""><span>I’ll help you turn it into a really good question.</span></li>
-<li><img src="stars/s9.webp" alt=""><span>When you’re ready, send it off.</span></li>
-</ul>
-</section>
-<section id="shape"><div aria-live="polite"><p class="big"></p><p class="say"></p><p class="dots" aria-label="Thinking"><img src="stars/s1.webp" alt="" style="--i:0"><img src="stars/s8.webp" alt="" style="--i:1"><img src="stars/s3.webp" alt="" style="--i:2"></p><button type="button" class="off" hidden>Send it off</button></div></section>
-<section id="away"><div class="in"><div class="glow"><canvas class="tl" width="480" height="525" role="img" aria-label="A paper fortune teller folding back and forth"></canvas></div><p class="hang" role="status"></p></div></section>
-<section id="told"><div class="in" aria-live="polite"><p class="was"></p><p class="big"></p><p class="more"></p><button type="button" class="again">Ask something else</button></div></section>
+<section id="front"><div><h1>Fortune teller</h1><p class="lead">Is there a question you keep going back and forth on?</p>
+<ol class="how"><li><b>Ask your question.</b> Make it something you actually want to know.</li><li><b>Work on it.</b> The AI helps you turn it into a really good question.</li><li><b>Send it off.</b> When you’re ready, send it off. The answer takes a little while to come back.</li></ol>
+<button type="button" class="go" id="g">Start</button><p class="mono note">Just for fun AI agent. Not financial, health, or life advice. Don’t share sensitive information.</p></div><img src="ft-open.webp" alt="A paper fortune teller, open"></section>
+<section id="ask"><h2 class="huge"><label for="t">What’s on your mind?</label></h2>
+<form><div class="box"><textarea id="t" rows="1" maxlength="200" aria-label="Your question" enterkeyhint="send"></textarea><button class="go">Ask</button></div><p class="mono note">Just for fun AI agent. Not financial, health, or life advice. Don’t share sensitive information.</p></form></section>
+<section id="shape"><div aria-live="polite"><p class="big"></p><p class="say"></p><p class="dots" role="status" aria-label="Thinking"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></p><button type="button" class="go off" hidden>Send it off</button></div></section>
+<section id="away"><div class="in"><canvas class="tl" width="538" height="522" role="img" aria-label="A paper fortune teller folding back and forth"></canvas><p class="hang" role="status"></p></div></section>
+<section id="told"><div aria-live="polite"><p class="mono was"></p><p class="big"></p><p class="more"></p><button type="button" class="again">Ask something else</button></div><img src="ft-open.webp" alt=""></section>
 </main>
-<form><div class="box"><label class="sr" for="t">Your question</label><textarea id="t" rows="1" maxlength="200" placeholder="What’s on your mind?" enterkeyhint="send"></textarea><button class="go" aria-label="Ask"><img src="stars/s0.webp" alt=""></button></div><p class="note">Just for fun AI agent. Not financial, health, or life advice. Don’t share sensitive information.</p></form>
 <script>
 // ---- the page ----
-// stars: which one, how far across and down (%), size, turn, and whether small screens skip it
-[[0,8,30,190,-8],[8,91,20,150,6],[3,83,43,96,0,1],[1,15,70,112,14],[9,6,52,56,0,1],[5,94,58,60,0],[4,27,7,58,0,1],[7,77,9,40,0],[6,12,88,50,10],[0,90,82,168,20],[13,20,42,40,0,1],[7,96,38,34,0,1],[13,86,94,42,0,1],[4,3,12,44,20,1],[7,27,90,36,0,1]].forEach(([n,x,y,w,r,far],i)=>{const m=new Image;m.src=`stars/s${n}.webp`;m.alt='';m.style.cssText=`left:${x}%;top:${y}%;--w:${w};--r:${r}deg;--d:${5+i*1.7%5}s;--s:-${i*1.3%7}s`;document.querySelector('.sky').append(m)});
-[[8,87,6,84,6],[7,58,3.5,24,0],[4,101,37,46,0],[6,-1,52,44,10],[10,101,66,42,-6],[1,-1,80,46,14],[13,101,86,30,0]].forEach(([n,x,y,w,r],i)=>{const m=new Image;m.src=`stars/s${n}.webp`;m.alt='';m.className='near';m.style.cssText=`left:${x}%;top:${y}%;width:${w}px;--r:${r}deg;--d:${5+i}s;--s:-${i*1.3}s`;const top=y<7;if(top)m.style.top=y*8.4+'px';document.querySelector(top?'.top':'.sky').append(m)});
-const $=q=>document.querySelector(q),box=$('#t'),go=$('.go'),B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(f=>setTimeout(f,t));
+const $=q=>document.querySelector(q),box=$('#t'),go=$('form .go'),form=$('form'),B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(f=>setTimeout(f,t));
 let st={log:[],asks:0},busy=false;
 const HELPER='https://fortune-teller.sillynancy.workers.dev',id=crypto.randomUUID(),TEST=location.search.includes('test');
 // the helper sends a small sign of life every two seconds. If that stops, or a step runs past a minute, drop it and try again
@@ -93,46 +64,45 @@ const post=async o=>{const c=new AbortController;let quiet=setTimeout(()=>c.abor
 // if a step gets stuck, it quietly tries that step again before saying so
 const step=async(o,k=0)=>{const t0=Date.now(),took=()=>((Date.now()-t0)/1000).toFixed(1)+'s';try{const a=await post(o);if(TEST)console.log('step ok',took());return a}catch(e){if(TEST)console.log('step failed',took(),e);if(k>1||['rate_limited','setup','no'].includes(e?.code))throw e;if(document.hidden){k--;await new Promise(f=>document.addEventListener('visibilitychange',f,{once:true}))}await wait(900*(k+2));return step(o,k+1)}};
 const REFINE=async t=>{const a=await step({text:t,st});st=a.st;return a},ANSWER=async()=>{let a=await step({send:1,st});while(a.next)a=await step({next:a.next});st=a.st;return a};
-// until the helper is the new one, use the earlier page
-fetch(HELPER+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:'{"hi":1}'}).then(r=>r.json()).then(a=>{if(!a.v)location.replace('fortune-teller-earlier.html')}).catch(()=>{});
-const at=s=>{B.dataset.s=s;scrollTo(0,0)};
+const at=s=>{B.dataset.s=s;scrollTo(0,0);(s==='ask'?$('#ask'):$('#shape')).append(form);go.textContent=s==='ask'?'Ask':'Reply'};
 const big=(e,text)=>{e.textContent='';let i=0;text.split('\n').forEach((l,n)=>{if(n)e.append(document.createElement('br'));l.split(' ').forEach((w,k)=>{if(k)e.append(' ');const s=document.createElement('span');s.style.setProperty('--i',i++);s.textContent=w;e.append(s)})})};
 const grow=()=>{box.style.height='auto';box.style.height=box.scrollHeight+'px'};
 const clock=t=>{const d=new Date(t),n=new Date,h=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).toLowerCase();return d.toDateString()===n.toDateString()?h:`${h} on ${d.toLocaleDateString([],{weekday:'long'})}`};
 const S=$('#shape>div'),say=t=>{const o=$('.say'),n=o.cloneNode();n.textContent=t;o.replaceWith(n)};
 const trouble=x=>x?.code==='rate_limited'?'I’m resting. Try me again in a little while.':x?.code==='not_granted'?'I need your okay to answer. Try again and say yes.':'I lost my place. Try that again.';
 // ---- the last screen: just the answer ----
-function show({short,more='',was=''}){at('told');$('#told .was').textContent=was;$('#told .more').textContent=more;const e=$('#told .big');big(e,short);
- // as large as it can be while its longest line still fits
- const n=Math.max(...short.split('\n').map(l=>l.length)),k=short.split('\n').length;e.style.setProperty('--fs',`clamp(44px,min(${(205/Math.max(n,9)).toFixed(1)}vw,${(56/k).toFixed(1)}svh),190px)`);
- }
+function show({short,more='',was=''}){at('told');$('#told .was').textContent=was;$('#told .more').textContent=more;const e=$('#told .big');big(e,short);fit()}
+// as large as it can be while its longest line still fits
+function fit(){const e=$('#told .big'),l=e.innerText.split('\n').map(x=>x.trim()).filter(Boolean),w=e.clientWidth,n=Math.max(...l.map(x=>x.length),8);e.style.fontSize=Math.max(38,Math.min(112,w*1.8/n,innerHeight*.5/l.length))+'px'}
+addEventListener('resize',()=>B.dataset.s==='told'&&fit());
 const notyet=t=>show({short:`Not yet.\nAsk me again after\n${clock(t)}.`,more:'I can’t see this one clearly right now. That isn’t a no. Ask the same thing again then, and I’ll answer.'});
 const care=()=>show({short:'I’m going to stop\nthe game here.',more:'I’m an AI, and this matters more than a fortune. If you might hurt yourself, or you’re in danger, please talk to a person now. In the US you can call or text 988 any time, or call 911 if it’s happening right now. Somewhere else, your local emergency number can help. Is there someone who could be with you?'});
 // ---- the paper, folding ----
-const cv=$('.tl'),cx=cv.getContext('2d'),sheet=new Image;sheet.src='teller-frames.webp';
-const frame=f=>{const i=Math.max(0,Math.min(48,Math.round(f)));cx.clearRect(0,0,480,525);cx.drawImage(sheet,i%7*480,Math.floor(i/7)*525,480,525,0,0,480,525)};
+const cv=$('.tl'),cx=cv.getContext('2d'),sheet=new Image;sheet.src='ft.webp';
+const frame=f=>{const i=Math.max(0,Math.min(15,Math.round(f)));cx.clearRect(0,0,538,522);cx.drawImage(sheet,i%4*538,Math.floor(i/4)*522,538,522,0,0,538,522)};
 let pos=0,fold=0;// fold counts up whenever a new movement takes over
 const move=(to,ms)=>new Promise(done=>{const me=fold,a=pos,t0=performance.now();if(calm){pos=to;frame(pos);return done()}const f=n=>{if(me!==fold)return done();const t=Math.min(1,(n-t0)/ms),e=t<.5?2*t*t:1-(2-2*t)**2/2;pos=a+(to-a)*e;frame(pos);t<1?requestAnimationFrame(f):done()};requestAnimationFrame(f)});
-async function play(){const me=++fold;pos=0;await sheet.decode().catch(()=>{});frame(0);await wait(1700);
+async function play(){const me=++fold;pos=0;await sheet.decode().catch(()=>{});frame(0);await wait(1500);
  // one way, then the other, the way you count one out in your hands: in fours, then a breath
- for(let n=1;me===fold;n++){await move(14,430);await wait(90);await move(28,430);await wait(n%4?90:520)}}
+ for(let n=1;me===fold;n++){await move(4,420);await wait(80);await move(11,520);await wait(n%4?80:480)}}
 // ---- one: working on the question ----
-async function shape(text){text=text.trim();if(!text||busy)return;busy=true;go.disabled=true;box.value='';grow();const was=JSON.stringify(st);
- if(B.dataset.s==='front'){big($('#shape .big'),text);at('shape')}S.classList.add('dim');box.placeholder='';
- try{const a=await REFINE(text);if(a.care)care();else if(a.again)notyet(a.again);else{big($('#shape .big'),a.question||a.say);say(a.question?a.say:'');$('.off').hidden=!a.good;box.placeholder=a.good?'Change anything?':a.question?'Tell me':'What’s on your mind?'}}
+async function shape(text){text=text.trim();if(!text||busy)return;busy=true;go.disabled=true;form.hidden=true;box.value='';grow();const was=JSON.stringify(st);
+ if(B.dataset.s==='ask'){big($('#shape .big'),text);at('shape')}S.classList.add('dim');box.placeholder='';
+ try{const a=await REFINE(text);if(a.care)care();else if(a.again)notyet(a.again);else{big($('#shape .big'),a.question||a.say);say(a.question?a.say:'');$('.off').hidden=!a.good;go.textContent=a.good?'Change it':'Reply';box.placeholder=a.good?'Change anything?':a.question?'Tell me':'What’s on your mind?'}}
  catch(x){console.error(x);st=JSON.parse(was);say(trouble(x)+` (${x?.why||x?.message||x?.code||'?'})`);box.value=text;grow();box.placeholder='Tell me'}
- S.classList.remove('dim');busy=false;go.disabled=false;if(matchMedia('(hover:hover)').matches)box.focus({preventScroll:true})}
+ S.classList.remove('dim');busy=false;go.disabled=false;form.hidden=false;grow();if(matchMedia('(hover:hover)').matches)box.focus({preventScroll:true})}
 // ---- two: sending it off ----
 const HANG=[[4,'Hang on.'],[8,'I’m actually figuring this out, so it takes a while.'],[13,'There’s a method to this madness, actually.'],[18,'But it’s a secret method. I can’t tell you what it is.'],[23.5,'If you know me, you know what it is.'],[30,'Trust me.'],[44,'Still figuring it out.']];
-async function send(){if(busy||!st.go)return;busy=true;const q=st.q;$('.hang').textContent='';$('.glow').classList.remove('bloom');
- $('#away>.big')?.remove();const gone=document.createElement('p');gone.className='big';gone.textContent=q;$('#away').append(gone);at('away');B.classList.add('away');play();
+async function send(){if(busy||!st.go)return;busy=true;const q=st.q;$('.hang').textContent='';
+ $('#away>.big')?.remove();const gone=document.createElement('p');gone.className='big';gone.textContent=q;$('#away').append(gone);at('away');play();
  const later=HANG.map(([s,t])=>setTimeout(()=>{const e=document.createElement('span');e.textContent=t;$('.hang').replaceChildren(e)},s*1000));
- try{const[a]=await Promise.all([ANSWER(),wait(6500)]);later.forEach(clearTimeout);$('.hang').textContent='';fold++;await move(48,900);await wait(650);if(!calm){$('.glow').classList.add('bloom');await wait(850)}
+ try{const[a]=await Promise.all([ANSWER(),wait(6500)]);later.forEach(clearTimeout);$('.hang').textContent='';fold++;await move(15,900);await wait(900)
   if(a.again)notyet(a.again);else show({...a,was:q})}
  catch(x){console.error(x);later.forEach(clearTimeout);fold++;at('shape');say(trouble(x)+` (${x?.why||x?.message||x?.code||'?'})`)}
- B.classList.remove('away');busy=false}
-$('form').addEventListener('submit',e=>{e.preventDefault();shape(box.value)});$('.off').addEventListener('click',send);
-$('.again').addEventListener('click',()=>{st={log:[],asks:0};$('.off').hidden=true;say('');box.placeholder='What’s on your mind?';at('front');box.focus({preventScroll:true})});
+ busy=false}
+form.addEventListener('submit',e=>{e.preventDefault();shape(box.value)});$('.off').addEventListener('click',send);
+$('.again').addEventListener('click',()=>{st={log:[],asks:0};$('.off').hidden=true;say('');box.placeholder='';at('ask');box.focus({preventScroll:true})});
 box.addEventListener('input',grow);box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();shape(box.value)}});
-</script><script>if(new URLSearchParams(location.search).get('from')==='drawings')for(const a of document.querySelectorAll('a[href="./"]'))a.href='drawings/'</script>
+$('#g').onclick=()=>{at('ask');box.focus({preventScroll:true})};
+</script>
 <script src="visit.js" defer></script></body></html>
