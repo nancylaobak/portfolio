@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027</title><meta name="robots" content="noindex"><meta name="description" content="Press and hold."><meta name="theme-color" content="#c0dedf">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&family=Schibsted+Grotesk:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}
+:root{--ink:"Laobak Inky 0","Young Serif",Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#c0dedf;color:#141414;color-scheme:light;font:400 17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;display:grid;place-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .5s}
+#s{position:relative;overflow:hidden;background:#c0dedf;transition:background .5s,color .5s;touch-action:none}
+#s.wide{border-radius:14px}body:has(.wide){background:#e9e9e6}
+svg,#t,#k{position:absolute;inset:0;width:100%;height:100%}svg{display:block}svg g{isolation:isolate}#t,#k{pointer-events:none}
+#t button,#t a{pointer-events:auto}
+.in{position:absolute;left:0;right:0;padding:0 26px;animation:i .7s .1s both ease-out}@keyframes i{from{opacity:0;transform:translateY(10px)}}
+.out{opacity:0!important;transition:opacity .35s;pointer-events:none!important}.out *{pointer-events:none!important}
+h1{font:400 clamp(33px,calc(var(--w)*.098),46px)/1.04 var(--ink);letter-spacing:-.04em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}.sm{font-size:16px}.big{font:400 clamp(21px,calc(var(--w)*.059),27px)/1.36 "Young Serif",Georgia,serif;letter-spacing:-.015em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.top{top:max(48px,calc(var(--h)*.075))}.mid{top:50%}.bot{bottom:max(34px,calc(env(safe-area-inset-bottom) + 24px))}
+.hit{position:absolute;border-radius:50%;transform:translate(-50%,-50%);touch-action:manipulation}
+.does{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.does button{border:2px solid currentColor;border-radius:30px;padding:11px 19px;font:400 21px/1.1 var(--ink);letter-spacing:-.03em;transition:background .15s,color .15s}.does button:active,.does button.on{background:#fff;color:#1a2180;border-color:#fff}
+.hole{display:inline-block;min-width:3.4em;border-bottom:3px solid;line-height:.95;vertical-align:baseline}.hole.full{min-width:0;border-color:transparent;animation:pop .5s cubic-bezier(.3,1.9,.5,1)}@keyframes pop{from{transform:scale(1.5)}}
+.go{display:block;margin:0 auto;background:#141414;color:#fff;font-weight:700;padding:15px 28px;border-radius:30px;transition:transform .15s}.go:active{transform:scale(.95)}
+.bars{position:absolute;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;display:flex;gap:5px}.bars i{flex:1;height:3px;border-radius:2px;background:currentColor;opacity:.25;transition:opacity .3s}.bars i.on{opacity:1}
+.turn{position:absolute;top:0;bottom:0;width:34%;left:0}.turn+.turn{left:34%;width:66%}.turn:focus-visible{outline-offset:-8px}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 20px max(20px,env(safe-area-inset-bottom));animation:i .6s both}.end img{pointer-events:auto;min-height:0;flex:0 1 auto;max-width:78%;max-height:calc(var(--h) - 210px);border-radius:10px;box-shadow:0 14px 44px #0003;-webkit-touch-callout:default}
+.row{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap}.row .go{margin:0}.link{text-decoration:underline;text-underline-offset:4px;color:inherit}
+#k button{position:absolute;width:1px;height:1px;opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){.in,.end,.hole.full{animation-duration:.01s;animation-delay:0s}}
+</style></head><body>
+<main id="s"><svg id="v0" aria-hidden="true"><g id="v"></g></svg><div id="k"></div><div id="t"></div><div id="live" class="sr" role="status"></div></main>
+<script>
+'use strict';
+const HELPER='https://fortune-teller.sillynancy.workers.dev',C={pale:'#c0dedf',red:'#e11f25',pink:'#ec7391',blue:'#1a2180',sand:'#ddc953',bell:'#4aa4e1'};
+const S=document.getElementById('s'),V=document.getElementById('v'),T=document.getElementById('t'),K=document.getElementById('k'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},after=(ms,f)=>{const g=run;setTimeout(()=>g===run&&f(),ms)},buzz=n=>{try{navigator.vibrate?.(n)}catch{}};
+let W,H,run=0;
+function size(){const w=innerWidth,h=innerHeight,wide=w>h*.62&&w>520;H=wide?Math.min(h-40,860):h;W=wide?Math.min(H*.56,480):w;S.className=wide?'wide':'';S.style.width=W+'px';S.style.height=H+'px';S.style.setProperty('--w',W+'px');S.style.setProperty('--h',H+'px')}
+size();
+
+// ---- shapes: a loop of points, evenly spaced, all with the same area
+const N=84,loop=c=>{const d=[],n=c.length;for(let i=0;i<n;i++){const[a,b,e,f]=[-1,0,1,2].map(k=>c[(i+k+n)%n]);for(let t=0;t<1;t+=.04)d.push([0,1].map(k=>.5*(2*b[k]+(e[k]-a[k])*t+(2*a[k]-5*b[k]+4*e[k]-f[k])*t*t+(3*b[k]-a[k]-3*e[k]+f[k])*t*t*t)))}
+ const L=[0];for(let i=0;i<d.length;i++){const a=d[i],b=d[(i+1)%d.length];L.push(L[i]+Math.hypot(b[0]-a[0],b[1]-a[1]))}let o=[],j=0;for(let i=0;i<N;i++){const q=L[d.length]*i/N;while(L[j+1]<q)j++;const a=d[j],b=d[(j+1)%d.length],u=(q-L[j])/(L[j+1]-L[j]||1);o.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}
+ let A=0,x=0,y=0;o.forEach((p,i)=>{const q=o[(i+1)%N],k=p[0]*q[1]-q[0]*p[1];A+=k/2;x+=(p[0]+q[0])*k/6;y+=(p[1]+q[1])*k/6});x/=A;y/=A;const m=Math.sqrt(Math.PI/Math.abs(A));return o.map(p=>[(p[0]-x)*m,(p[1]-y)*m])};
+const polar=f=>Array.from({length:40},(_,i)=>{const a=i/40*2*Math.PI,r=f(a);return[Math.cos(a)*r,Math.sin(a)*r]}),box=(w,h,e)=>polar(a=>1/Math.pow(Math.pow(Math.abs(Math.cos(a))/w,e)+Math.pow(Math.abs(Math.sin(a))/h,e),1/e));
+const SHAPES=[
+ [polar(a=>1+.015*Math.cos(3*a)),1,'round and full'],
+ [[[-.1,-1.1],[.55,-.98],[.86,-.6],[.56,-.22],[.36,.1],[.5,.48],[.82,.82],[.4,1.1],[-.4,1.05],[-.98,.5],[-1.05,-.3],[-.7,-.9]],1,'curved around a hollow'],
+ [[[.3,-1.35],[.8,-1],[.8,-.5],[.42,-.14],[.13,.1],[.2,.4],[.3,.8],[.02,1.16],[-.42,1.14],[-.72,.8],[-.62,.4],[-.28,.16],[-.1,-.06],[-.28,-.42],[-.34,-.9],[-.1,-1.25]],1,'two parts, nearly separate'],
+ [[[.6,-1.3],[.98,-1.02],[.86,-.5],[.62,-.05],[.76,.5],[.5,1.05],[-.15,1.22],[-.82,.95],[-1.02,.35],[-.7,-.2],[-.18,-.5],[.2,-.98]],1,'smooth, and leaning'],
+ [[[1.12,-1.28],[1.2,-1.2],[.98,-.25],[.72,.55],[.05,1],[-.68,.8],[-.98,.1],[-.65,-.55],[.12,-.88]],1,'pointed at one end'],
+ [polar(a=>1+.13*Math.cos(5*a+.6)+.1*Math.cos(2*a-.9)+.05*Math.sin(3*a)),1.3,'big, with bulges'],
+ [[[-.97,.68],[-.87,.79],[0,.82],[.87,.79],[.97,.68],[1,.1],[.82,-.6],[.3,-.86],[-.35,-.84],[-.86,-.55],[-1,.12]],.84,'small and dense, with a flat edge']
+].map(([c,z,say])=>({p:loop(c),z,say}));
+const PEB=loop(polar(a=>1+.07*Math.cos(2*a+.7)+.05*Math.cos(3*a))),SLAB=loop(box(.74,1.06,4.2)),DOME=loop([[-1,.68],[-.9,.79],[0,.8],[.9,.79],[1,.68],[.94,-.1],[.55,-.78],[0,-1.02],[-.55,-.78],[-.94,-.1]]),PILL=loop(box(1.9,.62,3)),ODD=loop(polar(a=>1+.12*Math.cos(3*a+1)+.08*Math.sin(2*a)));
+
+// ---- soft bodies
+let all=[];const NS='http://www.w3.org/2000/svg';
+class Blob{constructor(p,o){Object.assign(this,{p,x:0,y:0,r:0,X:0,Y:0,R:0,vx:0,vy:0,vr:0,k:90,c:13,sx:1,sy:1,SX:1,SY:1,g:0,amp:.02,ph:Math.random()*9,fill:'#000'},o);this.o=new Float32Array(N);this.v=new Float32Array(N);this.d=p.map(q=>{const l=Math.hypot(...q)||1;return[q[0]/l,q[1]/l]});this.a=p.map(q=>Math.atan2(q[1],q[0]));
+  this.el=document.createElementNS(NS,'path');V.append(this.el);this.paint();if(this.label){this.tx=document.createElementNS(NS,'text');this.tx.textContent=this.label;this.tx.setAttribute('text-anchor','middle');V.append(this.tx)}all.push(this)}
+ paint(){const s=this.el.style;if(this.line){s.fill='transparent';s.stroke='#141414';s.strokeWidth=2.5}else s.fill=this.fill;s.mixBlendMode=this.mix?'multiply':'normal'}
+ poke(x,y,f){const u=(x-this.x)/(this.r||1),w=(y-this.y)/(this.r||1);for(let i=0;i<N;i++){const e=Math.hypot(this.p[i][0]-u,this.p[i][1]-w);this.v[i]-=f*Math.exp(-e*e*3.2)}}
+ puff(f){for(let i=0;i<N;i++)this.v[i]+=f}
+ step(dt,t){const s=(a,b,v)=>[(b-a)*this.k-v*this.c];if(!this.held){this.vx+=s(this.x,this.X,this.vx)[0]*dt;this.vy+=(this.g?this.g:s(this.y,this.Y,this.vy)[0])*dt;this.x+=this.vx*dt;this.y+=this.vy*dt}
+  this.vr+=((this.R-this.r)*(this.kr||110)-this.vr*(this.cr||13))*dt;this.r=Math.max(0,this.r+this.vr*dt);this.sx+=(this.SX-this.sx)*Math.min(1,dt*5);this.sy+=(this.SY-this.sy)*Math.min(1,dt*5);
+  if(this.press)this.poke(this.press[0],this.press[1],9*dt*6);const o=this.o,v=this.v;for(let i=0;i<N;i++){const n=(o[(i+1)%N]+o[(i+N-1)%N])/2;v[i]+=(-190*o[i]+900*(n-o[i])-7*v[i])*dt}for(let i=0;i<N;i++)o[i]=Math.max(-.6,Math.min(.6,o[i]+v[i]*dt))}
+ pts(t,r=this.r,x=this.x,y=this.y,still){const m=calm||still?0:this.amp,sp=still?0:Math.min(.28,Math.hypot(this.vx,this.vy)/2600),h=Math.atan2(this.vy,this.vx),ch=Math.cos(h),sh=Math.sin(h);
+  return this.p.map((q,i)=>{const e=(still?0:this.o[i])+m*(Math.sin(2*this.a[i]+t*.9+this.ph)+.8*Math.sin(t*1.3+this.ph)+.6*Math.sin(3*this.a[i]-t*.7));let a=(q[0]+this.d[i][0]*e)*this.sx,b=(q[1]+this.d[i][1]*e)*this.sy;const u=(a*ch+b*sh)*(1+sp),w=(-a*sh+b*ch)*(1-sp*.7);return[x+(u*ch-w*sh)*r,y+(u*sh+w*ch)*r]})}
+ draw(t){if(this.r<.4){this.el.setAttribute('d','');if(this.tx)this.tx.style.opacity=0;return}this.el.setAttribute('d',path(this.pts(t)));if(this.tx){const f=this.font||16,fit=this.r>f*1.9||this.word,s=this.tx.style;s.opacity=this.hush?0:1;s.transition='opacity .4s';s.font=this.word?`400 ${this.word}px "Laobak Inky 0","Young Serif",serif`:`700 ${f}px "Schibsted Grotesk",sans-serif`;s.letterSpacing=this.word?'-.035em':'';s.fill=fit&&this.white?'#fff':'#141414';this.tx.setAttribute('x',this.x);this.tx.setAttribute('y',fit?this.y+(this.word?this.word*.3:f*.34):this.y+this.r*1.15+f)}}
+ kill(){this.el.remove();this.tx?.remove();all=all.filter(b=>b!==this)}
+ has(x,y){const p=this.pts(0);let c=false;for(let i=0,j=N-1;i<N;j=i++)if((p[i][1]>y)!==(p[j][1]>y)&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c;return c}}
+const f1=n=>n.toFixed(1),path=p=>{let s='';for(let i=0;i<N;i++){const a=p[i],b=p[(i+1)%N],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];s+=i?`Q${f1(a[0])} ${f1(a[1])} ${f1(m[0])} ${f1(m[1])}`:`M${f1(m[0])} ${f1(m[1])}`}const a=p[0],b=p[1];return s+`Q${f1(a[0])} ${f1(a[1])} ${f1((a[0]+b[0])/2)} ${f1((a[1]+b[1])/2)}Z`};
+let last=0,tick=null,NOW=0;function frame(ms){let dt=Math.min(.05,(ms-last)/1000||.016);last=ms;NOW=ms/1000;tick?.(dt);for(let n=Math.ceil(dt/.009),i=0;i<n;i++)for(const b of all)b.step(dt/n,NOW);for(const b of all)b.draw(NOW);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+const ground=(c,white)=>{S.style.background=c;S.style.color=white?'#fff':'#141414';document.querySelector('[name=theme-color]').content=c;if(!S.classList.contains('wide'))document.body.style.background=c},put=h=>{T.innerHTML=h},say=t=>{document.getElementById('live').textContent=t},wipe=()=>{for(const b of[...all])b.kill();K.innerHTML='';S.onpointerdown=S.onpointermove=S.onpointerup=S.onpointercancel=null;tick=null};
+const at=e=>{const r=S.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};addEventListener('contextmenu',e=>{if(e.target.tagName!=='IMG')e.preventDefault()});
+
+// ---- how far people get. No names and no answers, only a count.
+const Q=new URLSearchParams(location.search);let mine=false;try{if(Q.has('mine'))localStorage.setItem('mine',1);mine=!!localStorage.getItem('mine')}catch{}
+const local=!/\.(io|com)$|workers/.test(location.hostname);let tally={},tellSent='';
+function tell(o){Object.assign(tally,o);if(o.s===1||o.s===4||o.sh)send()}
+function send(){const j=JSON.stringify(tally);if(mine||local||!tally.s||tellSent===j)return;fetch(HELPER+'/year',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({step:'count',...tally})}).catch(()=>{});tellSent=j}
+addEventListener('visibilitychange',()=>{if(document.hidden&&JSON.stringify(tally)!==tellSent)send()});
+
+const DOES=['Resting','Hatching','Waiting','Leaving','Holding on'],BACK=['Let it.','Don’t rush it.','It knows what for.','One foot out the door.','Tight.'];
+const WORDS=['rest','start over','finish it','say no','play','be seen','stay put','leave'];
+let me={};
+
+// ---- 1. press and hold
+function open(){run++;wipe();me={};tally={id:crypto.randomUUID(),day:new Date().toISOString().slice(0,10),s:0,f:Q.has('s')?1:0,sh:0,r:0};ground(C.pale);
+ put(`<div class="in top" style="text-align:center"><h1>Press and hold.</h1></div><div class="in bot" style="text-align:center"><p class="sm">Five minutes. At the end, AI reads what you made.</p></div><button class="hit" id="g" aria-label="Start" style="left:50%;top:50%;width:1px;height:1px"></button>`);
+ const base=W*.17,b=new Blob(PEB,{x:W/2,y:H/2,X:W/2,Y:H/2,R:base,fill:C.blue,amp:.035});let on=false,go=false,was=0;const full=Math.hypot(W,H)*.68;
+ const start=()=>{if(go)return;go=true;b.R=full;b.kr=40;buzz(18);T.firstChild.classList.add('out');T.children[1].classList.add('out');after(620,()=>{ground(C.blue,1);after(260,seven)})};
+ tick=dt=>{if(go)return;if(on){was+=dt;b.R=base+(full-base)*Math.pow(was/1.9,2.6);b.amp=.035+was*.02;if(was>1.45)start()}else{was=Math.max(0,was-dt*3);b.R=base;b.amp=.035}};
+ S.onpointerdown=e=>{on=true;const[x,y]=at(e);b.poke(x,y,3);try{S.setPointerCapture(e.pointerId)}catch{}};S.onpointerup=S.onpointercancel=()=>{if(on&&!go)b.puff(-1.6);on=false};g.onclick=e=>{if(e.detail===0)start()}}
+
+// ---- 2. seven shapes
+function seven(){wipe();put(`<div class="in top" style="text-align:center"><h1>Which one is you right now?</h1></div>`);say('Which one is you right now? Seven shapes.');
+ const u=W*.105,spots=[[.31,.36],[.69,.35],[.2,.555],[.5,.545],[.8,.56],[.32,.755],[.68,.75]],order=shuf([0,1,2,3,4,5,6]),bs=[];
+ order.forEach((n,i)=>{const s=SHAPES[n],[x,y]=[spots[i][0]*W,spots[i][1]*H],b=new Blob(s.p,{x,y:y+30,X:x,Y:y,fill:C.pale,n,amp:.022});bs.push(b);after(120+i*110,()=>{b.R=u*s.z;b.puff(1)});
+  const k=document.createElement('button');k.className='hit';k.setAttribute('aria-label',`Shape ${i+1}: ${s.say}`);k.style.cssText=`left:${x}px;top:${y}px;width:${W*.27}px;height:${W*.27}px`;k.onpointerdown=e=>{const p=at(e);b.poke(p[0],p[1],7);b.press=p};k.onpointerup=k.onpointerleave=k.onpointercancel=()=>b.press=null;k.onclick=()=>{b.press=null;chose(b,bs)};T.append(k)});
+ let t=0;tick=dt=>{t+=dt;if(!calm)bs.forEach((b,i)=>{if(!b.set)b.Y=spots[i][1]*H+Math.sin(t*.6+i*1.7)*5})}}
+function chose(b,bs){buzz(12);me.blob=b.n;[...T.children].forEach(e=>e.classList.add('out'));for(const o of bs)if(o!==b){o.R=0;o.set=1}b.set=1;b.X=W/2;b.Y=H*.42;b.R=W*.23;b.k=50;b.puff(1.5);
+ after(650,()=>{put(`<div class="in top" style="text-align:center"><h1>What is it doing?</h1></div><div class="in bot does">${DOES.map(d=>`<button>${d}</button>`).join('')}</div>`);say('What is it doing?');
+  const bt=[...T.querySelectorAll('.does button')];bt.forEach((k,i)=>k.onclick=()=>{if(me.does!=null)return;me.does=i;k.classList.add('on');buzz(10);const r=W*.23;
+   if(i===0){b.SX=1.32;b.SY=.7;b.Y=H*.47;b.amp=.01}if(i===1){const q=setInterval(()=>{if(!all.includes(b))return clearInterval(q);const a=Math.random()*7;b.poke(b.x+Math.cos(a)*b.r,b.y+Math.sin(a)*b.r,-5)},170);b.R=r*1.08}if(i===2)b.amp=.004;if(i===3){b.k=7;b.c=5;b.Y=H*.16;b.X=W*.68}if(i===4){b.R=r*.74;b.puff(-3)}
+   T.firstChild.classList.add('out');after(420,()=>{bt.forEach(o=>o!==k&&o.classList.add('out'))});after(1000,()=>k.classList.add('out'));after(1300,()=>{const d=document.createElement('div');d.className='in';d.style.cssText=`top:${H*.68}px;text-align:center`;d.innerHTML=`<h1>${BACK[i]}</h1>`;T.append(d);say(BACK[i])});tell({s:1});
+   after(3500,()=>{[...T.children].forEach(e=>e.classList.add('out'));b.k=90;b.c=16;b.X=W/2;b.Y=H/2;b.SX=b.SY=1;b.kr=30;b.R=0;ground(C.pink);after(560,sentence)})})})}
+
+// ---- 3. the sentence
+function sentence(){wipe();ground(C.pink);put(`<div class="in top"><h1>2027 is the year I finally get to <span class="hole" id="h">&nbsp;</span></h1></div>`);let pool=shuf([0,1,2,3,4,5,6,7]),next=[];me.rounds=[];const fs=Math.min(38,W*.092);
+ const deal=()=>{if(pool.length<2){if(next.length===1)return;pool=shuf(next);next=[]}const pair=pool.splice(0,2),bs=pair.map((w,i)=>{const y=H*(i?.755:.545),b=new Blob(PILL,{x:W/2+(i?1:-1)*W*.1,y:H*1.2,X:W/2+(i?1:-1)*W*.035,Y:y,r:W*.2,R:W*.232,fill:'#fff',label:WORDS[w],word:fs,amp:.012,k:75,c:12,w});return b});say(`${WORDS[pair[0]]}, or ${WORDS[pair[1]]}?`);
+  T.querySelectorAll('.hit').forEach(e=>e.remove());let done=false;bs.forEach((b,i)=>{const k=document.createElement('button');k.className='hit';k.setAttribute('aria-label',WORDS[b.w]);k.style.cssText=`left:${b.X}px;top:${b.Y}px;width:${W*.84}px;height:${W*.29}px;border-radius:40px`;k.onpointerdown=e=>{const p=at(e);b.poke(p[0],p[1],5)};
+   k.onclick=()=>{if(done)return;done=true;buzz(10);const o=bs[1-i];me.rounds.push([b.w,o.w]);next.push(b.w);b.puff(1.6);o.vy=-170;o.g=2300;o.el.style.transition=o.tx.style.transition='opacity .5s .2s';o.el.style.opacity=0;after(650,()=>o.kill());
+    if(!pool.length&&next.length===1){me.word=b.w;me.second=o.w;return after(520,()=>{T.querySelectorAll('.hit').forEach(e=>e.remove());const h=document.getElementById('h'),r=h.getBoundingClientRect(),s=S.getBoundingClientRect();b.k=60;b.c=13;b.X=r.left-s.left+r.width/2;b.Y=r.top-s.top+r.height/2;b.R=W*.05;after(520,()=>{b.kill();h.textContent=WORDS[b.w]+'.';h.classList.add('full');buzz([8,40,18]);say(`2027 is the year I finally get to ${WORDS[b.w]}.`);tell({s:2});after(2300,()=>{T.firstChild.classList.add('out');ground(C.pale);after(500,arrange)})})})}
+    after(330,()=>{b.k=50;b.R=0;b.Y=H*.36;b.hush=1;after(330,()=>b.kill())});after(560,deal)};T.append(k)})};after(700,deal)}
+
+// ---- 4. the year
+let kit=[];const LO=.062,HI=.4;
+function arrange(){wipe();ground(C.pale);put(`<div class="in top" id="how"><h1>Put these where they belong in your year.</h1><p class="sm" style="margin-top:12px">Drag them around. Press and hold one to make it bigger.</p></div>`);say('Four shapes: you, '+WORDS[me.word]+', work and home. Drag to move, hold to grow. With a keyboard, use Tab, the arrow keys, plus and minus.');
+ const y=H-Math.max(74,H*.1),r=W*.082,mk=(id,p,fill,label,white,i,line)=>{const b=new Blob(p,{id,x:W*(.14+i*.24),y:H+60,X:W*(.14+i*.24),Y:y,R:r,fill,label,white,mix:!line,line,amp:.016,k:120,c:14,turn:1});b.paint();b.id=id;return b};
+ kit=[mk('you',SHAPES[me.blob].p,C.red,'you',1,0),mk('word',PEB,C.blue,WORDS[me.word],1,1),mk('work',SLAB,C.sand,'work',0,2),mk('home',DOME,C.pink,'home',0,3)];kit.forEach(b=>V.append(b.tx));me.first=null;let stage=0;
+ const placed=()=>{const n=kit.filter(b=>b.moved).length;if(n===2)document.getElementById('how')?.classList.add('out');if(!stage&&n===4){stage=1;after(900,()=>{const b=mk('blank',ODD,'','',0,1.5,1);b.y=-80;b.X=W/2;b.Y=H*.2;b.x=W/2;b.R=W*.11;b.k=26;b.c=8;after(1300,()=>{b.k=120;b.c=14});kit.push(b);kit.forEach(o=>o.tx&&V.append(o.tx));keys();put(`<div class="in bot" id="how2" style="text-align:center"><p class="big">This one doesn’t have a name.<br>Put it somewhere.</p></div>`);say('One more shape. It doesn’t have a name. Put it somewhere.')})}
+  if(stage===1&&n===5){stage=2;document.getElementById('how2').classList.add('out');after(500,()=>{put('<div class="in bot"><button class="go" id="g">That’s my year</button></div>');g.onclick=()=>{if(stage===3)return;stage=3;finish()}})}};
+ const lim=b=>{b.X=Math.max(0,Math.min(W,b.X));b.Y=Math.max(0,Math.min(H,b.Y))};let d=null;
+ S.onpointerdown=e=>{if(d||e.target.closest?.('button')||stage===3)return;const[x,y]=at(e),near=kit.map(b=>({b,q:Math.hypot(b.x-x,b.y-y)})).filter(o=>o.b.has(x,y)||o.q<Math.max(34,o.b.r)).sort((a,b)=>a.b.r-b.b.r)[0];if(!near)return;const b=near.b;d={b,id:e.pointerId,x,y,dx:b.x-x,dy:b.y-y,t:0,up:1,moved:false};b.press=[x,y];b.poke(x,y,4);b.el.parentNode.append(b.el);kit.forEach(o=>o.tx&&V.append(o.tx));try{S.setPointerCapture(e.pointerId)}catch{}};
+ S.onpointermove=e=>{if(!d||e.pointerId!==d.id)return;const[x,y]=at(e);if(!d.moved&&Math.hypot(x-d.x,y-d.y)<9)return;if(!d.moved){d.moved=true;d.b.press=null;d.b.k=420;d.b.c=30;T.querySelector('.go')?.parentNode.classList.add('out')}d.b.X=x+d.dx;d.b.Y=y+d.dy;lim(d.b)};
+ S.onpointerup=S.onpointercancel=e=>{if(!d||e.pointerId!==d.id)return;const b=d.b;b.press=null;b.k=120;b.c=12;if(d.grew){b.puff(1.2);buzz(6)}if(d.moved||d.grew){if(!b.moved){b.moved=1;me.first??=b.id;me.last=b.id}if(d.moved)b.puff(-1.3)}T.querySelector('.go')?.parentNode.classList.remove('out');d=null;placed()};
+ tick=dt=>{if(!d||d.moved)return;d.t+=dt;if(d.t<.3)return;d.grew=1;d.b.press=null;let z=d.b.R/W+d.up*dt*.15;if(z>HI){z=HI;d.up=-1}if(z<LO){z=LO;d.up=1}d.b.R=z*W};
+ const keys=()=>{K.innerHTML='';kit.forEach(b=>{const k=document.createElement('button');k.setAttribute('aria-label',b.label||'the shape with no name');k.onfocus=()=>{b.el.style.stroke='#141414';b.el.style.strokeWidth=4};k.onblur=()=>{b.el.style.stroke='';b.paint()};k.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],z={'+':1,'=':1,'-':-1}[e.key];if(!m&&!z)return;e.preventDefault();if(m){b.X+=m[0]*W*.05;b.Y+=m[1]*W*.05;lim(b)}else b.R=Math.max(LO,Math.min(HI,b.R/W+z*.03))*W;if(!b.moved){b.moved=1;me.first??=b.id;me.last=b.id}placed()};K.append(k)})};keys()}
+function finish(){S.onpointerdown=S.onpointermove=S.onpointerup=null;tick=null;K.innerHTML='';me.h=H/W;me.w=W;me.set=kit.map(b=>({id:b.id,x:+(b.X/W).toFixed(3),y:+(b.Y/W).toFixed(3),r:+(b.R/W).toFixed(3)}));me.zoo=[...V.querySelectorAll('path')].map(e=>kit.find(b=>b.el===e)).filter(Boolean).map(b=>b.id);tell({s:3});read()}
+
+// ---- 5. the reading
+const home=(z=1,x=0,y=0)=>kit.forEach(b=>{const s=me.set.find(o=>o.id===b.id);b.k=45;b.c=11;b.kr=45;b.X=(s.x*W)*z+x;b.Y=(s.y*W)*z+y;b.R=s.r*W*z;b.mix=!b.line;b.fill=b.fill0??=b.fill;b.paint()});
+async function read(){put('');kit.forEach(b=>{b.hush=1;b.amp=.035});const g=run;after(700,()=>{put(`<div class="in top" style="text-align:center"><h1>Looking at what you made.</h1></div>`);say('Looking at what you made.');home(.62,W*.19,H*.24)});
+ const wait=new Promise(r=>setTimeout(r,2800));let o={code:'off'};try{const r=await fetch(HELPER+'/year',{method:'POST',signal:AbortSignal.timeout(70000),headers:{'content-type':'application/json'},body:JSON.stringify({step:'read',blob:me.blob,does:me.does,rounds:me.rounds,h:+me.h.toFixed(3),set:me.set,first:me.first})});o=await r.json()}catch{}await wait;if(g!==run)return;
+ [...T.children].forEach(e=>e.classList.add('out'));if(!o.see)return after(300,()=>{put(`<div class="in top"><h1>${o.code==='rate_limited'?'Too many people looked ahead today.':'The reading isn’t here right now.'}</h1><p class="big" style="margin-top:16px">Your picture is still yours.</p></div><div class="in bot"><button class="go" id="g">See it</button></div>`);g_('g',picture)});tell({r:1});
+ me.cards=[o.see,o.turn,o.sky,o.ask];after(350,()=>card(0))}
+const g_=(id,f)=>document.getElementById(id).onclick=f;
+function card(i){if(i<0)i=0;if(i>3)return picture();const you=kit.find(b=>b.id==='you'),no=kit.find(b=>b.id==='blank'),orb=kit.orb,hide=k=>kit.forEach(b=>{if(b!==k)b.R=0}),solo=(b,x,y,r)=>{hide(b);b.k=34;b.c=10;b.kr=34;b.X=x*W;b.Y=y*H;b.R=r*W;b.mix=0;b.paint()};if(orb&&i!==2){orb.R=0}
+ [()=>{ground(C.pale);home(.46,W*.27,H*.455)},()=>{ground(C.pink);solo(you,.62,.9,.5)},()=>{ground(C.blue,1);hide();kit.orb??=new Blob(SHAPES[0].p,{x:W*.8,y:H*1.3,fill:C.sand,amp:.01});const m=kit.orb;m.k=26;m.c=9;m.X=W*.7;m.Y=H*.97;m.R=W*.52},()=>{ground(C.sand);solo(no,.5,.76,.27)}][i]();
+ put(`<div class="bars">${[0,1,2,3,4].map(n=>`<i class="${n<=i?'on':''}"></i>`).join('')}</div><button class="turn" aria-label="Back"></button><button class="turn" aria-label="Next"></button><div class="in" style="top:${H*.085}px;pointer-events:none">${i===3?`<h1>${esc(me.cards[i])}</h1>`:`<p class="big">${esc(me.cards[i])}</p>`}</div>${i===0?'<div class="in bot" style="text-align:center;pointer-events:none"><p class="sm">Tap to go on</p></div>':''}`);say(me.cards[i]);
+ const[a,b]=T.querySelectorAll('.turn');a.onclick=()=>card(i-1);b.onclick=()=>card(i+1);b.focus({preventScroll:true})}
+
+// ---- 6. the picture
+const LINK=location.origin+location.pathname;
+async function image(){await Promise.all([document.fonts.load('80px "Laobak Inky 0"'),document.fonts.load('28px "Martian Mono"')]).catch(()=>{});const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');x.fillStyle=C.pale;x.fillRect(0,0,1080,1920);
+ // the page they made keeps its proportions, above the sentence
+ const z=Math.min(1080,1440/me.h),ox=(1080-z)/2,oy=Math.max(70,(1500-z*me.h)/2);
+ const c2=document.createElement('canvas');c2.width=1080;c2.height=1920;const X=x;{const x=c2.getContext('2d');for(const id of me.zoo){const b=kit.find(k=>k.id===id),s=me.set.find(o=>o.id===id);b.sx=b.sy=1;const p=new Path2D(path(b.pts(0,s.r*z,ox+s.x*z,oy+s.y*z,1)));if(b.line){x.globalCompositeOperation='source-over';x.lineWidth=6.5;x.strokeStyle='#141414';x.stroke(p)}else{x.globalCompositeOperation='multiply';x.fillStyle=b.fill0||b.fill;x.fill(p)}}}X.drawImage(c2,0,0);
+ x.globalCompositeOperation='source-over';x.fillStyle=C.pale;x.fillRect(0,1580,1080,340);x.fillStyle='#141414';x.textBaseline='alphabetic';const ls=n=>{if('letterSpacing'in x)x.letterSpacing=n};ls('-3px');let z2=88;do x.font=`400 ${z2-=2}px "Laobak Inky 0","Young Serif",serif`;while(x.measureText('2027 is the year I finally').width>930);x.fillText('2027 is the year I finally',72,1680);x.fillText('get to '+WORDS[me.word]+'.',72,1680+z2*1.08);ls('-1px');x.font='400 25px "Martian Mono",monospace';x.fillText('Make yours: '+LINK.replace(/^https?:\/\//,'').replace(/\/$/,''),74,1852);return new Promise(r=>c.toBlob(r,'image/png'))}
+async function picture(){ground(C.pale);kit.forEach(b=>b.R=0);if(kit.orb)kit.orb.R=0;put('');tell({s:4});const g=run,png=await image();if(g!==run)return;const f=new File([png],'my-2027.png',{type:'image/png'}),url=URL.createObjectURL(png),can=!!navigator.canShare?.({files:[f]});
+ put(`<div class="end"><img src="${url}" alt="Your picture. 2027 is the year I finally get to ${WORDS[me.word]}."><div class="row">${can?'<button class="go" id="g">Share it</button>':''}<a class="${can?'link':'go'}" id="sv" href="${url}" download="my-2027.png" style="text-decoration:${can?'':'none'}">Save the picture</a></div><div class="row sm">${me.cards?'<button class="link" id="rd">Read it again</button>':''}<button class="link" id="ag">Start over</button></div><p class="sm">Made by <a class="link" href="https://nancylaobak.github.io/portfolio/">Nancy Ke Laobak</a></p></div>`);
+ if(can)g_('g',async()=>{try{await navigator.share({files:[f],text:'Make yours: '+LINK+'?s'});tell({sh:1})}catch{}});g_('sv',()=>tell({sh:1}));if(me.cards)g_('rd',()=>card(0));g_('ag',open)}
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;const o=W;size();if(o!==W&&!me.set)open()});
+open();
+</script></body></html>
