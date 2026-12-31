@@ -5,7 +5,7 @@
 <meta name="description" content="Nancy Ke Laobak. I design and lead the way to new, useful things.">
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&family=Schibsted+Grotesk:wght@400;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}@font-face{font-family:"Laobak Inky 1";src:url(inky-1.woff);font-display:block}@font-face{font-family:"Laobak Inky 2";src:url(inky-2.woff);font-display:block}:root{--ink:"Laobak Inky 0","Young Serif",Georgia,serif}
+@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}@font-face{font-family:"Laobak Inky 1";src:url(inky-1.woff);font-display:block}@font-face{font-family:"Laobak Inky 2";src:url(inky-2.woff);font-display:block}@font-face{font-family:"Laobak Figures";src:url(figures.woff);font-display:swap}:root{--ink:"Laobak Inky 0","Young Serif",Georgia,serif}
 *{box-sizing:border-box}html{overflow-x:clip}
 body{margin:0;min-height:100svh;padding:clamp(20px,4vw,64px) clamp(18px,4vw,80px);background:#fff;color:#141414;color-scheme:light;font-family:system-ui,sans-serif}
 /* one unit, --u, is 1% of the page's width: every object is drawn to the same scale */
@@ -120,6 +120,9 @@ body{--e:clamp(18px,4vw,80px);overflow-x:clip}
 #p-curation .ex+.g3{margin-top:clamp(36px,6vh,64px)}#p-curation .part h2{font-size:clamp(32px,3.4vw,50px)}#p-curation>.hat{margin-bottom:clamp(36px,6vh,64px)}
 .shot{display:block;width:100%;height:auto;margin-top:26px}.scroller img{display:block;width:100%;height:auto}
 
+/* big numbers: ink in the project's dark color, its other color printed slightly off behind, like the drawings */
+#p-ai{--a:#4aa4e1;--b:#ddc953}#p-investing{--a:#1a2180;--b:#ec7391}#p-curation{--a:#e11f25;--b:#c0dedf}#p-search{--a:#4aa4e1;--b:#ddc953}
+.nm b{font:400 clamp(46px,4.6vw,68px)/1 "Laobak Figures",var(--ink);letter-spacing:-.045em;color:var(--a);text-shadow:.045em .035em 0 var(--b);margin-bottom:.28em}
 section h2{font-size:clamp(42px,7vw,100px);line-height:.98;font-family:var(--ink);letter-spacing:-.045em}.bar>a{font-family:var(--ink);letter-spacing:-.035em}.story .big{font-size:clamp(20px,2vw,29px);line-height:1.34}.mono,figcaption{letter-spacing:-.045em}
 .mini img{max-width:62px;object-fit:contain}.open img{width:clamp(170px,27vw,390px)}.field{color:#141414}.part{border-top-width:1.5px}
 @media(max-width:720px){.open{grid-template-columns:minmax(0,1fr)}.mini a{height:52px}.mini img{max-width:34px}}@media(max-width:460px){.bar>a{font-size:clamp(14px,4.5vw,19px)}.mini a{padding:0 2px}.mini img{max-width:min(7.2vw,32px)}}
