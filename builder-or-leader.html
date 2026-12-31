@@ -20,7 +20,7 @@ p{margin:0 0 1em;max-width:58ch;text-wrap:pretty}.big{font:400 clamp(20px,2vw,27
 .q{margin-bottom:clamp(20px,4vh,40px)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
 .card{border:2px solid #141414;border-radius:12px;min-height:clamp(150px,38vh,330px);padding:clamp(20px,2.6vw,38px);font:400 clamp(23px,2.9vw,40px)/1.14 var(--ink);letter-spacing:-.03em;display:flex;align-items:center;text-wrap:balance;transition:transform .15s,background .15s,box-shadow .15s}
 .pair.word .card{flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;font-size:clamp(30px,4.6vw,60px)}.card .mono{color:#4a4a4a}
-@media(hover:hover){.moved .card:hover{background:var(--pale);transform:translate(-3px,-3px);box-shadow:7px 7px 0 -1px var(--red)}}.card.picked{background:var(--pale);transform:translate(-3px,-3px);box-shadow:7px 7px 0 -1px var(--red)}
+@media(hover:hover){.moved .card:hover{background:var(--pale);transform:translate(-3px,-3px);box-shadow:7px 7px 0 -1px var(--red)}}.card.picked{background:var(--pale)}@media(hover:hover){.card.picked{transform:translate(-3px,-3px);box-shadow:7px 7px 0 -1px var(--red)}}
 .under{display:flex;justify-content:space-between;margin-top:22px;min-height:24px}
 .words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(20px,4vh,36px) 0}.words button{border:2px solid #141414;border-radius:10px;padding:14px 16px;font:400 clamp(19px,1.8vw,25px)/1.15 var(--ink);letter-spacing:-.03em;transition:background .15s}.words small{display:block;margin-top:6px;color:#4a4a4a;font-size:11px}
 .words [aria-pressed=true]{background:var(--pale);box-shadow:4px 4px 0 -1px var(--red)}
@@ -34,7 +34,7 @@ ol.rank{list-style:none;margin:0;padding:0}ol.rank li{font:400 clamp(30px,4.6vw,
 .pull{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px clamp(24px,5vw,72px);border-top:1.5px solid #141414;padding:24px 0 20px}.pull .mono{color:#4a4a4a}.pull>p{font-size:18px}.pull:has(+.cols){margin-bottom:clamp(20px,4vh,40px)}
 .next.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}.next.two p{margin:0}
 .whose{max-width:760px}.whose .big{margin:1.1em 0 1.4em}.whose input{display:block;width:100%;border:0;border-bottom:2.5px solid #141414;padding:8px 0;font:400 clamp(28px,4vw,46px)/1.2 var(--ink);letter-spacing:-.03em;background:none;color:inherit;border-radius:0}.whose .more{margin:30px 0 22px}
-.fade{animation:f .28s ease-out}@keyframes f{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.fade{animation:none}.card,.words button{transition:none}}
+.fade{margin:-14px;padding:14px;animation:f .28s ease-out}@keyframes f{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.fade{animation:none}.card,.words button{transition:none}}
 @media(max-width:720px){.res.read,.pull,.next.two,.start,.pair,.res,.cols{grid-template-columns:minmax(0,1fr)}.start img{height:220px;order:-1}.words{grid-template-columns:1fr 1fr;gap:10px}.words button{padding:12px}.card,.pair.word .card{min-height:23vh}.tools{width:210px;order:-1}.tally{order:-1;justify-self:start;max-width:300px}.tally img{height:72px}main{justify-content:flex-start}}
 .how{list-style:none;counter-reset:h;margin:1.6em 0 2em;padding:0;display:grid;gap:1em;max-width:36em}.how li{counter-increment:h;position:relative;padding-left:2.1em}.how li::before{content:counter(h);position:absolute;left:0;top:0;font:400 1.3em/1.2 var(--ink)}.how b{display:block}
 </style></head><body>
@@ -95,7 +95,7 @@ let picks=[],order=[],build=0,asked=0,took=0,games=[],liked=[],again=new Set,ai=
 const ready=fetch(HELPER+'/ask',{method:'POST',signal:AbortSignal.timeout(6000),headers:{'content-type':'application/json'},body:'{"hi":1}'}).then(r=>r.json()).then(o=>{ai=o.v>=8;saves=o.v>=9}).catch(()=>{});
 // a new question never looks answered: cards only react once the mouse moves again
 addEventListener('mousemove',e=>{if(e.movementX||e.movementY)$.classList.add('moved')});
-function show(html,cls=''){$.classList.remove('moved');$.innerHTML=`<div class="fade ${cls}">${html}</div>`;scrollTo(0,0);$.focus({preventScroll:true})}
+function show(html,cls=''){$.querySelectorAll('.picked').forEach(e=>e.classList.remove('picked'));$.classList.remove('moved');$.innerHTML=`<div class="fade ${cls}">${html}</div>`;scrollTo(0,0);$.focus({preventScroll:true})}
 function start(){turn++;picks=[];again=new Set;order=PAIRS.map((_,i)=>({i,flip:Math.random()<.5}));
  show(`<div class="start"><div><h1>Builder or leader?</h1><p class="big">For creators and builders who are wondering if they should build or lead.</p><ol class="how"><li><b>Pick between sentences.</b> You’ll see five pairs of things someone might say about you at work. Pick the one you’d rather hear. Then you find out if you lean builder or leader.</li><li><b>Pick your words.</b> Choose the words you want from work, then pick between them in pairs until you have your top five.</li><li><b>Get your reading.</b> AI looks at all your picks together and tells you what kind of work fits, and where you contradict yourself.</li></ol><button class="go" id="g">Start</button></div><img src="wh-open.webp" alt="A hammer and a whistle on a cord"></div>`);g.onclick=async()=>{g.disabled=true;await ready;saves?whose():ask()}}
 // first question, and they can skip it
