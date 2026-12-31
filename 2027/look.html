@@ -1,9 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>test</title><button id="b">Run</button><pre id="o" style="white-space:pre-wrap;font:15px/1.5 sans-serif"></pre><script>
-const R=l=>[[0,1],[2,3],[4,5],[6,0],[2,4],[6,2],[l,l===1?2:1]],s=a=>['you','word','t0','t1','t2','blank'].map((id,i)=>({id,x:a[i][0],y:a[i][1],r:a[i][2]}));
-const P=[
-['fewer tabs, work big',{blob:2,does:1,rounds:R(2),things:[0,3,7],first:'t0',set:s([[.3,1.2,.1],[.75,1.5,.09],[.5,.5,.3],[.2,1.45,.14],[.85,1.1,.07],[.1,.1,.075]])},'t1','closer'],
-['a real lunch, family over self',{blob:5,does:0,rounds:R(12),things:[2,0,5],first:'you',set:s([[.45,.8,.13],[.8,1.4,.1],[.5,.65,.27],[.8,1.1,.18],[.15,1.6,.06],[.2,.1,.075]])},'you','bigger'],
-['airplane mode, love far away',{blob:0,does:2,rounds:R(6),things:[4,6,1],first:'word',set:s([[.3,1.4,.2],[.45,1.2,.22],[.85,.15,.08],[.6,1.5,.15],[.2,.8,.1],[.9,1.7,.075]])},'t0','bigger']];
-const go=async b=>JSON.parse((await(await fetch('https://fortune-teller.sillynancy.workers.dev/year',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})).text()).trim());
-b.onclick=async()=>{b.disabled=true;const out=await Promise.all(P.map(async([n,p,c,h])=>{const g={step:'read',w:3,h:1.8,shp:{word:0,t0:1,t1:2,t2:5},...p};try{const r=await go(g),q=r.see?await go({...g,then:'start',changed:c,how:h,said:[r.see,r.turn]}):{};return n+'\n'+JSON.stringify(r)+'\nchange '+c+' '+h+'\n'+JSON.stringify(q)}catch(e){return n+' ERR '+e}}));o.textContent=out.join('\n\n')+'\nALLDONE'}
-</script>
