@@ -29,8 +29,12 @@ p{margin:0 0 1em;max-width:58ch;text-wrap:pretty}.big{font:400 clamp(20px,2vw,27
 .next{background:var(--pale);margin:clamp(34px,6vh,60px) 0 0;padding:clamp(24px,3.4vw,46px);border-radius:12px}.next p:last-child{margin:0}.next .big{max-width:44ch}
 .more{margin-top:clamp(34px,6vh,60px);display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center}
 ol.rank{list-style:none;margin:0;padding:0}ol.rank li{font:400 clamp(30px,4.6vw,62px)/1.12 var(--ink);letter-spacing:-.04em;display:flex;align-items:baseline;gap:.35em}ol.rank .mono{letter-spacing:-.045em}
+.rank.small li{font-size:clamp(25px,2.7vw,38px)}.wait .rank{margin:1.6em 0}.tools{width:min(34vw,400px);aspect-ratio:2660/3120;background:url(wh.webp) 0 0/400% 400%}
+.res.read{align-items:start;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.whole{margin-top:clamp(20px,3.4vh,34px);font-size:19px}h2.sub{font-size:clamp(30px,3.6vw,50px);margin-bottom:.6em}
+.pull{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px clamp(24px,5vw,72px);border-top:1.5px solid #141414;padding:24px 0 20px}.pull .mono{color:#4a4a4a}.pull>p{font-size:18px}.pull:has(+.cols){margin-bottom:clamp(20px,4vh,40px)}
+.next.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}.next.two p{margin:0}
 .fade{animation:f .28s ease-out}@keyframes f{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.fade{animation:none}.card,.words button{transition:none}}
-@media(max-width:720px){.start,.pair,.res,.cols{grid-template-columns:minmax(0,1fr)}.start img{height:220px;order:-1}.words{grid-template-columns:1fr 1fr;gap:10px}.words button{padding:12px}.card,.pair.word .card{min-height:23vh}.tally{order:-1;justify-self:start;max-width:300px}.tally img{height:72px}main{justify-content:flex-start}}
+@media(max-width:720px){.res.read,.pull,.next.two,.start,.pair,.res,.cols{grid-template-columns:minmax(0,1fr)}.start img{height:220px;order:-1}.words{grid-template-columns:1fr 1fr;gap:10px}.words button{padding:12px}.card,.pair.word .card{min-height:23vh}.tools{width:210px;order:-1}.tally{order:-1;justify-self:start;max-width:300px}.tally img{height:72px}main{justify-content:flex-start}}
 </style></head><body>
 <div class="bar"><a href="./">Nancy Ke Laobak</a></div>
 <main id="m" tabindex="-1"></main>
@@ -83,18 +87,21 @@ const PULL=[['Autonomy','Connection','You want freedom, and you want your people
 const WITHBAL=[[b=>b>=4,['Care','Connection','Influence'],w=>`You picked building almost every time, but ${w} is one of your five. You may want people around you more than you want to manage them.`],
 [b=>b<=1,['Craft','Mastery','Creativity'],w=>`You picked leading almost every time, but ${w} is one of your five. Keep one small thing that you make yourself.`]];
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let picks=[],order=[],build=0;
+const HELPER='https://fortune-teller.sillynancy.workers.dev';
+let picks=[],order=[],build=0,asked=0,took=0,games=[],liked=[],again=new Set,ai=false,turn=0;
+// the reading needs the helper; without it, people get the written result
+fetch(HELPER+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:'{"hi":1}'}).then(r=>r.json()).then(o=>ai=o.v>=8).catch(()=>{});
 // a new question never looks answered: cards only react once the mouse moves again
 addEventListener('mousemove',e=>{if(e.movementX||e.movementY)$.classList.add('moved')});
 function show(html,cls=''){$.classList.remove('moved');$.innerHTML=`<div class="fade ${cls}">${html}</div>`;scrollTo(0,0);$.focus({preventScroll:true})}
-function start(){picks=[];order=PAIRS.map((_,i)=>({i,flip:Math.random()<.5}));
+function start(){turn++;picks=[];again=new Set;order=PAIRS.map((_,i)=>({i,flip:Math.random()<.5}));
  show(`<div class="start"><div><h1>Builder or leader?</h1><p class="big">Here are five pairs of sentences someone might say about you at work. Pick the one you’d rather hear.</p><button class="go" id="g">Start</button></div><img src="wh-open.webp" alt="A hammer and a whistle on a cord"></div>`);g.onclick=ask}
 // one question with two choices; done(0|1) is the side that was clicked
 function two(q,left,a,b,done,back,word){show(`<p class="q mono" aria-live="polite">${q}<br>${left} left</p><div class="pair ${word?'word':''}"><button class="card">${a}</button><button class="card">${b}</button></div><div class="under">${back?'<button class="mono link" id="bk">Go back</button>':''}</div>`);
- const c=[...$.querySelectorAll('.card')];let hit=0;c.forEach((e,i)=>e.onclick=()=>{if(hit)return;hit=1;e.classList.add('picked');setTimeout(()=>done(i),220)});if(back)bk.onclick=back}
+ const c=[...$.querySelectorAll('.card')];let hit=0;asked=performance.now();c.forEach((e,i)=>e.onclick=()=>{if(hit)return;hit=1;took=Math.round(performance.now()-asked);e.classList.add('picked');setTimeout(()=>done(i),220)});if(back)bk.onclick=back}
 addEventListener('keydown',e=>{const c=$.querySelectorAll('.card');if(c.length&&!e.metaKey&&!e.ctrlKey){if(e.key==='ArrowLeft'||e.key==='1')c[0].click();if(e.key==='ArrowRight'||e.key==='2')c[1].click()}});
 function ask(){const n=picks.length;if(n===5)return result();const {i,flip}=order[n],p=PAIRS[i].map(s=>`“${s}”`);
- two('Which would you rather hear?',5-n,p[flip?1:0],p[flip?0:1],k=>{picks.push({i,b:flip?k===1:k===0});ask()},n?()=>{picks.pop();ask()}:0)}
+ two('Which would you rather hear?',5-n,p[flip?1:0],p[flip?0:1],k=>{picks.push({i,b:flip?k===1:k===0,ms:took,back:again.has(i)});ask()},n?()=>{again.add(picks.pop().i);ask()}:0)}
 function result(){build=picks.filter(p=>p.b).length;const r=R[build],lead=5-build,big=build>=3,mi=picks.filter(p=>p.b!==big).map(p=>MINOR[big?'l':'b'][p.i]);
  const n=(x,w)=>`${x} ${w}${x===1?'':'s'}`;
  show(`<div class="res"><div><h2>${r.t}</h2><p class="big">${r.d}</p></div><div class="tally" role="img" aria-label="${n(build,'hammer')} and ${n(lead,'whistle')}">${'<img src="hammer.webp" alt="">'.repeat(build)}${'<img src="whistle.webp" alt="">'.repeat(lead)}</div></div>
@@ -102,15 +109,15 @@ function result(){build=picks.filter(p=>p.b).length;const r=R[build],lead=5-buil
  <div><h3>${mi.length?'The other side of you':'No other side'}</h3><p>${mi.length?mi.join(' '):`You picked ${big?'building':'leading'} all five times. That’s rare to be so sure about, and it makes choosing easier.`}</p></div>
  <div><h3>What could fit</h3><p>${r.role}</p></div></div>
  <div class="next"><h3>What to say yes to</h3><p class="big">When something comes up, say yes if it would ${r.yes}.</p></div>
- <div class="more"><button class="go" id="mo">Find your five words</button><button class="link" id="ag">Start over</button><p class="mono" style="flex-basis:100%;margin:0">The next part is longer. You pick between pairs of words until you have the five you want most from work.</p></div>`);
+ <div class="more"><button class="go" id="mo">${ai?"Go deeper":"Find your five words"}</button><button class="link" id="ag">Start over</button><p class="mono" style="flex-basis:100%;margin:0">${ai?'Next, pick between pairs of words until you have the five you want most from work. Then AI reads all your picks together, including where you contradict yourself.':'The next part is longer. You pick between pairs of words until you have the five you want most from work.'}</p></div>`);
  mo.onclick=words;ag.onclick=start}
 let alive,loss,beat,seen;
 function words(){show(`<h2>Pick every word you like.</h2><p style="margin:1em 0 0">Choose at least five. The more you pick, the more pairs you’ll get.</p><div class="words">${Object.keys(W).map(w=>`<button aria-pressed="false" data-w="${w}">${w}<small class="mono">${W[w][0]}</small></button>`).join('')}</div><button class="go" id="g" disabled>Pick 5 more</button>`);
  const on=new Set;$.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w;on.has(w)?on.delete(w):on.add(w);b.setAttribute('aria-pressed',on.has(w));g.disabled=on.size<5;g.textContent=on.size<5?`Pick ${5-on.size} more`:'Next'});
- g.onclick=()=>{alive=shuf([...on]);loss={};beat={};seen=new Set;alive.forEach(w=>{loss[w]=0;beat[w]=new Set});cut()}}
+ g.onclick=()=>{liked=[...on];games=[];alive=shuf([...on]);loss={};beat={};seen=new Set;alive.forEach(w=>{loss[w]=0;beat[w]=new Set});cut()}}
 const key=(a,b)=>[a,b].sort().join('|');
 function play(a,b,left,then){if(Math.random()<.5)[a,b]=[b,a];const c=w=>`${w}<span class="mono">${W[w][0]}</span>`;
- two('Which do you want more of?',left,c(a),c(b),k=>{const [w,l]=k?[b,a]:[a,b];beat[w].add(l);loss[l]++;seen.add(key(a,b));then(w,l)},0,1)}
+ two('Which do you want more of?',left,c(a),c(b),k=>{const [w,l]=k?[b,a]:[a,b];beat[w].add(l);games.push([w,l,took]);loss[l]++;seen.add(key(a,b));then(w,l)},0,1)}
 // a word is out after it loses twice, until six are left
 const SPARE=()=>alive.reduce((s,w)=>s+2-loss[w],0);
 function cut(){if(alive.length<=6)return robin();
@@ -125,8 +132,22 @@ function robin(){const q=[];for(let i=0;i<alive.length;i++)for(let j=i+1;j<alive
 function rank(){const wins=w=>alive.filter(x=>beat[w].has(x)).length;
  const among=(w,g)=>g.filter(x=>beat[w].has(x)).length,by={};alive.forEach(w=>(by[wins(w)]=by[wins(w)]||[]).push(w));
  const all=Object.keys(by).map(Number).sort((a,b)=>b-a).flatMap(k=>by[k].sort((a,b)=>among(b,by[k])-among(a,by[k])||(beat[a].has(b)?-1:1)));
- final(all.slice(0,5),all[5],wins)}
-function final(t,out,wins){const has=w=>t.includes(w),low=w=>w.toLowerCase(),say=[];
+ ai?read(all,wins):final(all.slice(0,5),all[5],wins)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const five=t=>`<ol class="rank small">${t.slice(0,5).map((w,i)=>`<li><span class="mono">${i+1}</span>${w}</li>`).join('')}</ol>`;
+async function read(all,wins){const me=++turn;
+ show(`<div class="start wait"><div><h2>Reading your picks</h2><p class="big">Here are your five. Now looking at how they fit together, and where you contradicted yourself.</p>${five(all)}<p class="mono" role="status">This can take half a minute.</p></div><div class="tools" aria-hidden="true"></div></div>`);
+ const el=$.querySelector('.tools');let f=0,d=1;const t=matchMedia('(prefers-reduced-motion:reduce)').matches?0:setInterval(()=>{f+=d;if(f>=15||f<=0)d=-d;el.style.backgroundPosition=(f%4)*100/3+'% '+Math.floor(f/4)*100/3+'%'},60);
+ let o=null;try{const x=await fetch(HELPER+'/reading',{method:'POST',signal:AbortSignal.timeout(75000),headers:{'content-type':'application/json'},body:JSON.stringify({said:picks,liked,games,top:all.slice(0,6)})});o=await x.json()}catch(e){}
+ clearInterval(t);if(me!==turn)return;
+ o&&o.title?reading(o,all):final(all.slice(0,5),all[5],wins,1)}
+function reading(o,all){const P=a=>a.map(s=>`<p>${esc(s)}</p>`).join('');
+ show(`<div class="res read"><div><h2>${esc(o.title)}</h2><div class="whole">${P(o.whole)}</div></div><div>${five(all)}<p class="mono" style="margin-top:1.4em">${build} for building, ${5-build} for leading</p></div></div>
+ <h2 class="sub">Where you contradict yourself</h2>${o.pulls.map(p=>`<div class="pull"><div><h3>${esc(p.name)}</h3><p class="mono">${esc(p.picks)}</p></div><p>${esc(p.say)}</p></div>`).join('')}
+ <div class="cols"><div><h3>Jobs that could fit</h3>${o.roles.map(r=>`<p><strong>${esc(r.role)}</strong><br>${esc(r.why)}</p>`).join('')}</div><div><h3>Steer away from</h3><p>${esc(o.steer)}</p></div><div><h3>What you let go of</h3><p>${esc(o.left)}</p></div></div>
+ <div class="next two"><div><h3>What to say yes to</h3><p class="big">${esc(o.yes)}</p></div>${o.ask?`<div><h3>Something to think about</h3><p class="big">${esc(o.ask)}</p></div>`:''}</div>
+ <div class="more"><button class="link" id="ag">Start over</button><a class="link" href="./" style="color:inherit">Back to the front page</a><p class="mono" style="flex-basis:100%;margin:0">AI wrote this from your picks, so keep what rings true. Your picks aren’t saved here.</p></div>`);ag.onclick=start}
+function final(t,out,wins,sorry){const has=w=>t.includes(w),low=w=>w.toLowerCase(),say=[];
  if(wins(t[0])===alive.length-1)say.push(`${t[0]} won every time. If a job doesn’t have it, the rest may not make up for it.`);
  else{const up=t.find((w,i)=>i&&beat[w].has(t[0]));if(up)say.push(`${t[0]} came first overall, but when you had to choose between ${low(t[0])} and ${low(up)}, you chose ${low(up)}.`)}
  for(const [ok,ws,f] of WITHBAL){const w=ws.find(has);if(ok(build)&&w){say.push(f(low(w)));break}}
@@ -136,6 +157,6 @@ function final(t,out,wins){const has=w=>t.includes(w),low=w=>w.toLowerCase(),say
  show(`<h2>What you want most from work</h2><div class="res" style="margin-top:clamp(28px,5vh,52px);align-items:start"><ol class="rank">${t.map((w,i)=>`<li><span class="mono">${i+1}</span>${w}</li>`).join('')}</ol><div>${say.map(s=>`<p>${s}</p>`).join('')}</div></div>
  <div class="cols"><div><h3>Builder or leader</h3><p>${R[build].t} ${R[build].d}</p></div><div><h3>What could fit</h3><p>${R[build].role} Look for jobs that ${W[t[0]][1]} and ${W[t[1]][1]}.</p></div><div><h3>Steer away from</h3><p>Places where ${W[t[0]][2]}, or where ${W[t[1]][2]}.</p></div></div>
  <div class="next"><h3>What to say yes to</h3><p class="big">When something comes up, say yes to the ones that ${W[t[0]][1]} and ${W[t[1]][1]}${has('Security')&&t.indexOf('Security')>1?', on steady ground':''}.</p></div>
- <div class="more"><button class="link" id="ag">Start over</button><a class="link" href="./" style="color:inherit">Back to the front page</a></div>`);ag.onclick=start}
+ <div class="more"><button class="link" id="ag">Start over</button><a class="link" href="./" style="color:inherit">Back to the front page</a>${sorry?'<p class="mono" style="flex-basis:100%;margin:0">The longer reading isn’t available right now, so here’s the short one.</p>':''}</div>`);ag.onclick=start}
 start();
 </script></body></html>
