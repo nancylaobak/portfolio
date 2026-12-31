@@ -36,20 +36,20 @@ textarea{flex:1;min-width:0;resize:none;overflow:hidden;scrollbar-width:none;bac
 .hang{font:400 clamp(20px,2vw,27px)/1.35 "Young Serif",Georgia,serif;letter-spacing:-.015em;margin:1em auto 0;min-height:2.8em;max-width:30ch;text-wrap:balance}.hang span{display:inline-block;animation:fade .5s both}
 /* and then just the answer */
 #told>img{width:min(26vw,320px);height:auto}#told .was{margin:0 0 1.6em}#told .was:empty{display:none}#told .big{line-height:1}#told .big span{animation-delay:calc(var(--i)*.08s)}#told .more{margin:1.6em 0 0;font-size:19px;animation:fade .8s 1s both}
-.again{margin-top:1.8em;text-decoration:underline;text-underline-offset:4px}.again:hover{color:var(--red)}
-@media(max-width:720px){main{justify-content:flex-start}#front,#told{grid-template-columns:minmax(0,1fr)}#front>img{order:-1;width:auto;height:200px}#told>img{order:-1;width:150px}[data-s=away] main{justify-content:center}}
+details{margin:1.8em 0 0;max-width:62ch}summary{cursor:pointer;font-weight:700;width:max-content}details p{margin:.8em 0 0}details dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px 32px;margin:1.4em 0 1em}dt{font:400 13px/1.6 "Martian Mono",ui-monospace,monospace;letter-spacing:-.045em;color:#4a4a4a}dd{margin:0;font-weight:700}#told details{animation:fade .8s 1.4s both}.back{margin:1.4em 0 0;padding:0 0 0 18px;border-left:4px solid var(--pale);animation:fade .8s 1.3s both}.back:empty{display:none}.again{margin-top:1.8em;text-decoration:underline;text-underline-offset:4px}.again:hover{color:var(--red)}
+@media(max-width:720px){details dl{grid-template-columns:repeat(2,auto)}main{justify-content:flex-start}#front,#told{grid-template-columns:minmax(0,1fr)}#front>img{order:-1;width:auto;height:200px}#told>img{order:-1;width:150px}[data-s=away] main{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#away>.big{display:none}}
 </style></head><body data-s="front">
 <div class="bar"><a href="./">Nancy Ke Laobak</a></div>
 <main>
 <section id="front"><div><h1>Fortune teller</h1><p class="lead">Is there a question you keep going back and forth on?</p>
-<ol class="how"><li><b>Ask your question.</b> Make it something you actually want to know.</li><li><b>Work on it.</b> The AI helps you turn it into a really good question.</li><li><b>Send it off.</b> When you’re ready, send it off. The answer takes a little while to come back.</li></ol>
-<button type="button" class="go" id="g">Start</button><p class="mono note">Just for fun AI agent. Not financial, health, or life advice. Don’t share sensitive information.</p></div><img src="ft-open.webp" alt="A paper fortune teller, open"></section>
+<ol class="how"><li><b>Ask your question.</b> Make it something you actually want to know.</li><li><b>Work on it.</b> The AI helps you turn it into a really good question.</li><li><b>Send it off.</b> When you’re ready, send it off. The AI reads a chart of that exact moment, which takes a little while.</li></ol>
+<button type="button" class="go" id="g">Start</button><details><summary>How it works</summary><p>It uses horary astrology, an old way of answering a question by drawing a chart of the sky for the moment you asked it.</p><p>AI is good at reading a chart, but it’s bad at calculating one. So code works out where the Sun, the Moon, and the planets are at the minute you send your question, and checks how clear the chart is, which decides how sure the answer can be. Then one AI reads the chart, using the same rules I use. A second AI, which never sees the chart, gives you the answer in plain words.</p></details><p class="mono note">Just for fun AI agent. Not financial, health, or life advice. Don’t share sensitive information.</p></div><img src="ft-open.webp" alt="A paper fortune teller, open"></section>
 <section id="ask"><h2 class="huge"><label for="t">What’s on your mind?</label></h2>
 <form><div class="box"><textarea id="t" rows="1" maxlength="200" aria-label="Your question" enterkeyhint="send"></textarea><button class="go">Ask</button></div><p class="mono note">Just for fun AI agent. Not financial, health, or life advice. Don’t share sensitive information.</p></form></section>
 <section id="shape"><div aria-live="polite"><p class="big"></p><p class="say"></p><p class="dots" role="status" aria-label="Thinking"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></p><button type="button" class="go off" hidden>Send it off</button></div></section>
 <section id="away"><div class="in"><canvas class="tl" width="538" height="522" role="img" aria-label="A paper fortune teller folding back and forth"></canvas><p class="hang" role="status"></p></div></section>
-<section id="told"><div aria-live="polite"><p class="mono was"></p><p class="big"></p><p class="more"></p><button type="button" class="again">Ask something else</button></div><img src="ft-open.webp" alt=""></section>
+<section id="told"><div aria-live="polite"><p class="mono was"></p><p class="big"></p><p class="more"></p><p class="back"></p><details id="how" hidden><summary>How I got this</summary><p></p><dl></dl><p class="mono">Code worked out these positions for the minute you sent your question. AI read them.</p></details><button type="button" class="again">Ask something else</button></div><img src="ft-open.webp" alt=""></section>
 </main>
 <script>
 // ---- the page ----
@@ -63,19 +63,30 @@ const post=async o=>{const c=new AbortController;let quiet=setTimeout(()=>c.abor
  if(!r.ok||a.code||!(a.next||a.st))throw{code:a.code||'stuck',why:a.why||'cut off, '+r.status};return a};
 // if a step gets stuck, it quietly tries that step again before saying so
 const step=async(o,k=0)=>{const t0=Date.now(),took=()=>((Date.now()-t0)/1000).toFixed(1)+'s';try{const a=await post(o);if(TEST)console.log('step ok',took());return a}catch(e){if(TEST)console.log('step failed',took(),e);if(k>1||['rate_limited','setup','no'].includes(e?.code))throw e;if(document.hidden){k--;await new Promise(f=>document.addEventListener('visibilitychange',f,{once:true}))}await wait(900*(k+2));return step(o,k+1)}};
-const REFINE=async t=>{const a=await step({text:t,st});st=a.st;return a},ANSWER=async()=>{let a=await step({send:1,st});while(a.next)a=await step({next:a.next});st=a.st;return a};
+const REFINE=async t=>{const a=await step({text:t,st});st=a.st;return a},ANSWER=async()=>{sky=null;let a=await step({send:1,st});sky=a.sky||null;while(a.next)a=await step({next:a.next});st=a.st;return a};
 const at=s=>{B.dataset.s=s;scrollTo(0,0);(s==='ask'?$('#ask'):$('#shape')).append(form);go.textContent=s==='ask'?'Ask':'Reply'};
 const big=(e,text)=>{e.textContent='';let i=0;text.split('\n').forEach((l,n)=>{if(n)e.append(document.createElement('br'));l.split(' ').forEach((w,k)=>{if(k)e.append(' ');const s=document.createElement('span');s.style.setProperty('--i',i++);s.textContent=w;e.append(s)})})};
 const grow=()=>{box.style.height='auto';box.style.height=box.scrollHeight+'px'};
-const clock=t=>{const d=new Date(t),n=new Date,h=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).toLowerCase();return d.toDateString()===n.toDateString()?h:`${h} on ${d.toLocaleDateString([],{weekday:'long'})}`};
+const clock=t=>{const d=new Date(t),n=new Date,h=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).toLowerCase();return d.toDateString()===n.toDateString()?`at ${h} today`:`on ${d.toLocaleDateString([],{weekday:'long'})} at ${h}`};
 const S=$('#shape>div'),say=t=>{const o=$('.say'),n=o.cloneNode();n.textContent=t;o.replaceWith(n)};
 const trouble=x=>x?.code==='rate_limited'?'I’m resting. Try me again in a little while.':x?.code==='not_granted'?'I need your okay to answer. Try again and say yes.':'I lost my place. Try that again.';
 // ---- the last screen: just the answer ----
-function show({short,more='',was=''}){at('told');$('#told .was').textContent=was;$('#told .more').textContent=more;const e=$('#told .big');big(e,short);fit()}
+function show({short,more='',was='',sure,how}){const back=qual(sure);const hw=$('#how');hw.open=false;hw.hidden=!how?.why;if(how?.why){hw.querySelector('p').textContent=how.why;hw.querySelector('dl').replaceChildren(...(how.sky?[...how.sky.spots,['Rising',how.sky.rising]]:[]).map(([k,v])=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;d.append(a,b);return d}))}at('told');$('#told .back').textContent=back;$('#told .was').textContent=was;$('#told .more').textContent=more;const e=$('#told .big');big(e,short);fit()}
 // as large as it can be while its longest line still fits
 function fit(){const e=$('#told .big'),l=e.innerText.split('\n').map(x=>x.trim()).filter(Boolean),w=e.clientWidth,n=Math.max(...l.map(x=>x.length),8);e.style.fontSize=Math.max(38,Math.min(112,w*1.8/n,innerHeight*.5/l.length))+'px'}
 addEventListener('resize',()=>B.dataset.s==='told'&&fit());
-const notyet=t=>show({short:`Not yet.\nAsk me again after\n${clock(t)}.`,more:'I can’t see this one clearly right now. That isn’t a no. Ask the same thing again then, and I’ll answer.'});
+// every answer says how sure it is. If something makes the chart less clear, it says what, and when to ask again
+const LESS='I’m less sure than usual. ',WHY={
+quiet:()=>'The Moon won’t meet another planet before it changes signs (it’s void of course). That often means nothing comes of it, so I took that into account.',
+turning:m=>`The Moon is at ${m}, the very last degree of the sign. Things are about to change, so this may not be true for long.`,
+unclear:()=>LESS+'The Moon is in the Via Combusta (the burning road), which can make a chart unreliable.',
+late:()=>LESS+'The sign on the horizon (your rising sign, but for a question) is about to change, so this may already be decided.',
+early:()=>LESS+'The sign on the horizon (your rising sign, but for a question) only just changed, so it may be too soon to tell.',
+tired:()=>LESS+'Saturn is in the 1st or 7th house, where it gets in the way of reading the chart well.'};
+const LEVEL={strong:'The chart is clear on this one.',fair:'The chart leans this way, but it isn’t certain.',weak:'The chart is mixed, so this is more of a maybe.'};
+const qual=s=>!s?'':WHY[s.why]?`${WHY[s.why](s.moon)} For a clearer answer, ask again ${clock(s.again)}.`:LEVEL[s.level]||'';
+// only an older helper still sends this
+const notyet=(a,q)=>show({short:'It’s not the right\ntime to ask.',more:`If you still have this question ${clock(a.again)}, come back and ask it then.`,was:q||''});
 const care=()=>show({short:'I’m going to stop\nthe game here.',more:'I’m an AI, and this matters more than a fortune. If you might hurt yourself, or you’re in danger, please talk to a person now. In the US you can call or text 988 any time, or call 911 if it’s happening right now. Somewhere else, your local emergency number can help. Is there someone who could be with you?'});
 // ---- the paper, folding ----
 const cv=$('.tl'),cx=cv.getContext('2d'),sheet=new Image;sheet.src='ft.webp';
@@ -88,16 +99,17 @@ async function play(){const me=++fold;pos=0;await sheet.decode().catch(()=>{});f
 // ---- one: working on the question ----
 async function shape(text){text=text.trim();if(!text||busy)return;busy=true;go.disabled=true;form.hidden=true;box.value='';grow();const was=JSON.stringify(st);
  if(B.dataset.s==='ask'){big($('#shape .big'),text);at('shape')}S.classList.add('dim');box.placeholder='';
- try{const a=await REFINE(text);if(a.care)care();else if(a.again)notyet(a.again);else{big($('#shape .big'),a.question||a.say);say(a.question?a.say:'');$('.off').hidden=!a.good;go.textContent=a.good?'Change it':'Reply';box.placeholder=a.good?'Change anything?':a.question?'Tell me':'What’s on your mind?'}}
+ try{const a=await REFINE(text);if(a.care)care();else if(a.again)notyet(a,text);else{big($('#shape .big'),a.question||a.say);say(a.question?a.say:'');$('.off').hidden=!a.good;go.textContent=a.good?'Change it':'Reply';box.placeholder=a.good?'Change anything?':a.question?'Tell me':'What’s on your mind?'}}
  catch(x){console.error(x);st=JSON.parse(was);say(trouble(x)+` (${x?.why||x?.message||x?.code||'?'})`);box.value=text;grow();box.placeholder='Tell me'}
  S.classList.remove('dim');busy=false;go.disabled=false;form.hidden=false;grow();if(matchMedia('(hover:hover)').matches)box.focus({preventScroll:true})}
 // ---- two: sending it off ----
-const HANG=[[4,'Hang on.'],[8,'I’m actually figuring this out, so it takes a while.'],[13,'There’s a method to this madness, actually.'],[18,'But it’s a secret method. I can’t tell you what it is.'],[23.5,'If you know me, you know what it is.'],[30,'Trust me.'],[44,'Still figuring it out.']];
+const HANG=[[4,'Nancy’s working on it.'],[8.5,'She’s lighting a few candles.'],[13,s=>s?`She’s drafting your chart. The Moon is at ${s.spots[1][1]}.`:'She’s drafting your chart.'],[18.5,s=>s?`${s.rising} is rising. She wrote that down and underlined it.`:'She underlined something.'],[24,'She’s casting a spell. It’s not a big one.'],[29,s=>s?.next?`She’s checking what the Moon meets next. It’s ${s.next[0]==='Sun'?'the Sun':s.next[0]}, in about ${s.next[1]} hour${s.next[1]>1?'s':''}.`:'She’s checking what the Moon meets next.'],[35,'She’s casting the spell again. She said a word wrong.'],[40.5,'She’s checking her work.'],[47,'Still going. She takes this very seriously.']];
+let sky=null;// the real numbers for this moment, once the code has worked them out
 async function send(){if(busy||!st.go)return;busy=true;const q=st.q;$('.hang').textContent='';
  $('#away>.big')?.remove();const gone=document.createElement('p');gone.className='big';gone.textContent=q;$('#away').append(gone);at('away');play();
- const later=HANG.map(([s,t])=>setTimeout(()=>{const e=document.createElement('span');e.textContent=t;$('.hang').replaceChildren(e)},s*1000));
+ const later=HANG.map(([s,t])=>setTimeout(()=>{const e=document.createElement('span');e.textContent=typeof t==='function'?t(sky):t;$('.hang').replaceChildren(e)},s*1000));
  try{const[a]=await Promise.all([ANSWER(),wait(6500)]);later.forEach(clearTimeout);$('.hang').textContent='';fold++;await move(15,900);await wait(900)
-  if(a.again)notyet(a.again);else show({...a,was:q})}
+  if(a.again)notyet(a,q);else show({...a,was:q})}
  catch(x){console.error(x);later.forEach(clearTimeout);fold++;at('shape');say(trouble(x)+` (${x?.why||x?.message||x?.code||'?'})`)}
  busy=false}
 form.addEventListener('submit',e=>{e.preventDefault();shape(box.value)});$('.off').addEventListener('click',send);
