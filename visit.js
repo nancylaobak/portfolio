@@ -1,4 +1,4 @@
-// A small visit log: which pages, in what order, for how long. No cookies, no names, nothing typed.
+// A small visit log: which pages, in what order, for how long. The helper adds the IP address. No cookies, no names, nothing typed.
 (()=>{if(!/^https?:$/.test(location.protocol)||navigator.webdriver)return;
 let mine=false;try{const q=new URLSearchParams(location.search);if(q.has('mine'))localStorage.setItem('mine',1);mine=!!localStorage.getItem('mine')}catch{}if(mine)return;
 const T='https://fortune-teller.sillynancy.workers.dev/visit',now=()=>Date.now(),short=s=>String(s).replace(/\s+/g,' ').trim().slice(0,60);
