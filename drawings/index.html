@@ -5,17 +5,18 @@
 <meta name="description" content="Nancy Ke Laobak. I design and lead the way to new, useful things.">
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&family=Schibsted+Grotesk:wght@400;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}@font-face{font-family:"Laobak Inky 1";src:url(inky-1.woff);font-display:block}@font-face{font-family:"Laobak Inky 2";src:url(inky-2.woff);font-display:block}@font-face{font-family:"Laobak Inky 3";src:url(inky-3.woff);font-display:block}:root{--ink:"Laobak Inky 3","Young Serif",Georgia,serif}
 *{box-sizing:border-box}html{overflow-x:clip}
 body{margin:0;min-height:100svh;padding:clamp(20px,4vw,64px) clamp(18px,4vw,80px);background:#fff;color:#141414;color-scheme:light;font-family:system-ui,sans-serif}
 /* one unit, --u, is 1% of the page's width: every object is drawn to the same scale */
 main{container-type:inline-size;max-width:1440px;margin:0 auto}.page{--u:1cqw;position:relative;height:calc(98*var(--u))}
-header{position:absolute;left:0;top:0}h1{font:400 calc(6.6*var(--u))/.92 "Young Serif",Georgia,serif;letter-spacing:-.035em;margin:-.08em 0 0 -.04em}
+header{position:absolute;left:0;top:0}h1{font:400 calc(6.6*var(--u))/.94 var(--ink);letter-spacing:-.045em;width:max-content;cursor:default;margin:-.08em 0 0 -.04em}
 header p{margin:1.4em 0 0;max-width:24ch;font:400 clamp(12px,calc(1.12*var(--u)),16px)/1.55 "Martian Mono",ui-monospace,monospace;letter-spacing:-.045em}
 .o{position:absolute;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .o i{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);pointer-events:none;mix-blend-mode:multiply}
 .o u{display:block;width:100%;height:100%;background-size:400% 400%}
 .tx{position:absolute;left:0;top:calc(100% + 1.5*var(--u));width:max-content;transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
-.page b{display:block;font:400 calc(1.95*var(--u))/1.1 "Young Serif",Georgia,serif;letter-spacing:-.015em}
+.page b{display:block;font:400 calc(1.95*var(--u))/1.1 var(--ink);letter-spacing:-.03em}
 .page small{position:absolute;top:100%;left:0;width:min(34ch,calc(26*var(--u)));padding-top:.8em;font:400 clamp(11px,calc(.86*var(--u)),13px)/1.6 "Martian Mono",ui-monospace,monospace;letter-spacing:-.045em;opacity:0;transition:opacity .2s}.page em{display:block;font-style:normal;margin-top:.8em}
 .o.on{z-index:2}.o.on small{opacity:1;transition:opacity .3s .25s}
 /* the name moves down out of the way when something opens over it */
@@ -116,7 +117,7 @@ body{--e:clamp(18px,4vw,80px);overflow-x:clip}
 #p-curation .ex+.g3{margin-top:clamp(36px,6vh,64px)}#p-curation .part h2{font-size:clamp(32px,3.4vw,50px)}#p-curation>.hat{margin-bottom:clamp(36px,6vh,64px)}
 .shot{display:block;width:100%;height:auto;margin-top:26px}.scroller img{display:block;width:100%;height:auto}
 
-section h2{font-size:clamp(42px,7vw,100px);line-height:.98}.story .big{font-size:clamp(20px,2vw,29px);line-height:1.34}.mono,figcaption{letter-spacing:-.045em}
+section h2{font-size:clamp(42px,7vw,100px);line-height:.98;font-family:var(--ink);letter-spacing:-.045em}.bar>a{font-family:var(--ink);letter-spacing:-.035em}.story .big{font-size:clamp(20px,2vw,29px);line-height:1.34}.mono,figcaption{letter-spacing:-.045em}
 .mini img{max-width:62px;object-fit:contain}.open img{width:clamp(170px,27vw,390px)}.field{color:#141414}.part{border-top-width:1.5px}
 @media(max-width:720px){.open{grid-template-columns:minmax(0,1fr)}.mini a{height:52px}.mini img{max-width:34px}}@media(max-width:460px){.bar>a{font-size:clamp(14px,4.5vw,19px)}.mini a{padding:0 2px}.mini img{max-width:min(7.2vw,32px)}}
 </style></head><body data-view="home">
@@ -298,8 +299,13 @@ section h2{font-size:clamp(42px,7vw,100px);line-height:.98}.story .big{font-size
 <script>
 // each object is a strip of 16 drawings, shut to open; pointing at it plays them forward, leaving plays them back
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-for(const a of document.querySelectorAll('.o')){const u=a.querySelector('u');let f=0,to=0,run=0,last=0,mouse=false,key=false;
- const show=()=>{u.style.backgroundPosition=(f%4)*100/3+'% '+Math.floor(f/4)*100/3+'%'};
+const INK=[0,1,2,3].map(i=>`"Laobak Inky ${i}","Young Serif",Georgia,serif`);
+// her name: inky, and it dries when you point at it (or touch it)
+{const h=document.querySelector('h1');let n=3,to=3,t=0;const step=()=>{n+=Math.sign(to-n);h.style.fontFamily=INK[n];t=n===to?0:setTimeout(step,80)};
+ const go=v=>{to=v;if(!t&&n!==to)calm?(n=to,h.style.fontFamily=INK[n]):step()};
+ h.onpointerenter=()=>go(0);h.onpointerleave=()=>go(3);for(const i of INK)document.fonts.load('40px '+i.split(',')[0])}
+for(const a of document.querySelectorAll('.o')){const u=a.querySelector('u'),b=a.querySelector('b');let f=0,to=0,run=0,last=0,mouse=false,key=false;
+ const show=()=>{u.style.backgroundPosition=(f%4)*100/3+'% '+Math.floor(f/4)*100/3+'%';b.style.fontFamily=INK[3-Math.min(3,Math.floor(f/4))]};
  const tick=t=>{if(t-last>34){last=t;f+=Math.sign(to-f);show()}if(f!==to)requestAnimationFrame(tick);else run=0};
  const go=o=>{a.classList.toggle('on',o);to=o?15:0;if(calm){f=to;show()}else if(!run&&f!==to){run=1;requestAnimationFrame(tick)}};
  a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){mouse=true;go(true)}});a.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){mouse=false;go(key)}});
