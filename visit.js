@@ -2,7 +2,7 @@
 (()=>{if(!/^https?:$/.test(location.protocol)||navigator.webdriver)return;
 let mine=false;try{const q=new URLSearchParams(location.search);if(q.has('mine'))localStorage.setItem('mine',1);mine=!!localStorage.getItem('mine')}catch{}if(mine)return;
 const T='https://fortune-teller.sillynancy.workers.dev/visit',now=()=>Date.now(),short=s=>String(s).replace(/\s+/g,' ').trim().slice(0,60);
-const page=()=>{const p=location.pathname.replace(/^\/portfolio/,'').replace(/index\.html$/,'').replace(/^\/+|\/+$/g,'').replace(/\.html$/,'');return p==='2027'?'play-2027':p?p+(p==='old'&&location.hash.length>1?location.hash:''):(location.hash.slice(1)||'home')};
+const page=()=>{const p=location.pathname.replace(/^\/portfolio(?=\/)/,'').replace(/index\.html$/,'').replace(/^\/+|\/+$/g,'').replace(/\.html$/,'');return p==='2027'?'play-2027':p?p+(p==='old'&&location.hash.length>1?location.hash:''):(location.hash.slice(1)||'home')};
 let v;try{v=JSON.parse(sessionStorage.getItem('visit'))}catch{}
 if(!v||!v.id||now()-v.last>18e5){let ref='';try{const r=new URL(document.referrer);if(r.host!==location.host)ref=r.host}catch{}v={id:crypto.randomUUID(),at:now(),ref,s:[],last:now()};if(/[?&]s\b/.test(location.search))ref||(v.ref='a shared 2027 picture')}
 let mark=now(),seen=document.visibilityState==='visible',sent='',leaving=0;
