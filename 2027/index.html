@@ -82,10 +82,10 @@ function tell(o){Object.assign(tally,o);if(o.s===1||o.s===4||o.sh)send()}
 function send(){const j=JSON.stringify(tally);if(mine||local||!tally.s||tellSent===j)return;fetch(HELPER+'/year',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({step:'count',...tally})}).catch(()=>{});tellSent=j}
 addEventListener('visibilitychange',()=>{if(document.hidden&&JSON.stringify(tally)!==tellSent)send()});
 
-const DOES=['Resting','Hatching','Waiting','Leaving','Holding on'],BACK=['Do not disturb.','Oh no.','Sure it is.','Good for it.','We can tell.'];
-const WORDS=['nap on purpose','start a new bit','finish one thing','reply never','get a dumb hobby','show off','stay home','leave early'],SHORT=['naps','new bit','one thing','never replying','dumb hobby','showing off','staying home','leaving early'];
+const DOES=['Resting','Hatching','Waiting','Leaving','Holding on'],BACK=['Let it sleep.','Give it a minute.','It’s being very patient.','It left a nice note.','With both hands.'];
+const WORDS=['rest on purpose','begin again, badly','finish one thing','say no and mean it','play for no reason','take up more room','like it here','leave on time'],SHORT=['rest','beginning again','one thing','saying no','playing','more room','being here','leaving'];
 // dry little labels for the picture
-const DRY=['Not to scale.','Contents may have shifted.','2027, some assembly required.','Exactly as planned.','Shown larger than actual size.','This is the plan.'];
+const DRY=['Not to scale.','2027, some assembly required.','It all fits if you overlap it.','A year, roughly.','More or less like this.','Room for one more.'];
 const LIFE=['work','home','family','friends','love','money','making things','time alone'],TINT=[C.red,C.bell,C.sand,C.pink,C.pale];
 let me={};
 
@@ -111,7 +111,7 @@ function chose(b,bs){buzz(12);me.blob=b.n;[...T.children].forEach(e=>e.classList
    after(3500,()=>{[...T.children].forEach(e=>e.classList.add('out'));b.k=90;b.c=16;b.X=W/2;b.Y=H/2;b.SX=b.SY=1;b.kr=30;b.R=0;after(560,sentence)})})})}
 
 // ---- 3. the sentence
-function sentence(){wipe();ground(C.white);put(`<div class="in top"><h1>In 2027, I resolve to <span class="hole" id="h">&nbsp;</span></h1></div>`);let pool=shuf([0,1,2,3,4,5,6,7]),next=[];me.rounds=[];const fs=Math.min(34,W*.081);
+function sentence(){wipe();ground(C.white);put(`<div class="in top"><h1>In 2027, I resolve to <span class="hole" id="h">&nbsp;</span></h1></div>`);let pool=shuf([0,1,2,3,4,5,6,7]),next=[];me.rounds=[];const fs=Math.min(32,W*.075);
  const deal=()=>{if(pool.length<2){if(next.length===1)return;pool=shuf(next);next=[]}const pair=pool.splice(0,2),bs=pair.map((w,i)=>{const y=H*(i?.755:.545),b=new Blob(PILL,{x:W/2+(i?1:-1)*W*.1,y:H*1.2,X:W/2+(i?1:-1)*W*.035,Y:y,r:W*.2,R:W*.232,fill:[C.pale,C.pink][i],label:WORDS[w],word:fs,amp:.012,k:75,c:12,w});return b});say(`${WORDS[pair[0]]}, or ${WORDS[pair[1]]}?`);
   T.querySelectorAll('.hit').forEach(e=>e.remove());let done=false;bs.forEach((b,i)=>{const k=document.createElement('button');k.className='hit';k.setAttribute('aria-label',WORDS[b.w]);k.style.cssText=`left:${b.X}px;top:${b.Y}px;width:${W*.84}px;height:${W*.29}px;border-radius:40px`;k.onpointerdown=e=>{const p=at(e);b.poke(p[0],p[1],5)};
    k.onclick=()=>{if(done)return;done=true;buzz(10);const o=bs[1-i];me.rounds.push([b.w,o.w]);next.push(b.w);b.puff(1.6);o.vy=-170;o.g=2300;o.el.style.transition=o.tx.style.transition='opacity .5s .2s';o.el.style.opacity=0;after(650,()=>o.kill());
