@@ -72,4 +72,4 @@ const F=$('#dlg form'),made=()=>{const v=Object.fromEntries(new FormData(F));ret
 const live=()=>{const s=score(made());$('#live').className='live '+col(s.f);$('#live').innerHTML=`<b>${s.f}</b><span>${s.z?`It gets a zero for ${['family','schools','land','size','price'].filter((_,k)=>!s.five[k]).join(' and ')}, which costs ${s.z>1?'20 points each':'20 points'}.`:'No zeros. This is its score before anyone’s feelings.'}</span>`};
 F.addEventListener('input',live);$('#addb').onclick=()=>{live();$('#dlg').showModal()};$('#dlg').addEventListener('close',()=>{if($('#dlg').returnValue==='ok'){H.push(made());mode='table';vis='';open=H.length-1;draw(`[data-o="${open}"]`);$(`[data-o="${open}"]`).scrollIntoView({block:'center'})}$('#dlg').returnValue=''});
 draw();
-</script></body></html>
+</script><script src="visit.js" defer></script></body></html>

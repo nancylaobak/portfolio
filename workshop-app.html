@@ -91,4 +91,4 @@ async function see(cast){const mine=++turn;wait(cast?'Finding you some teammates
  ${share(made?'Try it with your real team':'Add someone')}<div class="row"><button class="link" id="rf">Check for new answers</button><button class="link" id="nw">Start a new workshop</button><a class="link" href="./#team-workshop" style="color:inherit">The real story</a><p class="mono" style="flex-basis:100%;margin:0">AI wrote this from what people said. It never averages anyone’s answers. Kept for 30 days.</p></div>`);
  copy();rf.onclick=()=>see();nw.onclick=()=>{idea='';history.replaceState(null,'',location.pathname);home()}}
 const at=()=>{const c=location.hash.slice(1);/^[a-z2-9]{8}$/.test(c)?join(c):home()};addEventListener('hashchange',()=>{if(location.hash.slice(1)!==code)at()});at();
-</script></body></html>
+</script><script src="visit.js" defer></script></body></html>

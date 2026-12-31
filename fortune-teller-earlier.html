@@ -95,4 +95,4 @@ async function send(text){
 $('form').addEventListener('submit',e=>{e.preventDefault();send(box.value)});
 box.addEventListener('input',grow);box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(box.value)}});
 document.querySelectorAll('.tries button').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
-</script></body></html>
+</script><script src="visit.js" defer></script></body></html>

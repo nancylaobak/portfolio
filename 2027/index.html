@@ -79,7 +79,7 @@ const at=e=>{const r=S.getBoundingClientRect();return[e.clientX-r.left,e.clientY
 // ---- how far people get. No names and no answers, only a count.
 const Q=new URLSearchParams(location.search);let mine=false;try{if(Q.has('mine'))localStorage.setItem('mine',1);mine=!!localStorage.getItem('mine')}catch{}
 const local=!/\.(io|com)$|workers/.test(location.hostname);let tally={},tellSent='';
-function tell(o){Object.assign(tally,o);if(o.s===1||o.s===4||o.sh)send()}
+function tell(o){Object.assign(tally,o);const st=o.sh?'shared the picture':['','picked a shape','finished the sentence','arranged their year','got to the picture'][o.s||0];if(st)window.visitStep?.('2027: '+st);if(o.s===1||o.s===4||o.sh)send()}
 function send(){const j=JSON.stringify(tally);if(mine||local||!tally.s||tellSent===j)return;fetch(HELPER+'/year',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({step:'count',...tally})}).catch(()=>{});tellSent=j}
 addEventListener('visibilitychange',()=>{if(document.hidden&&JSON.stringify(tally)!==tellSent)send()});
 
@@ -223,4 +223,4 @@ async function picture(){V.style.visibility='hidden';kit.forEach(b=>b.R=0);put('
  if(can)g_('g',async()=>{if(!f)return;try{await navigator.share({files:[f]});tell({sh:1})}catch{}});for(const id of['sv','fr']){const a=document.getElementById(id);if(a)a.onclick=()=>tell({sh:1})}if(me.cards)g_('rd',()=>stand());g_('ag',open);await make();window.__img=image}
 let rw=innerWidth;addEventListener('resize',()=>{const o=W;size();fitEnd?.();if(innerWidth===rw)return;rw=innerWidth;if(o!==W&&!me.set)open()});
 open();
-</script></body></html>
+</script><script src="../visit.js" defer></script></body></html>
