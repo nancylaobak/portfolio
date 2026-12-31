@@ -5,7 +5,7 @@
 <meta name="description" content="Nancy Ke Laobak. I design and lead the way to new, useful things.">
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&family=Schibsted+Grotesk:wght@400;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}@font-face{font-family:"Laobak Inky 1";src:url(inky-1.woff);font-display:block}@font-face{font-family:"Laobak Inky 2";src:url(inky-2.woff);font-display:block}@font-face{font-family:"Laobak Inky 3";src:url(inky-3.woff);font-display:block}:root{--ink:"Laobak Inky 3","Young Serif",Georgia,serif}
+@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}@font-face{font-family:"Laobak Inky 1";src:url(inky-1.woff);font-display:block}@font-face{font-family:"Laobak Inky 2";src:url(inky-2.woff);font-display:block}:root{--ink:"Laobak Inky 0","Young Serif",Georgia,serif}
 *{box-sizing:border-box}html{overflow-x:clip}
 body{margin:0;min-height:100svh;padding:clamp(20px,4vw,64px) clamp(18px,4vw,80px);background:#fff;color:#141414;color-scheme:light;font-family:system-ui,sans-serif}
 /* one unit, --u, is 1% of the page's width: every object is drawn to the same scale */
@@ -300,12 +300,13 @@ section h2{font-size:clamp(42px,7vw,100px);line-height:.98;font-family:var(--ink
 // each object is a strip of 16 drawings, shut to open; pointing at it plays them forward, leaving plays them back
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const INK=[0,1,2,3].map(i=>`"Laobak Inky ${i}","Young Serif",Georgia,serif`);
-// her name: inky, and it dries when you point at it (or touch it)
-{const h=document.querySelector('h1');let n=3,to=3,t=0;const step=()=>{n+=Math.sign(to-n);h.style.fontFamily=INK[n];t=n===to?0:setTimeout(step,80)};
+// her name and the page titles: crisp, and the ink bleeds a little when you point at them (or touch them)
+for(const h of document.querySelectorAll('h1,section h2,.bar>a')){let n=0,to=0,t=0;const step=()=>{n+=Math.sign(to-n);h.style.fontFamily=INK[n];t=n===to?0:setTimeout(step,90)};
  const go=v=>{to=v;if(!t&&n!==to)calm?(n=to,h.style.fontFamily=INK[n]):step()};
- h.onpointerenter=()=>go(0);h.onpointerleave=()=>go(3);for(const i of INK)document.fonts.load('40px '+i.split(',')[0])}
+ h.onpointerenter=()=>go(2);h.onpointerleave=()=>go(0)}
+for(const i of INK.slice(0,3))document.fonts.load('40px '+i.split(',')[0]);
 for(const a of document.querySelectorAll('.o')){const u=a.querySelector('u'),b=a.querySelector('b');let f=0,to=0,run=0,last=0,mouse=false,key=false;
- const show=()=>{u.style.backgroundPosition=(f%4)*100/3+'% '+Math.floor(f/4)*100/3+'%';b.style.fontFamily=INK[3-Math.min(3,Math.floor(f/4))]};
+ const show=()=>{u.style.backgroundPosition=(f%4)*100/3+'% '+Math.floor(f/4)*100/3+'%';b.style.fontFamily=INK[Math.min(2,Math.floor(f/5))]};
  const tick=t=>{if(t-last>34){last=t;f+=Math.sign(to-f);show()}if(f!==to)requestAnimationFrame(tick);else run=0};
  const go=o=>{a.classList.toggle('on',o);to=o?15:0;if(calm){f=to;show()}else if(!run&&f!==to){run=1;requestAnimationFrame(tick)}};
  a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){mouse=true;go(true)}});a.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){mouse=false;go(key)}});
