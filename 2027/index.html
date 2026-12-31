@@ -82,8 +82,10 @@ function tell(o){Object.assign(tally,o);if(o.s===1||o.s===4||o.sh)send()}
 function send(){const j=JSON.stringify(tally);if(mine||local||!tally.s||tellSent===j)return;fetch(HELPER+'/year',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({step:'count',...tally})}).catch(()=>{});tellSent=j}
 addEventListener('visibilitychange',()=>{if(document.hidden&&JSON.stringify(tally)!==tellSent)send()});
 
-const DOES=['Resting','Hatching','Waiting','Leaving','Holding on'],BACK=['Let it.','Don’t rush it.','It knows what for.','One foot out the door.','Tight.'];
-const WORDS=['rest','start over','finish it','say no','play','be seen','stay put','leave'];
+const DOES=['Resting','Hatching','Waiting','Leaving','Holding on'],BACK=['Do not disturb.','Oh no.','Sure it is.','Good for it.','We can tell.'];
+const WORDS=['nap on purpose','start a new bit','finish one thing','reply never','get a dumb hobby','show off','stay home','leave early'],SHORT=['naps','new bit','one thing','never replying','dumb hobby','showing off','staying home','leaving early'];
+// dry little labels for the picture
+const DRY=['Not to scale.','Contents may have shifted.','2027, some assembly required.','Exactly as planned.','Shown larger than actual size.','This is the plan.'];
 const LIFE=['work','home','family','friends','love','money','making things','time alone'],TINT=[C.red,C.bell,C.sand,C.pink,C.pale];
 let me={};
 
@@ -109,7 +111,7 @@ function chose(b,bs){buzz(12);me.blob=b.n;[...T.children].forEach(e=>e.classList
    after(3500,()=>{[...T.children].forEach(e=>e.classList.add('out'));b.k=90;b.c=16;b.X=W/2;b.Y=H/2;b.SX=b.SY=1;b.kr=30;b.R=0;after(560,sentence)})})})}
 
 // ---- 3. the sentence
-function sentence(){wipe();ground(C.white);put(`<div class="in top"><h1>In 2027, I resolve to <span class="hole" id="h">&nbsp;</span></h1></div>`);let pool=shuf([0,1,2,3,4,5,6,7]),next=[];me.rounds=[];const fs=Math.min(38,W*.092);
+function sentence(){wipe();ground(C.white);put(`<div class="in top"><h1>In 2027, I resolve to <span class="hole" id="h">&nbsp;</span></h1></div>`);let pool=shuf([0,1,2,3,4,5,6,7]),next=[];me.rounds=[];const fs=Math.min(34,W*.081);
  const deal=()=>{if(pool.length<2){if(next.length===1)return;pool=shuf(next);next=[]}const pair=pool.splice(0,2),bs=pair.map((w,i)=>{const y=H*(i?.755:.545),b=new Blob(PILL,{x:W/2+(i?1:-1)*W*.1,y:H*1.2,X:W/2+(i?1:-1)*W*.035,Y:y,r:W*.2,R:W*.232,fill:[C.pale,C.pink][i],label:WORDS[w],word:fs,amp:.012,k:75,c:12,w});return b});say(`${WORDS[pair[0]]}, or ${WORDS[pair[1]]}?`);
   T.querySelectorAll('.hit').forEach(e=>e.remove());let done=false;bs.forEach((b,i)=>{const k=document.createElement('button');k.className='hit';k.setAttribute('aria-label',WORDS[b.w]);k.style.cssText=`left:${b.X}px;top:${b.Y}px;width:${W*.84}px;height:${W*.29}px;border-radius:40px`;k.onpointerdown=e=>{const p=at(e);b.poke(p[0],p[1],5)};
    k.onclick=()=>{if(done)return;done=true;buzz(10);const o=bs[1-i];me.rounds.push([b.w,o.w]);next.push(b.w);b.puff(1.6);o.vy=-170;o.g=2300;o.el.style.transition=o.tx.style.transition='opacity .5s .2s';o.el.style.opacity=0;after(650,()=>o.kill());
@@ -120,7 +122,7 @@ function sentence(){wipe();ground(C.white);put(`<div class="in top"><h1>In 2027,
 let kit=[];const LO=.062,HI=.46,trayY=()=>H-Math.max(86,H*.115),trayX=i=>W*(.11+i*.195);
 function life(){wipe();me.things=[];put(`<div class="in top"><h1>What else is in your year?</h1><p class="sm" style="margin-top:12px">Pick three.</p></div><div class="in does big3" style="top:${H*.36}px">${LIFE.map(t=>`<button aria-pressed="false">${t}</button>`).join('')}</div>`);say('What else is in your year? Pick three.');
  const bt=[...T.querySelectorAll('.does button')];bt.forEach((k,i)=>k.onclick=()=>{const at=me.things.indexOf(i);if(me.done3)return;if(at>=0)me.things.splice(at,1);else me.things.push(i);buzz(8);bt.forEach((o,n)=>{const q=me.things.indexOf(n);o.setAttribute('aria-pressed',q>=0);o.style.background=q<0?'':TINT[q+2]});if(me.things.length===3){me.done3=1;after(650,()=>{[...T.children].forEach(e=>e.classList.add('out'));after(400,shapes)})}})}
-function shapes(){wipe();const ids=['you','word','t0','t1','t2'],name=i=>i===1?WORDS[me.word]:LIFE[me.things[i-2]];me.shp={you:me.blob};kit=[];
+function shapes(){wipe();const ids=['you','word','t0','t1','t2'],name=i=>i===1?SHORT[me.word]:LIFE[me.things[i-2]];me.shp={you:me.blob};kit=[];
  const add=(b,i)=>{b.id=ids[i];b.label=i?name(i):'you';b.white=!i;b.font=15;b.mix=1;b.fill=TINT[i];b.tx=document.createElementNS(NS,'text');b.tx.innerHTML=b.label.split(' ').map(w=>`<tspan>${w}</tspan>`).join('');b.tx.setAttribute('text-anchor','middle');V.append(b.tx);b.paint();b.k=60;b.c=11;b.kr=70;b.X=trayX(i);b.Y=trayY();b.R=W*.075;b.amp=.016;kit.push(b)};
  add(new Blob(SHAPES[me.blob].p,{x:trayX(0),y:H+60,fill:C.red}),0);
  const one=i=>{if(i>4)return after(500,arrange);put(`<div class="in top"><h1>What shape is “${name(i)}”?</h1></div>`);say(`What shape is ${name(i)}?`);
@@ -179,7 +181,7 @@ async function image(kind,words){await Promise.all([document.fonts.load('80px "L
    for(const ch of t.repeat(times)){const w=x.measureText(ch).width,m=(d+w/2)%per;let i=0;while(D[i+1]<m)i++;const a=e[i],b=e[(i+1)%n],u=(m-D[i])/(D[i+1]-D[i]||1),A=e[(i+n-3)%n],B=e[(i+4)%n];x.save();x.translate(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u);x.rotate(Math.atan2(B[1]-A[1],B[0]-A[0]));x.fillText(ch,-w/2,0);x.restore();d+=w}}}
  else{art(60,90,960,1640);x.drawImage(c2,0,0)}
  foot();return new Promise(r=>c.toBlob(r,'image/png'))}
-async function picture(){V.style.visibility='hidden';kit.forEach(b=>b.R=0);put('');tell({s:4});const g=run,w=WORDS[me.word],says=[...new Set([...(me.lines?.length?me.lines:['2027, some assembly required.']),`In 2027, I resolve to ${w}.`,''])],kinds=['wall','cut','edge'];let i=0,k=0,f=null,url='',turn=0;
+async function picture(){V.style.visibility='hidden';kit.forEach(b=>b.R=0);put('');tell({s:4});const g=run,w=WORDS[me.word],says=[...new Set([`In 2027, I resolve to ${w}.`,...shuf(DRY).slice(0,2),...(me.lines||[]),''])],kinds=['wall','cut','edge'];let i=0,k=0,f=null,url='',turn=0;
  const can=!!navigator.canShare?.({files:[new File(['x'],'a.png',{type:'image/png'})]}),phone=navigator.maxTouchPoints>0;
  put(`<div class="end"><img id="im" alt=""><div class="row"><button class="link" id="ow">Other words</button><button class="link" id="op">Other design</button></div><div class="row">${can?'<button class="go" id="g">Share</button>':''}${IOS&&can?'':`<a class="${can?'link':'go'}" id="sv" download="my-2027.png" style="text-decoration:${can?'':'none'}">Save</a>`}${phone?`<a class="go" style="background:#fff;color:#141414;box-shadow:inset 0 0 0 2px #141414;text-decoration:none" id="fr" href="sms:?&body=${encodeURIComponent('What shape is your 2027? '+LINK+'?s')}">Text a friend</a>`:''}</div>${can?`<p class="sm" style="text-align:center;max-width:30ch">Share opens Instagram and Messages.${IOS?' Save Image puts it in your Photos.':''}</p>`:''}<div class="row sm">${me.cards?'<button class="link" id="rd">Read it again</button>':''}<button class="link" id="ag">Start over</button><a class="link" href="https://nancylaobak.github.io/portfolio/">Made by Nancy Ke Laobak</a></div></div>`);
  const make=async()=>{const n=++turn,png=await image(kinds[k],says[i]);if(g!==run||n!==turn)return;f=new File([png],'my-2027.png',{type:'image/png'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(png);const im=document.getElementById('im');if(!im)return;im.src=url;im.alt='Your picture. '+(says[i]||'No words.');const a=document.getElementById('sv');if(a)a.href=url};
