@@ -85,7 +85,7 @@ addEventListener('visibilitychange',()=>{if(document.hidden&&JSON.stringify(tall
 
 const DOES=['Resting','Hatching','Waiting','Leaving','Holding on'],BACK=['Let it sleep.','Give it a minute.','It’s being very patient.','It left a nice note.','With both hands.'];
 const WORDS=['rest on purpose','begin again, badly','finish one thing','say no and mean it','play for no reason','take up more room','like it here','leave on time'],SHORT=['rest','beginning again','one thing','saying no','playing','more room','being here','leaving'];
-const LIFE=['work','home','family','friends','love','money','making things','time alone'],TINT=[C.red,C.bell,C.sand,C.pink,C.pale];
+const LIFE=['work','home','family','friends','love','money','hobbies','time alone'],TINT=[C.red,C.bell,C.sand,C.pink,C.pale];
 let me={};
 
 // ---- 1. press and hold
@@ -147,7 +147,7 @@ function finish(){drop();me.h=H/W;me.w=W;me.set=snap();me.zoo=[...V.querySelecto
 
 // ---- what they made, said out loud: how much of the year each thing got, and what's true about it
 function shares(){const L=me.set.filter(s=>s.id!=='blank'),A=L.reduce((a,s)=>a+s.r*s.r,0),used={},o=L.map(s=>({id:s.id,p:s.r*s.r/A*100,name:kit.find(b=>b.id===s.id).label})).sort((a,b)=>b.p-a.p);return o.map((s,i)=>{let q=!i&&s.p>=30?'mostly':s.p>=21?'a lot of':s.p>=13?'some':s.p>=6.5?'a little':'hardly any';if(used[q])q=i===o.length-1?'and':'also';used[q]=1;return{...s,q}})}
-function truths(){const o=shares(),by=Object.fromEntries(o.map(s=>[s.id,s])),S1=Object.fromEntries(me.set.map(s=>[s.id,s])),you=by.you,word=by.word,rest=o.filter(s=>s.id[0]==='t'),top=o[0],cap=t=>t[0].toUpperCase()+t.slice(1),is=n=>/s$/.test(n)&&n!=='making things'?'are':'is',gap=(a,b)=>Math.hypot(S1[a].x-S1[b].x,S1[a].y-S1[b].y)-S1[a].r-S1[b].r,hit=(a,b)=>gap(a,b)<-.015,near=['word','t0','t1','t2'].filter(k=>hit('you',k)),t=[];
+function truths(){const o=shares(),by=Object.fromEntries(o.map(s=>[s.id,s])),S1=Object.fromEntries(me.set.map(s=>[s.id,s])),you=by.you,word=by.word,rest=o.filter(s=>s.id[0]==='t'),top=o[0],cap=t=>t[0].toUpperCase()+t.slice(1),is=n=>/s$/.test(n)?'are':'is',gap=(a,b)=>Math.hypot(S1[a].x-S1[b].x,S1[a].y-S1[b].y)-S1[a].r-S1[b].r,hit=(a,b)=>gap(a,b)<-.015,near=['word','t0','t1','t2'].filter(k=>hit('you',k)),t=[];
  const add=(s,x)=>t.push([s,x]);const last=o[o.length-1],big=rest.slice().sort((a,b)=>b.p-a.p)[0];if(you===last&&you.p<13)add(10,you.p<6.5?'I’m hardly in my own year.':'I’m the smallest thing in my own year.');else if(top===you)add(10,'I’m the biggest thing in my year. Finally.');
  if(top.id[0]==='t'&&top.p>=26)add(9,`My 2027 is mostly ${top.name}.`);if(word===last||word.p<9)add(9.5,`I resolved to ${WORDS[me.word]}. I barely gave it any room.`);else if(top===word)add(9,`I resolved to ${WORDS[me.word]}, and I made it the biggest thing.`);
  if(big.p/you.p>3)add(7,`${cap(big.name)} ${is(big.name)} a lot bigger than me.`);
