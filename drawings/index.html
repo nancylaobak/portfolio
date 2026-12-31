@@ -120,9 +120,20 @@ body{--e:clamp(18px,4vw,80px);overflow-x:clip}
 #p-curation .ex+.g3{margin-top:clamp(36px,6vh,64px)}#p-curation .part h2{font-size:clamp(32px,3.4vw,50px)}#p-curation>.hat{margin-bottom:clamp(36px,6vh,64px)}
 .shot{display:block;width:100%;height:auto;margin-top:26px}.scroller img{display:block;width:100%;height:auto}
 
-/* big numbers: ink in the project's dark color, its other color printed slightly off behind, like the drawings */
-#p-ai{--a:#4aa4e1;--b:#ddc953}#p-investing{--a:#1a2180;--b:#ec7391}#p-curation{--a:#e11f25;--b:#c0dedf}#p-search{--a:#4aa4e1;--b:#ddc953}
-.nm b{font:400 clamp(46px,4.6vw,68px)/1 "Laobak Figures",var(--ink);letter-spacing:-.045em;color:var(--a);text-shadow:.045em .035em 0 var(--b);margin-bottom:.28em}
+/* big numbers, one style everywhere: serif, printed in the project's color with its second color slightly off behind, like the drawings */
+#p-ai{--a:#4aa4e1;--b:#ddc953}#p-investing{--a:#1a2180;--b:#ec7391}#p-curation{--a:#e11f25;--b:#fff}#p-search{--a:#4aa4e1;--b:#ddc953}
+.nm b,.nums b{font-family:"Laobak Figures",var(--ink);font-weight:400;letter-spacing:-.045em;line-height:1;color:var(--a);text-shadow:.045em .035em 0 var(--b)}
+.nm b{font-size:clamp(46px,4.6vw,68px);margin-bottom:.28em}.nums b{font-size:clamp(60px,6.8vw,102px);margin-bottom:.2em}
+#p-ai{--t:#141414}#p-curation{--t:#c4161d}#p-search{--t:#141414}:is(#p-ai,#p-curation,#p-search) :is(blockquote,.term){color:var(--t)}#p-ai .ex li::before,#p-search .ex li::before{color:#4aa4e1}
+@media(max-width:720px){#p-curation .g3{gap:36px}}
+/* drawn pictures */
+#p-curation .g3>div>img{width:min(100%,230px);height:150px;object-fit:contain;object-position:0 100%;margin:0 0 20px}
+.draw{list-style:none;margin:clamp(28px,5vh,44px) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.story .draw li{position:relative;margin:0;padding:0;text-indent:0;font-size:14px;line-height:1.5}.story .draw li::before{content:none}
+.draw img{display:block;width:100%;height:150px;object-fit:contain;object-position:50% 100%;margin-bottom:16px}
+.draw .mono{display:block;margin-bottom:.5em}.draw b{display:block}.draw p{margin:0 0 .5em;font-size:inherit;line-height:inherit}
+.draw li+li::after{content:"\2192";position:absolute;left:calc(clamp(20px,3vw,44px)/-2);top:100px;transform:translateX(-50%);font:400 18px/1 "Martian Mono",monospace}
+@media(max-width:720px){.draw{grid-template-columns:minmax(0,1fr);gap:34px}.draw li{display:grid;grid-template-columns:38% minmax(0,1fr);gap:0 20px;align-items:center}.draw img{height:auto;max-height:130px;margin:0}.draw li+li::after{content:"\2193";left:19%;top:-26px}}
 section h2{font-size:clamp(42px,7vw,100px);line-height:.98;font-family:var(--ink);letter-spacing:-.045em}.bar>a{font-family:var(--ink);letter-spacing:-.035em}.story .big{font-size:clamp(20px,2vw,29px);line-height:1.34}.mono,figcaption{letter-spacing:-.045em}
 .mini img{max-width:62px;object-fit:contain}.open img{width:clamp(170px,27vw,390px)}.field{color:#141414}.part{border-top-width:1.5px}
 @media(max-width:720px){.open{grid-template-columns:minmax(0,1fr)}.mini a{height:52px}.mini img{max-width:34px}}@media(max-width:460px){.bar>a{font-size:clamp(14px,4.5vw,19px)}.mini a{padding:0 2px}.mini img{max-width:min(7.2vw,32px)}}
@@ -161,11 +172,12 @@ section h2{font-size:clamp(42px,7vw,100px);line-height:.98;font-family:var(--ink
 
 <div class="part"><h2>A few examples</h2></div>
 <div class="ex"><h3>Finding out what people needed</h3><div><p>I read thousands of customer call transcripts, surveyed members, and looked at what they call about. 40% of calls are about taking money out or moving it, and people need to know what that means for them. That informed which topics the AI guide needed to handle first.</p></div></div>
-<div class="ex"><h3>Building AI inside a big company</h3><div><p>We started by writing prompts by hand. As more people edited them, contradictions slipped in. So I designed a system of agents that takes what people know, in their own words, and separates it into <strong>knowledge</strong> (what’s true) and <strong>behavior</strong> (what the AI should do). It points out conflicts, and people decide.</p><div class="panel"><div class="flow" role="img" aria-label="Diagram: scattered knowledge goes to a system of agents, which sorts it and points out conflicts for people to decide. That makes one source of truth, split into knowledge and behavior. The AI’s instructions, evaluation suites, and model reviews all come from it.">
-<div><span class="mono">Scattered</span><ul class="slips"><li>Plan designs</li><li>Fees</li><li>Forms</li><li>Timing</li><li>Website and apps</li><li>Who to call</li></ul></div><i>→</i>
-<div><span class="mono">Agents</span><b>Sort it, and point out conflicts</b><p>People decide.</p></div><i>→</i>
-<div class="src"><span class="mono">One source of truth</span><p><b>Knowledge</b>What’s true</p><p><b>Behavior</b>What the AI should do</p></div><i>→</i>
-<div><span class="mono">Used for</span><ul class="outs"><li>AI’s instructions</li><li>Evaluation suites</li><li>Model reviews</li></ul></div></div></div><p>The result is a single source of truth:</p><ul><li>The AI’s instructions and evaluation suites are generated from it.</li><li>Model reviews point to one set of requirements, not scattered documents that contradict each other in small ways.</li><li>It isn’t tied to our front end, so other products can reuse it.</li></ul><blockquote>“She takes loose requirements from many partners and turns them into something we can build.”<cite class="mono">Engineering lead</cite></blockquote></div></div>
+<div class="ex"><h3>Building AI inside a big company</h3><div><p>We started by writing prompts by hand. As more people edited them, contradictions slipped in. So I designed a system of agents that takes what people know, in their own words, and separates it into <strong>knowledge</strong> (what’s true) and <strong>behavior</strong> (what the AI should do). It points out conflicts, and people decide.</p><ol class="draw">
+<li><img src="flow-1.webp" alt="Loose papers lying every which way"><div><span class="mono">Scattered</span><p>Plan designs, fees, forms, timing, website and apps, who to call</p></div></li>
+<li><img src="flow-2.webp" alt="Papers sorted into two piles, with one still in the air"><div><span class="mono">Agents</span><b>Sort it, and point out conflicts</b><p>People decide.</p></div></li>
+<li><img src="flow-3.webp" alt="One notebook with two sections"><div><span class="mono">One source of truth</span><p><b>Knowledge</b>What’s true</p><p><b>Behavior</b>What the AI should do</p></div></li>
+<li><img src="flow-4.webp" alt="Three finished pages"><div><span class="mono">Used for</span><b>AI’s instructions</b><b>Evaluation suites</b><b>Model reviews</b></div></li>
+</ol><p>The result is a single source of truth:</p><ul><li>The AI’s instructions and evaluation suites are generated from it.</li><li>Model reviews point to one set of requirements, not scattered documents that contradict each other in small ways.</li><li>It isn’t tied to our front end, so other products can reuse it.</li></ul><blockquote>“She takes loose requirements from many partners and turns them into something we can build.”<cite class="mono">Engineering lead</cite></blockquote></div></div>
 <div class="ex"><h3>Teaching teams how an AI product works</h3><div><p>Most product managers here had never built with AI. They described what they wanted as customer journeys, which is how they’d always planned. But a journey doesn’t tell you what needs to be built, and what the AI can already do with the right prompt.</p><p>So I translated journeys into <strong>capabilities</strong>. Explaining a withdrawal might only take knowledge and a prompt. Showing an interactive card in the middle of the conversation is something engineers have to build.</p><p>A lot of this work was teaching. I explained how the AI engine works from the ground up, wrote a guide to writing prompts, ran workshops, and made the documents that product, engineering, and the AI team planned from.</p><blockquote>“Her ability to combine design, AI and product thinking makes her a particularly valuable contributor.”<cite class="mono">Product lead</cite></blockquote></div></div>
 <div class="ex did"><h2>Impact</h2><div><p class="big">In 2026, we launched our retirement business’s first conversational AI agent for customers.</p>
 <p>It’s live for select customers on both sites, and it’s already answering questions the sites couldn’t answer before, the kind people would have had to call about. That’s exactly the gap we set out to fill.</p></div></div>
@@ -187,9 +199,9 @@ section h2{font-size:clamp(42px,7vw,100px);line-height:.98;font-family:var(--ink
 <p class="mono term">Progression-free survival, or PFS</p>
 <p>Questions like these are hard to answer when the information is scattered across very different sources.</p></div></div>
 <div class="g3 under">
-<div><img src="../img/icon-a.webp" alt="" loading="lazy"><h4>Structured data</h4><p>Easy to analyze, like billing codes.</p></div>
-<div><img src="../img/icon-b.webp" alt="" loading="lazy"><h4>Structured, poor quality</h4><p>Medications and treatment plans, with pieces missing.</p></div>
-<div><img src="../img/icon-c.webp" alt="" loading="lazy"><h4>Free-text notes</h4><p>Not machine-readable, but this is where you find out <strong>how patients respond to treatment</strong>.</p></div></div></div>
+<div><img src="data-neat.webp" alt="Blocks in a tray, every row filled" loading="lazy"><h4>Structured data</h4><p>Easy to analyze, like billing codes.</p></div>
+<div><img src="data-gaps.webp" alt="The same tray with blocks missing and out of place" loading="lazy"><h4>Structured, poor quality</h4><p>Medications and treatment plans, with pieces missing.</p></div>
+<div><img src="data-notes.webp" alt="Loose pages of handwriting" loading="lazy"><h4>Free-text notes</h4><p>Not machine-readable, but this is where you find out <strong>how patients respond to treatment</strong>.</p></div></div></div>
 
 <div class="ex"><h3>What we built</h3><div><p>A tool for turning those records into one clean data set. A framework called PRISSMM defines what to look for. Our platform gave people a way to find it, record it, and get it right.</p>
 <p>To design that, I had to understand both the framework and the medicine behind it.</p></div></div>
