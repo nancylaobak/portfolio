@@ -13,13 +13,12 @@
  --rt:#c4161d;--bt:#1b74b5;--nt:#1a2180;--nb:#1a2180;--nh:#2c35a8;
  /* drawing */
  --ink-l:#141414;--line:1.3px;--off:5px 4px;--r:4px;--print:var(--pale);
- --grain:url(paper-grain.webp?v=64e7f9);--fibers:url(paper-fibers.webp?v=4ab2ee);--pulp:url(paper-pulp.webp?v=4555d2);}
+ }
 .night{--ink-l:#141418;--bg:#1b1b1f;--fg:#d6cfc0;--soft:#a39d92;--ot:#a09a90;--of:#2e2e34;
  --red:#ab2126;--pink:#b9637a;--yellow:#b5a650;--blue:#4687b3;--navy:#323a96;--pale:#9db3b4;
- --rt:#d4827c;--bt:#6ba4ca;--nt:#85abc9;--nb:#3d4792;--nh:#4a55a6;;--grain:url(paper-grain-night.webp?v=0aaab7);--fibers:url(paper-fibers-night.webp?v=ec55b6);--pulp:url(paper-pulp-night.webp?v=78706d)}
+ --rt:#d4827c;--bt:#6ba4ca;--nt:#85abc9;--nb:#3d4792;--nh:#4a55a6;;}
 .night body{color-scheme:dark}
-/* the page is paper: grain, then fibers */
-html{background:var(--fibers) 0 0/620px,var(--grain) 0 0/220px,var(--pulp) 0 0/840px,var(--bg)}
+html{background:var(--bg)}
 body{background:none;color:var(--fg);font:400 var(--text)/var(--lh) var(--body)}
 /* printed things: an ink outline, with the color slightly off behind it */
 .card,.words button,.pair button,.ideas button,.taps button,.link2,.next,.chip,.print{border:var(--line) solid transparent!important;border-radius:var(--r);background:none;box-shadow:none;position:relative;isolation:isolate}
