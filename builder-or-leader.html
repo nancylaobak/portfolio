@@ -4,13 +4,13 @@
 <meta name="description" content="Pick between sentences, then words. Find out if you should build or lead, and where you contradict yourself.">
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&family=Schibsted+Grotesk:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}@font-face{font-family:"Laobak Inky 2";src:url(inky-2.woff);font-display:swap}
+@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}
 :root{--ink:"Laobak Inky 0","Young Serif",Georgia,serif;--red:var(--bt,#1b74b5);--pale:#f2e7ab}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg,#fff);color:var(--fg,#141414);color-scheme:light;font:400 var(--text)/var(--lh) var(--body);padding:clamp(20px,3.4vw,44px) clamp(18px,4vw,80px)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:3px solid var(--nt,#1a2180);outline-offset:5px;border-radius:2px}
 .mono{font:400 13px/1.6 var(--mono);letter-spacing:-.045em}
-.bar{display:flex;justify-content:space-between;align-items:baseline;gap:20px}.bar a{font:400 22px/1 var(--ink);letter-spacing:-.035em;color:inherit;text-decoration:none}.bar a:hover{font-family:"Laobak Inky 2",var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:20px}.bar a{font:400 22px/1 var(--ink);letter-spacing:-.035em;color:inherit;text-decoration:none}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:1180px;margin:0 auto;padding:clamp(28px,6vh,72px) 0}main:focus{outline:none}
 h1{font:400 clamp(46px,8vw,112px)/.98 var(--ink);letter-spacing:-.045em;margin:0;text-wrap:balance}h2{font:400 clamp(36px,5.6vw,76px)/1 var(--ink);letter-spacing:-.045em;margin:0;text-wrap:balance}h3{font:400 clamp(23px,2.3vw,31px)/1.15 var(--ink);letter-spacing:-.03em;margin:0 0 .5em}
 p{margin:0 0 1em;max-width:58ch;text-wrap:pretty}.big{font:400 clamp(20px,2vw,27px)/1.35 "Young Serif",Georgia,serif;letter-spacing:-.015em;max-width:36ch}
@@ -156,7 +156,7 @@ function reading(o,all){const P=a=>a.map(s=>`<p>${esc(s)}</p>`).join('');
  <h2 class="sub">Where you contradict yourself</h2>${o.pulls.map(p=>`<div class="pull"><div><h3>${esc(p.name)}</h3><p class="mono">${esc(p.picks)}</p></div><p>${esc(p.say)}</p></div>`).join('')}
  <div class="cols"><div><h3>Jobs that could fit</h3>${o.roles.map(r=>`<p><strong>${esc(r.role)}</strong><br>${esc(r.why)}</p>`).join('')}</div><div><h3>Steer away from</h3><p>${esc(o.steer)}</p></div><div><h3>What you let go of</h3><p>${esc(o.left)}</p></div></div>
  <div class="next two"><div><h3>What to say yes to</h3><p class="big">${esc(o.yes)}</p></div>${o.ask?`<div><h3>Something to think about</h3><p class="big">${esc(o.ask)}</p></div>`:''}</div>
- <div class="more"><button class="link" id="ag">Start over</button><a class="link" href="./" style="color:inherit">Back to the front page</a><p class="mono" style="flex-basis:100%;margin:0">AI wrote this from your picks, so keep what rings true. ${saves&&id?(name?'Nancy will see your results.':'Your results are saved without a name.'):'Your picks aren’t saved here.'}</p></div>${OTHERS}`);ag.onclick=start}
+ <div class="more"><button class="link" id="ag">Start over</button><a class="link" href="./" style="color:inherit">Back to the front page</a><p class="mono" style="flex-basis:100%;margin:0">AI wrote this from your picks, so keep what rings true.</p></div>${OTHERS}`);ag.onclick=start}
 function final(t,out,wins,sorry){const has=w=>t.includes(w),low=w=>w.toLowerCase(),say=[];
  if(wins(t[0])===alive.length-1)say.push(`${t[0]} won every time. If a job doesn’t have it, the rest may not make up for it.`);
  else{const up=t.find((w,i)=>i&&beat[w].has(t[0]));if(up)say.push(`${t[0]} came first overall, but when you had to choose between ${low(t[0])} and ${low(up)}, you chose ${low(up)}.`)}

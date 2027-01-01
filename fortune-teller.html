@@ -4,14 +4,14 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&family=Schibsted+Grotesk:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}@font-face{font-family:"Laobak Inky 2";src:url(inky-2.woff);font-display:swap}
+@font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}
 :root{--ink:"Laobak Inky 0","Young Serif",Georgia,serif;--red:#e11f25;--pale:var(--pale,#c0dedf)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg,#fff);color:var(--fg,#141414);color-scheme:light;font:400 var(--text)/var(--lh) var(--body);padding:clamp(20px,3.4vw,44px) clamp(18px,4vw,80px);overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:3px solid var(--nt,#1a2180);outline-offset:5px;border-radius:2px}
 .mono{font:400 13px/1.6 var(--mono);letter-spacing:-.045em;color:var(--soft,#4a4a4a)}
-.bar a{font:400 22px/1 var(--ink);letter-spacing:-.035em;color:inherit;text-decoration:none}.bar a:hover{font-family:"Laobak Inky 2",var(--ink)}
+.bar a{font:400 22px/1 var(--ink);letter-spacing:-.035em;color:inherit;text-decoration:none}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:1180px;margin:0 auto;padding:clamp(28px,6vh,72px) 0}
 section{display:none}[data-s=front] #front,[data-s=told] #told{display:grid}[data-s=ask] #ask,[data-s=shape] #shape,[data-s=away] #away{display:block}
 h1,.huge,.big{font:400 clamp(46px,8vw,112px)/.98 var(--ink);letter-spacing:-.045em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
