@@ -27,7 +27,7 @@ const turn=o=>{const P=at(o,o.tx,o.ty,o.ta),m=(A,i)=>[(A[i][0]+A[(i+1)%A.length]
  o.ta+=o.p.length===4?Math.PI/4:Math.PI/6;o.pop=.8};
 const loose=o=>!o.mate&&!T.some(q=>q.mate===o);
 const deal=()=>{L=Math.max(54,Math.min(84,Math.sqrt(W*H)/8.2));const n=Math.min(SET.length,Math.max(10,Math.round(W*H/(L*L*4.6))));T=SET.slice(0,n).map(([k,col])=>{const p=KIND[k]();return{p,col,e:p.map((_,i)=>i).filter(i=>{const a=p[i],b=p[(i+1)%p.length];return Math.abs(Math.hypot(a[0]-b[0],a[1]-b[1])-1)<.02}),x:W/2,y:H/2,a:0,vx:0,vy:0,va:0,up:0,pop:0,mate:null,s:rnd(0,9)}});
- const S=[];for(const o of T){let x,y,i=0;do{x=rnd(L*.95,W-L*.95);y=rnd(L,H-L)}while(S.some(q=>Math.hypot(q[0]-x,q[1]-y)<L*(1.35-i/1500))&&++i<900);S.push([x,y]);o.tx=x;o.ty=y;o.ta=rnd(-3,3);o.x=x+(x-W/2)*.25;o.y=y+(y-H/2)*.25;o.a=o.ta+rnd(-.6,.6)}};
+ const S=[];for(const o of T){let x,y,i=0;do{x=rnd(L*1.05,W-L*1.05);y=rnd(L*1.2,H-L*1.2)}while(S.some(q=>Math.hypot(q[0]-x,q[1]-y)<L*(1.35-i/1500))&&++i<900);S.push([x,y]);o.tx=x;o.ty=y;o.ta=rnd(-3,3);o.x=x+(x-W/2)*.25;o.y=y+(y-H/2)*.25;o.a=o.ta+rnd(-.6,.6)}};
 const size=()=>{const d=Math.min(2,devicePixelRatio||1),w=box.clientWidth,h=box.clientHeight,first=!W;if(!w||!h)return;if(first||Math.abs(w-W)>40||Math.abs(h-H)>90){W=w;H=h;deal()}c.width=w*d;c.height=h*d;W=w;H=h;g.setTransform(d,0,0,d,0,0);if(first){lamp={x:W*.3,y:H*.3}}};
 new ResizeObserver(size).observe(box);let seen=false;new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen){seen=true;setTimeout(show,2200);requestAnimationFrame(tick)}else seen=v}).observe(box);
 const pos=e=>{const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}},over=(x,y)=>{for(let i=T.length-1;i>=0;i--)if(inside(at(T[i]),x,y))return T[i]};
@@ -56,7 +56,7 @@ let last=0;const tick=t=>{if(!W)return void(seen&&requestAnimationFrame(tick));c
  g.globalCompositeOperation='source-over';g.fillStyle=cs.getPropertyValue('--bg')||'#fff';g.fillRect(0,0,W,H);
  g.globalCompositeOperation=night?'screen':'multiply';const D=Math.hypot(W,H);
  const P=T.map(o=>at(o));
- T.forEach((o,i)=>{const dx=o.x-lamp.x,dy=o.y-lamp.y,d=Math.hypot(dx,dy)||1,s=(Math.min(1,d/(D*.5))*L*.24+2)*(1+o.up*.9)+o.up*3,x=dx/d*s*Math.min(1,d/20),y=dy/d*s*Math.min(1,d/20),z=1+o.pop*.05;shape(P[i].map(q=>[o.x+(q[0]-o.x)*z+x,o.y+(q[1]-o.y)*z+y]),L*.07);g.fillStyle=F[o.col];g.fill()});
+ T.forEach((o,i)=>{const dx=o.x-lamp.x,dy=o.y-lamp.y,d=Math.hypot(dx,dy)||1,s=Math.min(1,d/(D*.5))*L*.05+1.2+o.up*L*.09,x=dx/d*s*Math.min(1,d/20),y=dy/d*s*Math.min(1,d/20),z=1+o.pop*.05;shape(P[i].map(q=>[o.x+(q[0]-o.x)*z+x,o.y+(q[1]-o.y)*z+y]),L*.07);g.fillStyle=F[o.col];g.fill()});
  g.globalCompositeOperation='source-over';g.strokeStyle=night?'#d6cfc0':'#141414';g.lineJoin='round';
  T.forEach((o,i)=>{shape(P[i],L*.07);g.lineWidth=1.5+o.up*.5+o.pop*1.2;g.stroke()});
  if(seen)requestAnimationFrame(tick)};
