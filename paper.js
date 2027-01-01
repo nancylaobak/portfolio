@@ -1,7 +1,7 @@
 // The paper. Three layers, each a tile that repeats: pulp (soft, uneven, with a slight surface), fine grain, then short fibers like the mix in handmade paper.
 const PAPER={
- light:{pulp:5,psize:90,relief:6,rsize:7,grain:5.5,gsize:.5,gmany:50,gsoft:0,geven:0,gclump:0,fibers:500,length:11,width:.75,dark:10,curl:.4,sunk:.6,tile:220,sheet:620,slab:840},
- night:{pulp:5,psize:90,relief:6,rsize:7,grain:5.5,gsize:.5,gmany:50,gsoft:0,geven:0,gclump:0,fibers:500,length:11,width:.75,dark:10,curl:.4,sunk:.6,tile:220,sheet:620,slab:840}};
+ light:{pulp:2.5,psize:110,relief:3,rsize:5,grain:2.5,gsize:0.75,gmany:50,gsoft:0,geven:0,gclump:0,fibers:390,length:11,width:0.75,dark:4,curl:0.2,sunk:0.1,tile:220,sheet:620,slab:840},
+ night:{pulp:3,psize:100,relief:2,rsize:5,grain:3.5,gsize:0.75,gmany:30,gsoft:0.1,geven:0.1,gclump:0.1,fibers:120,length:17,width:0.75,dark:6,curl:0.5,sunk:0.4,tile:220,sheet:620,slab:840}};
 function paper(o,night){
  const S=2,rng=(a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(7),ink=night?[255,246,228]:[58,46,28];
  // pulp: big soft clouds for how the fiber settled, plus a finer bumpy surface lit from the upper left
