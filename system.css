@@ -1,10 +1,10 @@
 /* Nancy's design system. Every page loads this file. Change it here and it changes everywhere.
-   The front page is the source: ink line, color printed slightly off, mono text, lots of room. */
+   The front page is the source: ink line, color printed slightly off, lots of room. */
 @font-face{font-family:"Laobak Inky 0";src:url(inky-0.woff);font-display:block}
 :root{
- /* type: one display face, one lead, one body */
- --ink:"Laobak Inky 0","Young Serif",Georgia,serif;--lead:"Young Serif",Georgia,serif;--body:"Martian Mono",ui-monospace,monospace;
- --text:14px;--small:13px;--lh:1.65;--track:-.045em;
+ /* type: a serif (inked for headings), a sans for reading, and a mono for the front page and small labels */
+ --ink:"Laobak Inky 0","Young Serif",Georgia,serif;--lead:"Young Serif",Georgia,serif;--body:"Schibsted Grotesk",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace;
+ --text:17px;--small:13px;--lh:1.57;--track:-.045em;
  /* ink and paper */
  --bg:#fff;--fg:#141414;--soft:#4a4a4a;--ot:#6a6a6a;--of:#e4e4e4;
  /* the six printed colors, and what sits on them */
@@ -20,7 +20,7 @@
 .night body{color-scheme:dark}
 /* the page is paper: grain, then fibers */
 html{background:var(--fibers) 0 0/620px,var(--grain) 0 0/220px,var(--bg)}
-body{background:none;color:var(--fg);font:400 var(--text)/var(--lh) var(--body);letter-spacing:var(--track)}
+body{background:none;color:var(--fg);font:400 var(--text)/var(--lh) var(--body)}
 /* printed things: an ink outline, with the color slightly off behind it */
 .card,.words button,.pair button,.ideas button,.taps button,.link2,.next,.chip,.print{border:var(--line) solid transparent!important;border-radius:var(--r);background:none;box-shadow:none;position:relative;isolation:isolate}
 :is(.card,.words button,.pair button,.ideas button,.taps button,.next,.chip,.print)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r);background:var(--print);opacity:0;translate:0 0;transition:translate .18s,opacity .12s}
@@ -41,7 +41,7 @@ textarea,input.nm,.url{border:0;border-bottom:var(--line) solid var(--fg);border
 .ruler{position:relative;height:28px}.ruler::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:var(--line) solid var(--fg)}
 .seat{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;z-index:1}.seat.me{z-index:2}
 .seat::before,.seat::after{content:"";position:absolute;inset:0;border-radius:50%}.seat::before{background:var(--c,var(--pale));translate:2px 2px}.seat::after{border:var(--line) solid var(--ink-l)}.seat.me{--c:var(--pink)}
-.seat span{position:absolute;left:50%;bottom:calc(100% + var(--up,0px) + 8px);transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:var(--small);line-height:1.3}
+.seat span{position:absolute;left:50%;bottom:calc(100% + var(--up,0px) + 8px);transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:15px;line-height:1.3}
 .seat span::after{content:"";position:absolute;left:50%;top:100%;height:var(--up,0px);border-left:var(--line) solid var(--fg)}
 /* sun and moon */
 .sun{position:absolute;right:clamp(6px,1.1vw,18px);top:clamp(6px,1vw,16px);z-index:9;width:48px;height:48px;padding:5px;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.sun svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.sun:hover svg{transform:rotate(-12deg)}.sun:active svg{transform:scale(.9)}
