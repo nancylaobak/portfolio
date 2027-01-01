@@ -1,10 +1,17 @@
 // The paper. Two layers, each a small tile that repeats: fine grain, then short fibers like the mix in handmade paper.
-const PAPER={grain:2,tile:220,fibers:150,length:13,width:.55,dark:9,curl:.5,sheet:620};
+const PAPER={
+ light:{grain:5.5,gsize:.5,gmany:50,gsoft:0,geven:0,gclump:0,fibers:500,length:11,width:.75,dark:10,curl:.4,tile:220,sheet:620},
+ night:{grain:5.5,gsize:.5,gmany:50,gsoft:0,geven:0,gclump:0,fibers:500,length:11,width:.75,dark:10,curl:.4,tile:220,sheet:620}};
 function paper(o,night){
  const S=2,rng=(a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(7),ink=night?[255,246,228]:[58,46,28];
- const g=document.createElement('canvas');g.width=g.height=o.tile*S;const c=g.getContext('2d'),d=c.createImageData(g.width,g.height);
- for(let i=0;i<d.data.length;i+=4){const v=rng()+rng()-1;d.data[i]=ink[0];d.data[i+1]=ink[1];d.data[i+2]=ink[2];d.data[i+3]=Math.round(Math.max(0,v)*o.grain*2.55*3.2)}
- c.putImageData(d,0,0);
+ // grain: a grid of specks. size is how big each one is, many is how much of the grid has one
+ const n=Math.round(o.tile/o.gsize),v=new Float32Array(n*n);for(let i=0;i<v.length;i++){const x=rng()+rng()-1+(o.gmany-50)/50;v[i]=x>0?Math.min(1,x*(1-o.geven)+.33*o.geven):0}
+ const G=9,low=Array.from({length:G*G},rng),mix=(a,b,t)=>a+(b-a)*t*t*(3-2*t),cloud=(x,y)=>{x*=G/n;y*=G/n;const a=x|0,b=y|0,p=(i,j)=>low[(j%G)*G+i%G];return mix(mix(p(a,b),p(a+1,b),x-a),mix(p(a,b+1),p(a+1,b+1),x-a),y-b)};
+ const s=document.createElement('canvas');s.width=s.height=n;const sc=s.getContext('2d'),d=sc.createImageData(n,n);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){let a=v[y*n+x];if(o.gsoft){let m=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)m+=v[(y+j+n)%n*n+(x+i+n)%n];a+=(m/9-a)*o.gsoft}
+  if(o.gclump)a*=1-o.gclump+o.gclump*Math.max(0,cloud(x,y)*3-.7);const k=(y*n+x)*4;d.data[k]=ink[0];d.data[k+1]=ink[1];d.data[k+2]=ink[2];d.data[k+3]=Math.min(255,Math.round(a*o.grain*8.16))}
+ sc.putImageData(d,0,0);const g=document.createElement('canvas');g.width=g.height=o.tile*S;const c=g.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(s,0,0,g.width,g.height);
+ // fibers
  const f=document.createElement('canvas');f.width=f.height=o.sheet*S;const x=f.getContext('2d');x.scale(S,S);x.lineCap='round';
  for(let i=0;i<o.fibers;i++){const px=rng()*o.sheet,py=rng()*o.sheet,a=rng()*Math.PI*2,l=o.length*(.35+rng()*1.1),b=(rng()-.5)*l*o.curl,dx=Math.cos(a)*l/2,dy=Math.sin(a)*l/2;
   x.strokeStyle=`rgba(${ink},${(o.dark/100*(.45+rng()*.75)*(night?.8:1)).toFixed(3)})`;x.lineWidth=o.width*(.6+rng()*.8);

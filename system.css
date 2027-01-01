@@ -13,10 +13,10 @@
  --rt:#c4161d;--bt:#1b74b5;--nt:#1a2180;--nb:#1a2180;--nh:#2c35a8;
  /* drawing */
  --ink-l:#141414;--line:1.3px;--off:5px 4px;--r:4px;--print:var(--pale);
- --grain:url(paper-grain.png?v=afb44a);--fibers:url(paper-fibers.png?v=06e443);}
+ --grain:url(paper-grain.webp?v=9d0c25);--fibers:url(paper-fibers.webp?v=7925cd);}
 .night{--ink-l:#141418;--bg:#1b1b1f;--fg:#d6cfc0;--soft:#a39d92;--ot:#a09a90;--of:#2e2e34;
  --red:#ab2126;--pink:#b9637a;--yellow:#b5a650;--blue:#4687b3;--navy:#323a96;--pale:#9db3b4;
- --rt:#d4827c;--bt:#6ba4ca;--nt:#85abc9;--nb:#3d4792;--nh:#4a55a6;;--grain:url(paper-grain-night.png?v=74f8f0);--fibers:url(paper-fibers-night.png?v=87f871)}
+ --rt:#d4827c;--bt:#6ba4ca;--nt:#85abc9;--nb:#3d4792;--nh:#4a55a6;;--grain:url(paper-grain-night.webp?v=4a4144);--fibers:url(paper-fibers-night.webp?v=8a4ff6)}
 .night body{color-scheme:dark}
 /* the page is paper: grain, then fibers */
 html{background:var(--fibers) 0 0/620px,var(--grain) 0 0/220px,var(--bg)}
@@ -36,7 +36,12 @@ body{background:none;color:var(--fg);font:400 var(--text)/var(--lh) var(--body)}
 .night :is(.card.picked,.words [aria-pressed=true],.next,.chip.hot,.print,.card:hover,.pair button:hover),.night :is(.ideas button,.taps button):hover{--ln:#141418}
 /* fields are a line to write on */
 textarea,input.nm,.url{border:0;border-bottom:var(--line) solid var(--fg);border-radius:0;background:none;padding-left:0;padding-right:0}
-.go{border-radius:var(--r)}
+/* the one button: an ink line, with the color slightly off. Anything less important is an underlined word */
+.go{display:inline-block;position:relative;isolation:isolate;padding:15px 30px 17px;font:400 23px/1 var(--ink);letter-spacing:-.035em;color:#141414!important;background:none!important;border:0!important;border-radius:0;text-decoration:none!important;cursor:pointer;white-space:nowrap}
+.go::before,.go::after{content:"";position:absolute;inset:0;border-radius:var(--r);transition:translate .16s}.go::before{z-index:-1;background:var(--blue);translate:var(--off)}.go::after{border:var(--line) solid var(--ink-l)}
+.go:hover::before,.go:active::before{translate:0 0}
+.go:disabled{color:var(--ot)!important;cursor:default}.go:disabled::before{display:none}.go:disabled::after{border-color:var(--ot)}
+#shape form .go{padding:0;font:400 var(--text)/1.4 var(--body);letter-spacing:0;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px}#shape form .go::before,#shape form .go::after{content:none}
 /* a scale is a line, and people are plain circles on it: ink outline, color slightly off. You are the pink one */
 .ruler{position:relative;height:28px}.ruler::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:var(--line) solid var(--fg)}
 .seat{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;z-index:1}.seat.me{z-index:2}
@@ -48,5 +53,5 @@ textarea,input.nm,.url{border:0;border-bottom:var(--line) solid var(--fg);border
 .sun .l{fill:none;stroke:#141414;stroke-width:1.3;stroke-linejoin:round}.sun .f{fill:#ddc953}.sun .moon,.night .sun .day{display:none}.night .sun .moon{display:inline}.night .sun .l{stroke:none}.night .sun .f{fill:#bfae58}
 @media print{.sun{display:none}}
 .night :is(.pol,.oc,.slips li,.src,.paper){--bg:#ddd6c7;--fg:#141414;--soft:#4a4a4a}
-.night :is(img[src*="img/"],.nancy){filter:brightness(.87)}.night .area figure:not(.pol) img{filter:brightness(.9) drop-shadow(0 3px 5px #0004)}.night .area .pol img{filter:brightness(.9)}.night #p-curation{--a:#cc625d}.night [fill="#ddc953"]{fill:#ab9d4b}.night [fill="#c0dedf"]{fill:#8fa6a6}.night [fill="#ec7391"]{fill:#b35f73}.night [fill="#4aa4e1"]{fill:#417ca3}.night [fill="#c4161d"]{fill:#94302f}.night .go{color:#ebe5d8!important}
+.night :is(img[src*="img/"],.nancy){filter:brightness(.87)}.night .area figure:not(.pol) img{filter:brightness(.9) drop-shadow(0 3px 5px #0004)}.night .area .pol img{filter:brightness(.9)}.night #p-curation{--a:#cc625d}.night [fill="#ddc953"]{fill:#ab9d4b}.night [fill="#c0dedf"]{fill:#8fa6a6}.night [fill="#ec7391"]{fill:#b35f73}.night [fill="#4aa4e1"]{fill:#417ca3}.night [fill="#c4161d"]{fill:#94302f}
 .o i{mix-blend-mode:normal!important}html:not(.night) .o{mix-blend-mode:multiply}.night img:is([src$="chart.svg"],[src$="key.svg"]){background:#fff;padding:12px;border-radius:4px}
