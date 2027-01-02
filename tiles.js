@@ -4,7 +4,7 @@ const c=document.querySelector('.tiles canvas'),box=c.parentNode,g=c.getContext(
 const DAY={r:'#e11f25',p:'#ec7391',y:'#ddc953',b:'#4aa4e1',l:'#c0dedf'},NIGHT={r:'#a3242a',p:'#a5546a',y:'#8f8340',b:'#35709a',l:'#4f6a6c'};
 let W=0,H=0,L=70,T=[],held=null,mouse=null,lamp={x:0,y:0},quiet=0,touched=false,t0=performance.now();
 const rnd=(a,b)=>a+Math.random()*(b-a),mid=p=>{let x=0,y=0;for(const q of p){x+=q[0];y+=q[1]}return p.map(q=>[q[0]-x/p.length,q[1]-y/p.length])};
-// every straight side is the same length, so any two can meet
+// every straight edge is magnetic. edges of different lengths line up at a corner
 const KIND={square:()=>mid([[0,0],[1,0],[1,1],[0,1]]),tri:()=>mid([[0,0],[1,0],[.5,.866]]),tall:()=>mid([[0,0],[1,0],[.5,1.75]]),corner:()=>mid([[0,0],[1,0],[0,1]]),
  fan:()=>{const p=[[0,0],[1,0]];for(let i=1;i<=10;i++)p.push([Math.cos(i*Math.PI/20),Math.sin(i*Math.PI/20)]);return p.map(q=>[q[0]-.42,q[1]-.42])}};
 const SET=[['square','r'],['square','b'],['square','y'],['square','p'],['tri','b'],['tri','p'],['tri','y'],['tall','r'],['corner','l'],['corner','b'],['fan','y'],['fan','p'],['square','l'],['tri','r'],['tall','b'],['fan','l'],['corner','p'],['square','b']];
@@ -13,20 +13,24 @@ const inside=(P,x,y)=>{let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++){co
 const shrink=P=>{let x=0,y=0;for(const q of P){x+=q[0]/P.length;y+=q[1]/P.length}return P.map(q=>[x+(q[0]-x)*.93,y+(q[1]-y)*.93])};
 const hit=(A,B)=>{for(const P of[A,B])for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],nx=b[1]-a[1],ny=a[0]-b[0];let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const q of A){const d=q[0]*nx+q[1]*ny;a0=Math.min(a0,d);a1=Math.max(a1,d)}for(const q of B){const d=q[0]*nx+q[1]*ny;b0=Math.min(b0,d);b1=Math.max(b1,d)}if(a1<=b0||b1<=a0)return false}return true};
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const len=(p,i)=>{const a=p[i],b=p[(i+1)%p.length];return Math.hypot(a[0]-b[0],a[1]-b[1])},slides=(q,j,o,i)=>{const d=(len(q.p,j)-len(o.p,i))/2*L;return Math.abs(d)<1?[0]:[d,-d]};
 // the nearest way this tile could click onto another one
 const pull=(o,x,y,a,reach)=>{let best=null;for(const q of T){if(q===o||Math.hypot(q.tx-x,q.ty-y)>L*2.6)continue;const Q=at(q,q.tx,q.ty,q.ta);
   for(const j of q.e){const u=Q[j],v=Q[(j+1)%Q.length],an=Math.atan2(v[1]-u[1],v[0]-u[0]),mx=(u[0]+v[0])/2,my=(u[1]+v[1])/2;
-   for(const i of o.e){const s=o.p[i],e=o.p[(i+1)%o.p.length],A=an+Math.PI-Math.atan2(e[1]-s[1],e[0]-s[0]),da=wrap(A-a),lx=(s[0]+e[0])/2*L,ly=(s[1]+e[1])/2*L,C=Math.cos(A),S=Math.sin(A),X=mx-(lx*C-ly*S),Y=my-(lx*S+ly*C),d=Math.hypot(X-x,Y-y)+Math.abs(da)*L*.28;
-    if(d<reach&&(!best||d<best.d)){if(X<L*.5||Y<L*.5||X>W-L*.5||Y>H-L*.5)continue;const P=shrink(at(o,X,Y,A));if(!T.some(z=>z!==o&&Math.hypot(z.tx-X,z.ty-Y)<L*2.4&&hit(P,shrink(at(z,z.tx,z.ty,z.ta)))))best={d,x:X,y:Y,a:a+da,q}}}}}return best};
+   for(const i of o.e){const s=o.p[i],e=o.p[(i+1)%o.p.length],A=an+Math.PI-Math.atan2(e[1]-s[1],e[0]-s[0]),da=wrap(A-a),lx=(s[0]+e[0])/2*L,ly=(s[1]+e[1])/2*L,C=Math.cos(A),S=Math.sin(A),ss=slides(q,j,o,i);
+    for(const k of ss){const X=mx+Math.cos(an)*k-(lx*C-ly*S),Y=my+Math.sin(an)*k-(lx*S+ly*C),d=Math.hypot(X-x,Y-y)+Math.abs(da)*L*.28+(k?L*.06:0);
+    if(d<reach&&(!best||d<best.d)){if(X<L*.5||Y<L*.5||X>W-L*.5||Y>H-L*.5)continue;const P=shrink(at(o,X,Y,A));if(!T.some(z=>z!==o&&Math.hypot(z.tx-X,z.ty-Y)<L*2.4&&hit(P,shrink(at(z,z.tx,z.ty,z.ta)))))best={d,x:X,y:Y,a:a+da,q}}}}}}return best};
 const click=(o,q)=>{o.pop=1;q.pop=.7;const dx=q.tx-o.tx,dy=q.ty-o.ty,n=Math.hypot(dx,dy)||1;q.vx+=dx/n*2.2;q.vy+=dy/n*2.2};
 const turn=o=>{const P=at(o,o.tx,o.ty,o.ta),m=(A,i)=>[(A[i][0]+A[(i+1)%A.length][0])/2,(A[i][1]+A[(i+1)%A.length][1])/2];
- for(const q of T)if(q!==o&&(o.mate===q||q.mate===o)){const Q=at(q,q.tx,q.ty,q.ta);for(const j of q.e)for(const i of o.e){const a=m(P,i),b=m(Q,j);if(Math.hypot(a[0]-b[0],a[1]-b[1])>4)continue;
-  const u=Q[j],v=Q[(j+1)%Q.length],an=Math.atan2(v[1]-u[1],v[0]-u[0]),n=o.e.length,k=o.e.indexOf(i);
-  for(let z=n-1;z>=0;z--){const f=o.e[(k+z)%n],s=o.p[f],e=o.p[(f+1)%o.p.length],A=an+Math.PI-Math.atan2(e[1]-s[1],e[0]-s[0]),lx=(s[0]+e[0])/2*L,ly=(s[1]+e[1])/2*L,C=Math.cos(A),S=Math.sin(A),X=b[0]-(lx*C-ly*S),Y=b[1]-(lx*S+ly*C),R=shrink(at(o,X,Y,A));
-   if(T.some(t=>t!==o&&hit(R,shrink(at(t,t.tx,t.ty,t.ta)))))continue;let d=(A-o.ta)%(Math.PI*2);if(d<.05)d+=Math.PI*2;o.tx=X;o.ty=Y;o.ta+=d;o.pop=.8;q.pop=.5;return}}}
+ for(const q of T)if(q!==o&&(o.mate===q||q.mate===o)){const Q=at(q,q.tx,q.ty,q.ta);for(const j of q.e){const u=Q[j],v=Q[(j+1)%Q.length],an=Math.atan2(v[1]-u[1],v[0]-u[0]),b=m(Q,j);
+  for(const i of o.e){const a=m(P,i),w=P[i],z=P[(i+1)%P.length];if(Math.abs(wrap(Math.atan2(z[1]-w[1],z[0]-w[0])-an-Math.PI))>.05||!slides(q,j,o,i).some(k=>Math.hypot(a[0]-b[0]-Math.cos(an)*k,a[1]-b[1]-Math.sin(an)*k)<4))continue;
+  const n=o.e.length,k=o.e.indexOf(i);
+  for(let z=n-1;z>=0;z--){const f=o.e[(k+z)%n],s=o.p[f],e=o.p[(f+1)%o.p.length],A=an+Math.PI-Math.atan2(e[1]-s[1],e[0]-s[0]),lx=(s[0]+e[0])/2*L,ly=(s[1]+e[1])/2*L,C=Math.cos(A),S=Math.sin(A);
+   for(const h of slides(q,j,o,f)){const X=b[0]+Math.cos(an)*h-(lx*C-ly*S),Y=b[1]+Math.sin(an)*h-(lx*S+ly*C),R=shrink(at(o,X,Y,A));
+   if(T.some(t=>t!==o&&hit(R,shrink(at(t,t.tx,t.ty,t.ta)))))continue;let d=(A-o.ta)%(Math.PI*2);if(d<.05)d+=Math.PI*2;o.tx=X;o.ty=Y;o.ta+=d;o.pop=.8;q.pop=.5;return}}}}}
  o.ta+=o.p.length===4?Math.PI/4:Math.PI/6;o.pop=.8};
 const loose=o=>!o.mate&&!T.some(q=>q.mate===o);
-const deal=()=>{L=Math.max(54,Math.min(84,Math.sqrt(W*H)/8.2));const n=Math.min(SET.length,Math.max(10,Math.round(W*H/(L*L*4.6))));T=SET.slice(0,n).map(([k,col])=>{const p=KIND[k]();return{p,col,e:p.map((_,i)=>i).filter(i=>{const a=p[i],b=p[(i+1)%p.length];return Math.abs(Math.hypot(a[0]-b[0],a[1]-b[1])-1)<.02}),x:W/2,y:H/2,a:0,vx:0,vy:0,va:0,up:0,pop:0,mate:null,s:rnd(0,9)}});
+const deal=()=>{L=Math.max(54,Math.min(84,Math.sqrt(W*H)/8.2));const n=Math.min(SET.length,Math.max(10,Math.round(W*H/(L*L*4.6))));T=SET.slice(0,n).map(([k,col])=>{const p=KIND[k]();return{p,col,e:p.map((_,i)=>i).filter(i=>{const a=p[i],b=p[(i+1)%p.length];return Math.hypot(a[0]-b[0],a[1]-b[1])>.5}),x:W/2,y:H/2,a:0,vx:0,vy:0,va:0,up:0,pop:0,mate:null,s:rnd(0,9)}});
  const S=[];for(const o of T){let x,y,i=0;do{x=rnd(L*1.05,W-L*1.05);y=rnd(L*1.2,H-L*1.2)}while(S.some(q=>Math.hypot(q[0]-x,q[1]-y)<L*(1.35-i/1500))&&++i<900);S.push([x,y]);o.tx=x;o.ty=y;o.ta=rnd(-3,3);o.x=x+(x-W/2)*.25;o.y=y+(y-H/2)*.25;o.a=o.ta+rnd(-.6,.6)}};
 const size=()=>{const d=Math.min(2,devicePixelRatio||1),w=box.clientWidth,h=box.clientHeight,first=!W;if(!w||!h)return;if(first||Math.abs(w-W)>40||Math.abs(h-H)>90){W=w;H=h;deal()}c.width=w*d;c.height=h*d;W=w;H=h;g.setTransform(d,0,0,d,0,0);if(first){lamp={x:W*.3,y:H*.3}}};
 new ResizeObserver(size).observe(box);let seen=false;new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen){seen=true;setTimeout(show,2200);requestAnimationFrame(tick)}else seen=v}).observe(box);
